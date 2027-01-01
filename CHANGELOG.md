@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/poferraz/cybersecurity-guided-learning/compare/v0.2.0...v0.3.0) (2027-01-01)
+
+
+### Features
+
+* **site:** restyle explorer to Classic Desktop layout ([8d3380c](https://github.com/poferraz/cybersecurity-guided-learning/commit/8d3380c6b15d42cbddb4dcee35e358ffc8115e60))
+
 ## [0.2.0](https://github.com/poferraz/cybersecurity-guided-learning/compare/v0.1.0...v0.2.0) (2027-01-01)
 
 
