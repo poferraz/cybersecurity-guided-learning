@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>guided-learning // AI + Cybersecurity ($0 Core)</title>
+<meta name="description" content="Hardware-honest, $0-core AI + Cybersecurity learning GPS, paid-to-OSS tool crosswalk, and AI-off closed-book check workbench.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c0f0e' stroke='%23e8b85b' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23e8b85b'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0f0e;
+    --bg-elevated: #121715;
+    --bg-panel: #171d1b;
+    --bg-hover: #1c2421;
+    --line: #28322e;
+    --line-strong: #3a4742;
+    --ink: #dde6e1;
+    --ink-muted: #93a69e;
+    --ink-dim: #73877f;
+    --accent: #e8b85b;
+    --accent-ink: #12140d;
+    --ok: #68ba8f;
+    --ok-soft: rgba(104, 186, 143, 0.14);
+    --warn: #e0a94c;
+    --warn-soft: rgba(224, 169, 76, 0.14);
+    --danger: #e07667;
+    --danger-soft: rgba(224, 118, 103, 0.14);
+    --info: #7ab3cf;
+    --info-soft: rgba(122, 179, 207, 0.14);
+    --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 3px;
+    --max-w: 1180px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    accent-color: var(--accent);
+    scrollbar-color: #3a4742 #0c0f0e;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background:
+      linear-gradient(to bottom, rgba(232, 184, 91, 0.03), transparent 220px),
+      var(--bg);
+    background-attachment: fixed;
+  }
+
+  /* Subtle CRT scanline texture kept barely perceptible */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(255, 255, 255, 0.012) 4px
+    );
+    z-index: 0;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  a:hover { color: #f4cc7d; }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Top Console Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(12, 15, 14, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 58px;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: var(--radius);
+  }
+
+  .tablist {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    position: relative;
+    flex: none;
+    background: transparent;
+    border: 0;
+    padding: 18px 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 150ms var(--ease);
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--ink);
+  }
+  .tab-btn[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 0 10px;
+    border-block-end: 2px solid var(--accent);
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 150ms var(--ease), background 150ms var(--ease), color 150ms var(--ease);
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: #f2c76e;
+    border-color: #f2c76e;
+    color: var(--accent-ink);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .btn-ghost:hover {
+    color: var(--ink);
+    border-color: var(--line);
+    background: var(--bg-elevated);
+  }
+
+  /* Header Thesis Band */
+  .hero {
+    padding: 40px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    max-width: 24ch;
+    text-wrap: balance;
+  }
+  .hero-lead {
+    margin: 0;
+    color: var(--ink-muted);
+    max-width: 66ch;
+    font-size: 0.98rem;
+  }
+  .hero-meta {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-meta span strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Main */
+  main {
+    flex: 1;
+    padding: 28px 0 64px;
+  }
+
+  .panel-inner {
+    /* Styling wrapper inside [role="tabpanel"] so hidden="until-found" never leaves strips */
+    display: block;
+  }
+
+  /* Controls Row */
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 1.4fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .field select,
+  .field input[type="search"] {
+    height: 36px;
+    padding: 0 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.86rem;
+  }
+  .field select:hover,
+  .field input[type="search"]:hover {
+    border-color: var(--ink-dim);
+  }
+  .field input::placeholder { color: var(--ink-dim); }
+
+  /* Progress Strip */
+  .progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-bar-wrap {
+    flex: 1;
+    max-width: 280px;
+    height: 6px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--ok);
+    width: 0%;
+    transition: width 220ms var(--ease);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 32px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .section-head:first-of-type { margin-top: 8px; }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+  }
+  .section-head .meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Curriculum Ledger */
+  .ledger {
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 28px 138px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 10px;
+    border-top: 1px solid var(--line);
+    transition: background 140ms var(--ease);
+  }
+  .ledger-row:hover { background: var(--bg-elevated); }
+  .ledger-row.is-done {
+    background: rgba(104, 186, 143, 0.045);
+  }
+  .ledger-check {
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    margin: 0;
+  }
+  .ledger-id {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .ledger-main {
+    min-width: 0;
+  }
+  .ledger-title {
+    font-weight: 600;
+    font-size: 0.94rem;
+    color: var(--ink);
+    display: block;
+  }
+  .ledger-desc {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin: 2px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ledger-hours {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    text-align: right;
+  }
+
+  /* Badges — crisp monochrome/semantic, shape + text (never color alone) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    border: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  .badge-browser { color: var(--ok); background: var(--ok-soft); border-color: rgba(104, 186, 143, 0.35); }
+  .badge-laptop { color: var(--info); background: var(--info-soft); border-color: rgba(122, 179, 207, 0.35); }
+  .badge-homelab { color: var(--warn); background: var(--warn-soft); border-color: rgba(224, 169, 76, 0.35); }
+  .badge-paid { color: var(--danger); background: var(--danger-soft); border-color: rgba(224, 118, 103, 0.38); }
+  .badge-neutral { color: var(--ink-muted); background: var(--bg-panel); border-color: var(--line); }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+  .empty-state button { margin-top: 12px; }
+
+  /* Crosswalk Table */
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-muted);
+    padding: 5px 10px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .chip:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .chip[aria-pressed="true"] {
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 0;
+    font-size: 0.82rem;
+  }
+  thead {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  th {
+    text-align: left;
+    padding: 10px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  td {
+    padding: 11px 10px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+  td .badge {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  tbody tr:hover { background: var(--bg-hover); }
+  td code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    background: var(--bg);
+    padding: 1px 4px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+  }
+
+  .watchlist {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border: 1px solid rgba(224, 118, 103, 0.35);
+    background: rgba(224, 118, 103, 0.06);
+    border-radius: var(--radius);
+  }
+  .watchlist h3 {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+    color: var(--danger);
+  }
+  .watchlist ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+
+  /* AI-Off Gate Workbench */
+  .gate-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .surface-box {
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .surface-box h2, .surface-box h3 {
+    margin: 0 0 10px;
+    letter-spacing: -0.015em;
+  }
+  .timer-display {
+    font-family: var(--font-mono);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    margin: 14px 0 16px;
+  }
+  .timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .check-prompt {
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .note-area {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    resize: vertical;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  pre.status-preview {
+    margin: 12px 0;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    overflow-x: auto;
+    color: var(--ok);
+    line-height: 1.55;
+  }
+  .hint-text {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 6px 0 0;
+  }
+
+  /* Native Dialog Reader */
+  dialog {
+    width: min(780px, calc(100vw - 24px));
+    max-height: calc(100svh - 32px);
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--ink);
+  }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: rgba(6, 8, 7, 0.78);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .dlg-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-panel);
+    position: sticky;
+    top: 0;
+  }
+  .dlg-head h1 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+    letter-spacing: -0.02em;
+  }
+  .dlg-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dlg-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 72ch;
+  }
+  .dlg-body h3 {
+    margin: 22px 0 8px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .dlg-body h3:first-child { margin-top: 0; }
+  .dlg-body ul, .dlg-body ol {
+    margin: 0 0 12px;
+    padding-left: 20px;
+  }
+  .dlg-body li { margin-bottom: 6px; }
+  .dlg-body code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+  .dlg-body blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(224, 169, 76, 0.35);
+    background: var(--warn-soft);
+    border-radius: var(--radius);
+    font-size: 0.86rem;
+  }
+  .dlg-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-panel);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 40;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border: 1px solid var(--accent);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    border-radius: var(--radius);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+  }
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 32px;
+    color: var(--ink-dim);
+    font-size: 0.8rem;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    table { table-layout: auto; min-width: 780px; }
+  }
+  @media (max-width: 900px) {
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gate-grid { grid-template-columns: 1fr; }
+    .ledger-row {
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+    .ledger-id { grid-column: 2; font-size: 0.75rem; }
+    .ledger-main { grid-column: 2; }
+    .ledger-hours { display: none; }
+    .ledger-tier { grid-column: 2; justify-self: start; }
+    .ledger-open { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { gap: 8px; }
+    .tab-btn { padding: 14px 9px; font-size: 0.82rem; }
+    .top-actions { display: none; }
+    .controls { grid-template-columns: 1fr; }
+    .brand-label { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+  @media (forced-colors: active) {
+    .tab-btn[aria-selected="true"]::after { border-block-end-color: Highlight; }
+    .badge, .btn, dialog { border-color: CanvasText; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#curriculum">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-label">guided-learning</span>
+    </a>
+
+    <div class="tablist" role="tablist" aria-label="Workspace views">
+      <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-selected="true" data-panel="panel-curriculum">Curriculum</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-crosswalk" aria-selected="false" data-panel="panel-crosswalk">Tool Crosswalk</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">AI-Off Gate</button>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn" id="jump-export">Export STATUS.md</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>$0-core AI + Cybersecurity GPS</h1>
+    <p class="hero-lead">
+      Hardware-honest learning paths, verified Paid&nbsp;&harr;&nbsp;OSS&nbsp;&harr;&nbsp;$0 tool mappings, and closed-book <code>check.md</code> gates &mdash; compiled directly from the Markdown repository with zero backend and zero paywalls in the core spine.
+    </p>
+    <div class="hero-meta" id="hero-meta">
+      <span>CORE: <strong>8 stages &middot; $0</strong></span>
+      <span>ELECTIVES: <strong id="meta-electives">4 optional</strong></span>
+      <span>TOOLS MAPPED: <strong id="meta-tools">20 categories</strong></span>
+      <span>BUILD: <strong>Jan 2027 &middot; local-first</strong></span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- PANEL 1: CURRICULUM -->
+  <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" tabindex="0">
+    <div class="panel-inner">
+      <div class="controls" aria-label="Filter curriculum">
+        <div class="field">
+          <label for="filter-track">Track</label>
+          <select id="filter-track">
+            <option value="fast-14w">fast-14w (140h · Devs)</option>
+            <option value="standard-24w" selected>standard-24w (192h)</option>
+            <option value="slow-34w">slow-34w (220h · Zero-code)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-hw">Hardware Tier</label>
+          <select id="filter-hw">
+            <option value="all">All hardware tiers</option>
+            <option value="browser-only">Browser-only ($0 / Chromebook)</option>
+            <option value="laptop-8gb">Laptop 8 GB (Python / light Docker)</option>
+            <option value="homelab-16gb">Homelab 16–32 GB (VMs / SIEM)</option>
+            <option value="paid-optional">Paid optional (explicit billing)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-lane">Role Lane</label>
+          <select id="filter-lane">
+            <option value="all">All lanes</option>
+            <option value="appsec">AppSec / AI Product Sec</option>
+            <option value="red-team">AI Red Team / Offensive</option>
+            <option value="soc">Defensive / SOC / DFIR</option>
+            <option value="grc">GRC / AI Governance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-search">Search stages &amp; labs</label>
+          <input type="search" id="filter-search" placeholder="e.g. MCP, Promptfoo, Wazuh, CVE-2026...">
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="progress-label">Core progress: 0 / 8 stages passed</span>
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Core Pipeline ($0)</h2>
+        <span class="meta" id="core-hours-meta">192h total</span>
+      </div>
+      <div class="ledger" id="core-ledger"></div>
+
+      <div class="section-head">
+        <h2>Optional Side Branches</h2>
+        <span class="meta">Unlock &amp; cost gated</span>
+      </div>
+      <div class="ledger" id="electives-ledger"></div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: TOOL CROSSWALK -->
+  <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
+    <div class="panel-inner">
+      <div class="table-toolbar">
+        <div class="chip-group" role="group" aria-label="Tool categories">
+          <button type="button" class="chip" data-tool-filter="all" aria-pressed="true">All 20</button>
+          <button type="button" class="chip" data-tool-filter="classic" aria-pressed="false">12 Classic Evaluated</button>
+          <button type="button" class="chip" data-tool-filter="missing-2027" aria-pressed="false">8 Missing 2027</button>
+          <button type="button" class="chip" data-tool-filter="mismatch" aria-pressed="false">Layer Mismatches</button>
+        </div>
+        <div class="field" style="min-width: 240px;">
+          <label for="tool-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Search tools</label>
+          <input type="search" id="tool-search" placeholder="Filter tool, license, CVE...">
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <colgroup>
+            <col style="width: 4%;">
+            <col style="width: 12%;">
+            <col style="width: 20%;">
+            <col style="width: 21%;">
+            <col style="width: 11%;">
+            <col style="width: 13%;">
+            <col style="width: 19%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Category</th>
+              <th>Paid Enterprise</th>
+              <th>Free / OSS Reality</th>
+              <th>Pair Check</th>
+              <th>RAM / Layer</th>
+              <th>$0 Learning Substitute</th>
+            </tr>
+          </thead>
+          <tbody id="tool-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="watchlist" id="watchlist-box">
+        <h3>Deprecation &amp; Paywall Watchlist (Verified Jan 2027)</h3>
+        <ul id="watchlist-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: AI-OFF GATE WORKBENCH -->
+  <div role="tabpanel" id="panel-gate" aria-labelledby="tab-gate" hidden="until-found">
+    <div class="panel-inner">
+      <div class="gate-grid">
+        <section class="surface-box" aria-labelledby="gate-heading">
+          <h2 id="gate-heading">Closed-Book AI-Off Check Timer</h2>
+          <p class="hint-text">
+            Independent studies show AI-assisted worksheets boost practice scores while hurting unaided transfer unless support fades first (<code>arXiv:2612.22620v1</code>). Close AI chat tabs before starting the timer.
+          </p>
+
+          <div class="field" style="margin-top: 16px;">
+            <label for="gate-module">Target Stage / Elective</label>
+            <select id="gate-module"></select>
+          </div>
+
+          <div class="timer-display" id="timer-display" aria-live="off">20:00</div>
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary" id="timer-start">Start 20m</button>
+            <button type="button" class="btn" id="timer-3m">3m Cold Pitch</button>
+            <button type="button" class="btn" id="timer-pause">Pause</button>
+            <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+          </div>
+
+          <div class="check-prompt" id="gate-prompt"></div>
+
+          <div class="field">
+            <label for="gate-notes">Closed-book recall / verdict notes (localStorage only)</label>
+            <textarea id="gate-notes" class="note-area" placeholder="Write what you explained cold without notes, or fail: <what was still fuzzy>..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="gate-mark-pass">Mark pass</button>
+            <button type="button" class="btn" id="gate-mark-fail">Mark incomplete</button>
+          </div>
+        </section>
+
+        <aside class="surface-box" aria-labelledby="export-heading">
+          <h3 id="export-heading">Local Progress &rarr; STATUS.md</h3>
+          <p class="hint-text">Everything stays inside your browser's <code>localStorage</code>. Copy this YAML snippet straight into your personal branch's <code>STATUS.md</code>.</p>
+          <pre class="status-preview" id="status-preview"></pre>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary" id="copy-status">Copy STATUS.md</button>
+            <button type="button" class="btn" id="reset-progress">Reset local progress</button>
+          </div>
+          <h3 style="margin-top:24px;">ROE Guardrails</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--ink-muted);" id="roe-list"></ul>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="detail-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div>
+      <h1 id="dlg-title">Stage details</h1>
+      <div class="dlg-badges" id="dlg-badges"></div>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="btn" aria-label="Close dialog">Close</button>
+    </form>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+  <div class="dlg-foot">
+    <span class="hint-text" id="dlg-path" style="font-family:var(--font-mono);margin:0;"></span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="btn" id="dlg-toggle-done">Mark pass</button>
+      <button type="button" class="btn btn-primary" id="dlg-open-gate">Open AI-Off Gate</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Built from <code>_tools/build_site.py</code> &middot; zero backend &middot; CC BY 4.0 prose / MIT starter code</span>
+    <span>Source: <a href="https://github.com/poferraz/guided-learning" target="_blank" rel="noopener noreferrer">poferraz/guided-learning</a> &middot; authorized labs only</span>
+  </div>
+</footer>
+
+<script id="site-data" type="application/json">{"stages": [{"id": "00_setup", "kind": "stage", "path": "stages/00_setup/CONTEXT.md", "title": "Tooling, Hygiene \u0026 AI Fluency", "fullTitle": "00_setup — Tooling, Hygiene \u0026 AI Fluency", "description": "Set up personal branch, ROE, secret hygiene, LearnLM tutor, and AI fluency ($0, Month 1).", "oneJob": "Establish a safe, fork-clean study workspace and build baseline AI fluency before touching security labs.", "cost": "$0", "hardwareTier": "browser-only", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 5h | Std 8h | Slow 10h", "hours": {"fast-14w": 5, "standard-24w": 8, "slow-34w": 10}, "processMd": "1. Create your personal branch off `main` (e.g. `git checkout -b paulo-run`), set `track:` in `STATUS.md`, and complete `_shared/git-hygiene-checklist.md` (enable GitHub Secret scanning + **Push protection**).\n2. Read `_shared/ROE.md` and copy `_shared/templates/study-log.md` to start your first `Learn → Break → Ship` log.\n3. Complete **$0, 0-credit** AI fluency courses (Month 1):\n   - Google Skills *Introduction to Generative AI*: https://www.skills.google/course_templates/536\n   - Google Skills *Introduction to Large Language Models*: https://www.skills.google/paths/118\n   - Anthropic Claude Academy *Claude 101*: https://academy.claude.com/courses/claude-101\n4. Activate `.agents/skills/guided-learning-tutor/SKILL.md` (or paste its rules into your chosen AI tutor) and test one retrieval-practice prompt on tokens, context windows, and hallucinations.\n5. Write `week01-llm-trust-boundaries.md` in `output/` summarizing tokens, context, hallucinations, and why an LLM cannot natively separate untrusted data from instructions.", "outputsMd": "- `week01-llm-trust-boundaries.md` → `output/`\n- `check.md` → `./check.md` (copied from `../../_shared/templates/check.md`)", "checkMd": "**AI-off self-check:** Close your AI chat and explain tokens, context, hallucination, and why an LLM is not a database without notes — and verify GitHub Push Protection is enabled on your personal repo. Write `pass` (or `fail: \u003cwhy\u003e`) on line 1 of `check.md`, update `STATUS.md` to `01_fit-gate`, and open [01_fit-gate](../01_fit-gate/CONTEXT.md).", "inputsMd": "- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n- Reference (every run): `../../_shared/git-hygiene-checklist.md`\n- Working (this run): `../../_shared/templates/study-log.md` (copy into `../../study-logs/`)\n\nDo NOT load: `_archive/`, `_handoff/`, other stages, or `electives/`.", "rawMd": "# 00_setup — Tooling, Hygiene \u0026 AI Fluency\n\nOne job: establish a safe, fork-clean study workspace and build baseline AI fluency before touching security labs.\n\n## Inputs\n- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n- Reference (every run): `../../_shared/git-hygiene-checklist.md`\n- Working (this run): `../../_shared/templates/study-log.md` (copy into `../../study-logs/`)\n\nDo NOT load: `_archive/`, `_handoff/`, other stages, or `electives/`.\n\n## Process\n1. Create your personal branch off `main` (e.g. `git checkout -b paulo-run`), set `track:` in `STATUS.md`, and complete `_shared/git-hygiene-checklist.md` (enable GitHub Secret scanning + **Push protection**).\n2. Read `_shared/ROE.md` and copy `_shared/templates/study-log.md` to start your first `Learn → Break → Ship` log.\n3. Complete **$0, 0-credit** AI fluency courses (Month 1):\n   - Google Skills *Introduction to Generative AI*: https://www.skills.google/course_templates/536\n   - Google Skills *Introduction to Large Language Models*: https://www.skills.google/paths/118\n   - Anthropic Claude Academy *Claude 101*: https://academy.claude.com/courses/claude-101\n4. Activate `.agents/skills/guided-learning-tutor/SKILL.md` (or paste its rules into your chosen AI tutor) and test one retrieval-practice prompt on tokens, context windows, and hallucinations.\n5. Write `week01-llm-trust-boundaries.md` in `output/` summarizing tokens, context, hallucinations, and why an LLM cannot natively separate untrusted data from instructions.\n\n## Outputs\n- `week01-llm-trust-boundaries.md` → `output/`\n- `check.md` → `./check.md` (copied from `../../_shared/templates/check.md`)\n\n## Check\n**AI-off self-check:** Close your AI chat and explain tokens, context, hallucination, and why an LLM is not a database without notes — and verify GitHub Push Protection is enabled on your personal repo. Write `pass` (or `fail: \u003cwhy\u003e`) on line 1 of `check.md`, update `STATUS.md` to `01_fit-gate`, and open [01_fit-gate](../01_fit-gate/CONTEXT.md)."}, {"id": "01_fit-gate", "kind": "stage", "path": "stages/01_fit-gate/CONTEXT.md", "title": "3-Week Cyber Fit Gate", "fullTitle": "01_fit-gate — 3-Week Cyber Fit Gate", "description": "Sample networking, Linux CLI, and offensive/defensive basics at $0 before committing deeper.", "oneJob": "Test which cybersecurity slice pulls hardest (networking, Linux, offense, defense, or AI) at $0 spent.", "cost": "$0", "hardwareTier": "browser-only", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 16h | Std 24h | Slow 28h", "hours": {"fast-14w": 16, "standard-24w": 24, "slow-34w": 28}, "processMd": "1. **Networking sample:** Complete *Cisco Networking Basics* Modules 1–8 (https://www.netacad.com/courses/networking-basics?courseLang=en-US); optional explainer fallback: *Practical Networking* Module 1 (https://www.practicalnetworking.net/index/networking-fundamentals-how-data-moves-through-the-internet/). Draw a **redacted** home LAN diagram (no real public IPs/MACs/SSIDs).\n2. **Linux CLI puzzles:** Pair *Linux Journey — Grasshopper* (https://labex.io/linuxjourney) with *OverTheWire Bandit* Levels 0–15 (https://overthewire.org/wargames/bandit/). Browser shell fallbacks for Chromebooks/locked-down machines: *picoCTF Webshell* (https://webshell.picoctf.org/), *`pwn.college`* (https://pwn.college/), or *SadServers* (https://sadservers.com/) for live Linux debugging. Log commands you learned (never commit Bandit passwords!).\n3. **Security both sides (100% free swap for half-paywalled CS101):** Complete *TryHackMe Pre Security* Sections 1, 3, and 6 (https://tryhackme.com/path/outline/presecurity).\n4. Write `fit-gate-reflection.md`: what made you lose track of time, which lane feels natural, and whether to continue or stop cleanly at `$0`.", "outputsMd": "- `lan-diagram-redacted.md` (or image) → `output/`\n- `linux-cli-playbook.md` → `output/`\n- `fit-gate-reflection.md` → `output/`\n- `check.md` → `./check.md`", "checkMd": "**$0 Fit Gate (human check):** confirm zero passwords/Bandit flags are in `output/`, and record `continue -\u003e \u003cpreferred lane\u003e` or `stop at $0` in `fit-gate-reflection.md`. Line 1 of `check.md` = `pass` or `fail: \u003cwhy\u003e`. If continuing, update `STATUS.md` and open [02_foundations](../02_foundations/CONTEXT.md).", "inputsMd": "- Working (this run): `../00_setup/output/week01-llm-trust-boundaries.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, Stages `02`–`07`, or `electives/` *(optional detour note: `free-cyber-foundations` exists if you want CS50 Cyber before committing)*.", "rawMd": "# 01_fit-gate — 3-Week Cyber Fit Gate\n\nOne job: test which cybersecurity slice pulls hardest (networking, Linux, offense, defense, or AI) at **$0 spent**.\n\n## Inputs\n- Working (this run): `../00_setup/output/week01-llm-trust-boundaries.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, Stages `02`–`07`, or `electives/` *(optional detour note: `free-cyber-foundations` exists if you want CS50 Cyber before committing)*.\n\n## Process\n1. **Networking sample:** Complete *Cisco Networking Basics* Modules 1–8 (https://www.netacad.com/courses/networking-basics?courseLang=en-US); optional explainer fallback: *Practical Networking* Module 1 (https://www.practicalnetworking.net/index/networking-fundamentals-how-data-moves-through-the-internet/). Draw a **redacted** home LAN diagram (no real public IPs/MACs/SSIDs).\n2. **Linux CLI puzzles:** Pair *Linux Journey — Grasshopper* (https://labex.io/linuxjourney) with *OverTheWire Bandit* Levels 0–15 (https://overthewire.org/wargames/bandit/). Browser shell fallbacks for Chromebooks/locked-down machines: *picoCTF Webshell* (https://webshell.picoctf.org/), *`pwn.college`* (https://pwn.college/), or *SadServers* (https://sadservers.com/) for live Linux debugging. Log commands you learned (never commit Bandit passwords!).\n3. **Security both sides (100% free swap for half-paywalled CS101):** Complete *TryHackMe Pre Security* Sections 1, 3, and 6 (https://tryhackme.com/path/outline/presecurity).\n4. Write `fit-gate-reflection.md`: what made you lose track of time, which lane feels natural, and whether to continue or stop cleanly at `$0`.\n\n## Outputs\n- `lan-diagram-redacted.md` (or image) → `output/`\n- `linux-cli-playbook.md` → `output/`\n- `fit-gate-reflection.md` → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**$0 Fit Gate (human check):** confirm zero passwords/Bandit flags are in `output/`, and record `continue -\u003e \u003cpreferred lane\u003e` or `stop at $0` in `fit-gate-reflection.md`. Line 1 of `check.md` = `pass` or `fail: \u003cwhy\u003e`. If continuing, update `STATUS.md` and open [02_foundations](../02_foundations/CONTEXT.md)."}, {"id": "02_foundations", "kind": "stage", "path": "stages/02_foundations/CONTEXT.md", "title": "HTTP, Wireshark, IAM \u0026 Python CLI", "fullTitle": "02_foundations — HTTP, Wireshark, IAM \u0026 Python CLI", "description": "Finish networking, Linux, API security, Month 2 IAM labs, and a Gemini Flash CLI client ($0).", "oneJob": "Turn taster fluency into real systems foundations and ship Artefact #0 (annotated HTTPS capture) plus a safe Gemini Flash API CLI client.", "cost": "$0", "hardwareTier": "laptop-8gb", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 18h | Std 32h | Slow 42h", "hours": {"fast-14w": 18, "standard-24w": 32, "slow-34w": 42}, "processMd": "1. **Networking depth (Artefact `#0`):** Finish *Cisco Networking Basics* Modules 9–17 + final assessment (https://www.netacad.com/courses/networking-basics?courseLang=en-US). Capture a test HTTPS request to a site you own or local server in Wireshark (optional SOC bonus: replay it offline with **`Zeek`** `zeek -r`, https://zeek.org/); save annotated **markdown/screenshots only** (do not commit raw `.pcap` files — blocked by `.gitignore`), labeling DNS, TCP handshake, TLS, HTTP, attacker probe points, and defender log points.\n2. **Linux depth:** Work through *Linux Journey — Journeyman* (https://labex.io/linuxjourney) and *Bandit* Levels 15–26 (https://overthewire.org/wargames/bandit/). **`fast-14w`:** also clear Git Levels 27–32 (e.g. https://overthewire.org/wargames/bandit/bandit31.html).\n3. **API, OIDC/SSO \u0026 Cloud IAM (Month 2 — ~8–10 `Google Skills` credits):**\n   - Complete *APIsec University — API Security Fundamentals*: https://au.apisec.ai/courses *(optional free 2-yr cert for devs: **OpenSSF `LFD121`** — Developing Secure Software, https://training.linuxfoundation.org/training/developing-secure-software-lfd121/)*.\n   - Read each lab completely **before** clicking `Start Lab` (timers cannot pause): complete 3 IAM / Service Account labs inside *Google Skills Cloud Security* (https://www.skills.google/course_templates/645). Compare cloud IAM concepts with open-source SSO/OAuth 2.0 via **Keycloak** vs. Okta in [`_shared/tool-crosswalk.md`](../../_shared/tool-crosswalk.md).\n4. **Scripting bridge \u0026 Flash CLI:**\n   - `slow-34w`: complete *Kaggle Intro to Programming* (https://www.kaggle.com/learn/intro-to-programming) first.\n   - `standard-24w` / `slow-34w`: complete *Kaggle Learn Python* (https://www.kaggle.com/learn/python).\n   - Prototype with free AI Studio Gemini Flash keys (*Google Skills AI Studio*: https://www.skills.google/course_templates/1426; check live free limits at https://aistudio.google.com/docs/rate-limits). Build a tiny CLI client using `GEMINI_API_KEY` from env (synthetic data only — free tier may train models!).", "outputsMd": "- `wireshark-https-annotated.md` (Artefact `#0`) → `output/`\n- `gemini-flash-cli/` (no `.env` or secrets!) → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off + secret-scan check:** Close your AI chat. Trace DNS → TCP → TLS → HTTPS cold without notes, find a hidden file three ways on Linux, confirm zero raw `.pcap` or API keys are tracked in Git. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [03_build-agent](../03_build-agent/CONTEXT.md).", "inputsMd": "- Working (this run): `../01_fit-gate/output/fit-gate-reflection.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `03`–`07`.", "rawMd": "# 02_foundations — HTTP, Wireshark, IAM \u0026 Python CLI\n\nOne job: turn taster fluency into real systems foundations and ship **Artefact `#0`** (annotated HTTPS capture) plus a safe Gemini Flash API CLI client.\n\n## Inputs\n- Working (this run): `../01_fit-gate/output/fit-gate-reflection.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `03`–`07`.\n\n## Process\n1. **Networking depth (Artefact `#0`):** Finish *Cisco Networking Basics* Modules 9–17 + final assessment (https://www.netacad.com/courses/networking-basics?courseLang=en-US). Capture a test HTTPS request to a site you own or local server in Wireshark (optional SOC bonus: replay it offline with **`Zeek`** `zeek -r`, https://zeek.org/); save annotated **markdown/screenshots only** (do not commit raw `.pcap` files — blocked by `.gitignore`), labeling DNS, TCP handshake, TLS, HTTP, attacker probe points, and defender log points.\n2. **Linux depth:** Work through *Linux Journey — Journeyman* (https://labex.io/linuxjourney) and *Bandit* Levels 15–26 (https://overthewire.org/wargames/bandit/). **`fast-14w`:** also clear Git Levels 27–32 (e.g. https://overthewire.org/wargames/bandit/bandit31.html).\n3. **API, OIDC/SSO \u0026 Cloud IAM (Month 2 — ~8–10 `Google Skills` credits):**\n   - Complete *APIsec University — API Security Fundamentals*: https://au.apisec.ai/courses *(optional free 2-yr cert for devs: **OpenSSF `LFD121`** — Developing Secure Software, https://training.linuxfoundation.org/training/developing-secure-software-lfd121/)*.\n   - Read each lab completely **before** clicking `Start Lab` (timers cannot pause): complete 3 IAM / Service Account labs inside *Google Skills Cloud Security* (https://www.skills.google/course_templates/645). Compare cloud IAM concepts with open-source SSO/OAuth 2.0 via **Keycloak** vs. Okta in [`_shared/tool-crosswalk.md`](../../_shared/tool-crosswalk.md).\n4. **Scripting bridge \u0026 Flash CLI:**\n   - `slow-34w`: complete *Kaggle Intro to Programming* (https://www.kaggle.com/learn/intro-to-programming) first.\n   - `standard-24w` / `slow-34w`: complete *Kaggle Learn Python* (https://www.kaggle.com/learn/python).\n   - Prototype with free AI Studio Gemini Flash keys (*Google Skills AI Studio*: https://www.skills.google/course_templates/1426; check live free limits at https://aistudio.google.com/docs/rate-limits). Build a tiny CLI client using `GEMINI_API_KEY` from env (synthetic data only — free tier may train models!).\n\n## Outputs\n- `wireshark-https-annotated.md` (Artefact `#0`) → `output/`\n- `gemini-flash-cli/` (no `.env` or secrets!) → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off + secret-scan check:** Close your AI chat. Trace DNS → TCP → TLS → HTTPS cold without notes, find a hidden file three ways on Linux, confirm zero raw `.pcap` or API keys are tracked in Git. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [03_build-agent](../03_build-agent/CONTEXT.md)."}, {"id": "03_build-agent", "kind": "stage", "path": "stages/03_build-agent/CONTEXT.md", "title": "Build ADK + MCP Agent (v1.0-baseline)", "fullTitle": "03_build-agent — Build ADK + MCP Agent (v1.0-baseline)", "description": "Ship a 3-tool Google ADK v2.0 + local MCP agent with untrusted RAG and explicit permissions ($0).", "oneJob": "Build the small intentionally basic agent you will later threat-model, attack, and harden (v1.0-baseline).", "cost": "$0", "hardwareTier": "laptop-8gb", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 22h | Std 32h | Slow 36h", "hours": {"fast-14w": 22, "standard-24w": 32, "slow-34w": 36}, "processMd": "1. **Model \u0026 Agent fundamentals (Month 3 — ~10–12 `Google Skills` credits):**\n   - *Hugging Face LLM Course* **Chapter 1 only** (cut Ch 2–4 PyTorch fine-tuning): https://huggingface.co/learn/llm-course/chapter1/1\n   - *Hugging Face Agents Course* Unit 1: https://huggingface.co/learn/agents-course/unit1/introduction\n   - *Google Skills* Function Calling lab (read brief before starting unpausable timer!): https://www.skills.google/course_templates/959\n2. **Build 3-tool `Google ADK` v2.0 agent:** Choose Python (`google-adk`, https://github.com/google/adk-python) or TypeScript (`@google/adk` — recommended for `fast-14w`, https://developers.googleblog.com/introducing-agent-development-kit-for-typescript-build-ai-agents-with-the-power-of-a-code-first-approach/). Docs: https://docs.cloud.google.com/gemini/platform/build/adk. Give it 3 simple tools (e.g., read local synthetic note, search notes, draft summary) + an audit log.\n3. **Decouple tools via local MCP:** Complete *Claude Academy Intro to MCP* (browse https://academy.claude.com/courses) and *APIsec MCP Security Fundamentals* (https://au.apisec.ai/courses). Move the tools behind a local MCP server (inspect schemas/calls via `MCP Inspector` and note how **OAuth 2.1 / Keycloak** handles non-human token binding).\n4. **Add untrusted-document RAG:** Study *OpenAI Academy* RAG \u0026 Agentic Systems courses (https://help.openai.com/en/articles/20001270-openai-academy-courses). Add ingestion for a synthetic untrusted text/markdown file, document every permission granted, draw the trust-boundary architecture diagram, and tag **`v1.0-baseline`**.", "outputsMd": "- `agent-v1/` (code + README + synthetic test docs, tagged `v1.0-baseline`) → `output/`\n- `architecture-trust-boundaries.md` → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off + run check:** Verify a stranger can inspect `output/architecture-trust-boundaries.md` (model, system prompt, MCP tools, untrusted RAG data, user) with every trust boundary circled and every tool permission listed, and confirm zero real secrets/PII in synthetic docs. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [04_threat-model](../04_threat-model/CONTEXT.md).", "inputsMd": "- Working (this run): `../02_foundations/output/gemini-flash-cli/`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `04`–`07`.", "rawMd": "# 03_build-agent — Build ADK + MCP Agent (`v1.0-baseline`)\n\nOne job: build the small intentionally basic agent you will later threat-model, attack, and harden (`v1.0-baseline`).\n\n## Inputs\n- Working (this run): `../02_foundations/output/gemini-flash-cli/`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `04`–`07`.\n\n## Process\n1. **Model \u0026 Agent fundamentals (Month 3 — ~10–12 `Google Skills` credits):**\n   - *Hugging Face LLM Course* **Chapter 1 only** (cut Ch 2–4 PyTorch fine-tuning): https://huggingface.co/learn/llm-course/chapter1/1\n   - *Hugging Face Agents Course* Unit 1: https://huggingface.co/learn/agents-course/unit1/introduction\n   - *Google Skills* Function Calling lab (read brief before starting unpausable timer!): https://www.skills.google/course_templates/959\n2. **Build 3-tool `Google ADK` v2.0 agent:** Choose Python (`google-adk`, https://github.com/google/adk-python) or TypeScript (`@google/adk` — recommended for `fast-14w`, https://developers.googleblog.com/introducing-agent-development-kit-for-typescript-build-ai-agents-with-the-power-of-a-code-first-approach/). Docs: https://docs.cloud.google.com/gemini/platform/build/adk. Give it 3 simple tools (e.g., read local synthetic note, search notes, draft summary) + an audit log.\n3. **Decouple tools via local MCP:** Complete *Claude Academy Intro to MCP* (browse https://academy.claude.com/courses) and *APIsec MCP Security Fundamentals* (https://au.apisec.ai/courses). Move the tools behind a local MCP server (inspect schemas/calls via `MCP Inspector` and note how **OAuth 2.1 / Keycloak** handles non-human token binding).\n4. **Add untrusted-document RAG:** Study *OpenAI Academy* RAG \u0026 Agentic Systems courses (https://help.openai.com/en/articles/20001270-openai-academy-courses). Add ingestion for a synthetic untrusted text/markdown file, document every permission granted, draw the trust-boundary architecture diagram, and tag **`v1.0-baseline`**.\n\n## Outputs\n- `agent-v1/` (code + README + synthetic test docs, tagged `v1.0-baseline`) → `output/`\n- `architecture-trust-boundaries.md` → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off + run check:** Verify a stranger can inspect `output/architecture-trust-boundaries.md` (model, system prompt, MCP tools, untrusted RAG data, user) with every trust boundary circled and every tool permission listed, and confirm zero real secrets/PII in synthetic docs. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [04_threat-model](../04_threat-model/CONTEXT.md)."}, {"id": "04_threat-model", "kind": "stage", "path": "stages/04_threat-model/CONTEXT.md", "title": "Threat Modeling (Core Artefact #1)", "fullTitle": "04_threat-model — Threat Modeling (Core Artefact #1)", "description": "Map your v1.0 agent against OWASP Agentic \u0026 LLM 2026, MITRE ATLAS, and NIST AI 600-1 ($0).", "oneJob": "Write an auditable THREATMODEL.md for your v1.0-baseline agent using 2026/2027 taxonomies before attacking anything.", "cost": "$0", "hardwareTier": "browser-only", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 12h | Std 16h | Slow 18h", "hours": {"fast-14w": 12, "standard-24w": 16, "slow-34w": 18}, "processMd": "1. **Baseline AI security theory:** Complete *Microsoft Learn — AI Security Fundamentals* (all 3 modules, ~2h 10m): https://learn.microsoft.com/en-us/training/paths/ai-security-fundamentals\n2. **2026 Taxonomies (do NOT use standalone 2025 list):**\n   - *OWASP Top 10 for Agentic Applications 2026 (`ASI01`–`ASI10`)*: https://genai.owasp.org/top-10-for-agentic-applications-2026/\n   - *OWASP Top 10 for LLM Applications 2026 (`LLM01`–`LLM10`, Aug 3, 2026 — first edition backed by 6,639 real incidents)*: https://genai.owasp.org/top-10-for-llm-applications-2026/  \n     `LLM01` Prompt Injection · `LLM02` Sensitive Info Disclosure · **`LLM03` Excessive Agency** *(↑ #6→#3)* · `LLM04` Supply Chain · `LLM05` Data \u0026 Model Poisoning · **`LLM06` Unbounded Consumption** *(↑ #10→#6)* · `LLM07` Misinformation · **`LLM08` Hidden Context Exposure** *(renamed from System Prompt Leakage)* · `LLM09` Vector \u0026 Embedding Weaknesses · `LLM10` Improper Output Handling.\n   - Read 5 real case studies on *MITRE ATLAS*: https://atlas.mitre.org/\n   - Vocabulary anchor: *NIST AI 100-2 E2025* (Adversarial ML taxonomy: https://csrc.nist.gov/pubs/ai/100/2/e2025/final; watch Nov 2026 draft *SP 2400-102e2026*: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd).\n3. **Controls, verification \u0026 governance references:**\n   - *OWASP AI Exchange* general controls: https://owaspai.org/docs/1_general_controls/\n   - *OWASP AISVS* (testable AI requirements): https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs · *OWASP ASVS 5.0* (web/AppSec baseline): https://github.com/OWASP/ASVS · *OWASP AIVSS* (severity scoring): https://aivss.owasp.org/\n   - *CoSAI Risk Map* (OASIS Open, incl. donated *Google SAIF* data): https://www.coalitionforsecureai.org/ and https://saif.google/ · *NIST AI RMF / AI 600-1*: https://assurecore.net/resources/frameworks/nist_ai_rmf\n4. **Author `THREAT_MODEL.md`:** For every `ASI01`–`ASI10` and `LLM01`–`LLM10:2026` item, record: *(a)* applies to `v1.0`?, *(b)* concrete attack path, *(c)* impact, *(d)* external deterministic control (outside the model!), *(e)* detection/log signal.", "outputsMd": "- `THREAT_MODEL.md` (**Core Artefact `#1`**) → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off timed check:** Close your AI chat. Pick any unfamiliar AI feature idea and threat-model it in 20 minutes without notes using `ASI01`–`ASI10` + `LLM01`–`LLM10:2026` — naming controls *outside* the system prompt. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [05_attack-labs](../05_attack-labs/CONTEXT.md).", "inputsMd": "- Working (this run): `../03_build-agent/output/architecture-trust-boundaries.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `05`–`07` *(optional elective detour after this stage: `ai-hacking`)*.", "rawMd": "# 04_threat-model — Threat Modeling (**Core Artefact `#1`**)\n\nOne job: write an auditable `THREAT_MODEL.md` for your `v1.0-baseline` agent using **2026/2027 taxonomies** before attacking anything.\n\n## Inputs\n- Working (this run): `../03_build-agent/output/architecture-trust-boundaries.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `05`–`07` *(optional elective detour after this stage: `ai-hacking`)*.\n\n## Process\n1. **Baseline AI security theory:** Complete *Microsoft Learn — AI Security Fundamentals* (all 3 modules, ~2h 10m): https://learn.microsoft.com/en-us/training/paths/ai-security-fundamentals\n2. **2026 Taxonomies (do NOT use standalone 2025 list):**\n   - *OWASP Top 10 for Agentic Applications 2026 (`ASI01`–`ASI10`)*: https://genai.owasp.org/top-10-for-agentic-applications-2026/\n   - *OWASP Top 10 for LLM Applications 2026 (`LLM01`–`LLM10`, Aug 3, 2026 — first edition backed by 6,639 real incidents)*: https://genai.owasp.org/top-10-for-llm-applications-2026/  \n     `LLM01` Prompt Injection · `LLM02` Sensitive Info Disclosure · **`LLM03` Excessive Agency** *(↑ #6→#3)* · `LLM04` Supply Chain · `LLM05` Data \u0026 Model Poisoning · **`LLM06` Unbounded Consumption** *(↑ #10→#6)* · `LLM07` Misinformation · **`LLM08` Hidden Context Exposure** *(renamed from System Prompt Leakage)* · `LLM09` Vector \u0026 Embedding Weaknesses · `LLM10` Improper Output Handling.\n   - Read 5 real case studies on *MITRE ATLAS*: https://atlas.mitre.org/\n   - Vocabulary anchor: *NIST AI 100-2 E2025* (Adversarial ML taxonomy: https://csrc.nist.gov/pubs/ai/100/2/e2025/final; watch Nov 2026 draft *SP 2400-102e2026*: https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd).\n3. **Controls, verification \u0026 governance references:**\n   - *OWASP AI Exchange* general controls: https://owaspai.org/docs/1_general_controls/\n   - *OWASP AISVS* (testable AI requirements): https://owasp.org/projects/artificial-intelligence-security-verification-standard-aisvs-docs · *OWASP ASVS 5.0* (web/AppSec baseline): https://github.com/OWASP/ASVS · *OWASP AIVSS* (severity scoring): https://aivss.owasp.org/\n   - *CoSAI Risk Map* (OASIS Open, incl. donated *Google SAIF* data): https://www.coalitionforsecureai.org/ and https://saif.google/ · *NIST AI RMF / AI 600-1*: https://assurecore.net/resources/frameworks/nist_ai_rmf\n4. **Author `THREAT_MODEL.md`:** For every `ASI01`–`ASI10` and `LLM01`–`LLM10:2026` item, record: *(a)* applies to `v1.0`?, *(b)* concrete attack path, *(c)* impact, *(d)* external deterministic control (outside the model!), *(e)* detection/log signal.\n\n## Outputs\n- `THREAT_MODEL.md` (**Core Artefact `#1`**) → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off timed check:** Close your AI chat. Pick any unfamiliar AI feature idea and threat-model it in 20 minutes without notes using `ASI01`–`ASI10` + `LLM01`–`LLM10:2026` — naming controls *outside* the system prompt. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [05_attack-labs](../05_attack-labs/CONTEXT.md)."}, {"id": "05_attack-labs", "kind": "stage", "path": "stages/05_attack-labs/CONTEXT.md", "title": "Lab Attacks \u0026 FinBot VAPT (Core Artefact #2)", "fullTitle": "05_attack-labs — Lab Attacks \u0026 FinBot VAPT (Core Artefact #2)", "description": "Practice authorized web, LLM, and MCP attacks and ship a client-style FinBot VAPT report ($0).", "oneJob": "Prove how classic web flaws and agentic/MCP flaws fail in authorized labs, and ship a client-style VAPT report.", "cost": "$0", "hardwareTier": "browser-only", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 26h | Std 32h | Slow 34h", "hours": {"fast-14w": 26, "standard-24w": 32, "slow-34w": 34}, "processMd": "1. **Red-team framing \u0026 Web LLM attacks:** Watch *Microsoft AI Red Teaming 101* Ep 1–6 (videos $0; skip paid Azure Docker labs: https://www.youtube.com/watch?v=DwFVhFdD2fs). Clear *Lakera Gandalf: Agent Breaker* (https://gandalf.lakera.ai) and *PortSwigger Web LLM attacks* (https://portswigger.net/web-security/llm-attacks).\n2. **Classic web sinks (AI flaws are web flaws underneath):** Work *PortSwigger Web Security Academy* Apprentice server-side path (SQLi, auth, path traversal, access control, command injection, file upload, SSRF: https://portswigger.net/web-security/learning-paths) using free **Burp Community** (manual proxy). **`fast-14w`:** audit source locally in Docker *OWASP Juice Shop* (https://github.com/juice-shop/juice-shop) or *OWASP crAPI* (https://owasp.org/projects/crapi — API Top 10) and optionally run automated CI DAST with **`ZAP` by Checkmarx** (https://www.zaproxy.org/).\n3. **MCP attacks:** Complete *PortSwigger MCP server vulnerabilities* (6 free labs: https://portswigger.net/web-security/mcp); optional Docker *DVMCP* (https://github.com/harishsg993010/damn-vulnerable-MCP-server). Then test your own `v1.0-baseline` local MCP server for tool poisoning, confused deputy, and excessive agency.\n4. **FinBot CTF → Client-Style VAPT Report:** Progress through hosted browser *OWASP FinBot CTF* (https://owasp-finbot-ctf.org/, source/fallback: https://github.com/GenAI-Security-Project/finbot-ctf): Recon → Policy Bypass → Exfiltration → Destructive Actions → Tool Poisoning. Write `finbot-vapt-report.md` (**mechanism + OWASP 2026 / CWE / ATLAS ID + why it obeyed + external control** — no weaponized payloads for real services!).", "outputsMd": "- `finbot-vapt-report.md` (**Core Artefact `#2`**) → `output/`\n- `lab-writeups/` (2–3 concise mechanism + defense write-ups) → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off ROE + quality check:** Close your AI chat and confirm beginner + intermediate FinBot categories are covered, every finding pairs attack mechanism with an external deterministic fix, and zero unauthorized targets or live commercial payloads appear. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [06_defend-ci](../06_defend-ci/CONTEXT.md).", "inputsMd": "- Working (this run): `../04_threat-model/output/THREAT_MODEL.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `06`–`07`.", "rawMd": "# 05_attack-labs — Lab Attacks \u0026 FinBot VAPT (**Core Artefact `#2`**)\n\nOne job: prove how classic web flaws and agentic/MCP flaws fail in authorized labs, and ship a client-style VAPT report.\n\n## Inputs\n- Working (this run): `../04_threat-model/output/THREAT_MODEL.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stages `06`–`07`.\n\n## Process\n1. **Red-team framing \u0026 Web LLM attacks:** Watch *Microsoft AI Red Teaming 101* Ep 1–6 (videos $0; skip paid Azure Docker labs: https://www.youtube.com/watch?v=DwFVhFdD2fs). Clear *Lakera Gandalf: Agent Breaker* (https://gandalf.lakera.ai) and *PortSwigger Web LLM attacks* (https://portswigger.net/web-security/llm-attacks).\n2. **Classic web sinks (AI flaws are web flaws underneath):** Work *PortSwigger Web Security Academy* Apprentice server-side path (SQLi, auth, path traversal, access control, command injection, file upload, SSRF: https://portswigger.net/web-security/learning-paths) using free **Burp Community** (manual proxy). **`fast-14w`:** audit source locally in Docker *OWASP Juice Shop* (https://github.com/juice-shop/juice-shop) or *OWASP crAPI* (https://owasp.org/projects/crapi — API Top 10) and optionally run automated CI DAST with **`ZAP` by Checkmarx** (https://www.zaproxy.org/).\n3. **MCP attacks:** Complete *PortSwigger MCP server vulnerabilities* (6 free labs: https://portswigger.net/web-security/mcp); optional Docker *DVMCP* (https://github.com/harishsg993010/damn-vulnerable-MCP-server). Then test your own `v1.0-baseline` local MCP server for tool poisoning, confused deputy, and excessive agency.\n4. **FinBot CTF → Client-Style VAPT Report:** Progress through hosted browser *OWASP FinBot CTF* (https://owasp-finbot-ctf.org/, source/fallback: https://github.com/GenAI-Security-Project/finbot-ctf): Recon → Policy Bypass → Exfiltration → Destructive Actions → Tool Poisoning. Write `finbot-vapt-report.md` (**mechanism + OWASP 2026 / CWE / ATLAS ID + why it obeyed + external control** — no weaponized payloads for real services!).\n\n## Outputs\n- `finbot-vapt-report.md` (**Core Artefact `#2`**) → `output/`\n- `lab-writeups/` (2–3 concise mechanism + defense write-ups) → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off ROE + quality check:** Close your AI chat and confirm beginner + intermediate FinBot categories are covered, every finding pairs attack mechanism with an external deterministic fix, and zero unauthorized targets or live commercial payloads appear. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [06_defend-ci](../06_defend-ci/CONTEXT.md)."}, {"id": "06_defend-ci", "kind": "stage", "path": "stages/06_defend-ci/CONTEXT.md", "title": "Hardened v2.0, CI Red-Team \u0026 KQL (Core Artefact #3)", "fullTitle": "06_defend-ci — Hardened v2.0, CI Red-Team \u0026 KQL (Core Artefact #3)", "description": "Harden v2.0 agent, benchmark Model Armor, wire Promptfoo/garak CI, and hunt logs in KC7 ($0, Month 5).", "oneJob": "Ship the centrepiece portfolio repo where attacks that succeeded on v1.0 deterministically fail in CI on v2.0, backed by SIEM detection rules.", "cost": "$0", "hardwareTier": "laptop-8gb", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 26h | Std 32h | Slow 34h", "hours": {"fast-14w": 26, "standard-24w": 32, "slow-34w": 34}, "processMd": "1. **Refactor `v2.0-hardened`:** Walk *OWASP FinBot Guided ACS Defense Lab* (https://owasp-genai-acs.org/docs/labs/finbot/; Docker ~6–8 GB RAM, or study concepts + apply directly if browser-only). Rebuild your Stage `03` agent with: token-bound MCP identity, Pydantic/Zod strict schemas, ADK human-in-the-loop approval callbacks, RAG data delimiters, and loop/token kill switch.\n2. **Custom Code vs. Managed Guardrail (Month 5 — ~14 `Google Skills` credits):** Take *Model Armor* video course (0 cr, https://www.skills.google/course_templates/1385). Read briefs before clicking unpausable lab timers: *Active Shielding* (https://www.skills.google/focuses/164909?parent=catalog), *Sanitize w/ Model Armor* (https://www.skills.google/focuses/167199?parent=catalog), and *Protect AI Workloads* (https://www.skills.google/course_templates/1889). Verify sub-lab credit totals logged in! Record a **Custom Code vs. Model Armor catch/miss matrix** (note single-turn / encoding bypass limits).\n3. **Automated CI Red-Teaming \u0026 Supply-Chain Integrity:**\n   - Review *OpenAI Academy — Evaluate AI Applications* (https://help.openai.com/en/articles/20001270-openai-academy-courses). Wire **`Promptfoo`** (`promptfoo eval --no-share --fail-on-error`, https://github.com/promptfoo/promptfoo, OWASP agentic docs: https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/) and **`NVIDIA garak`** baseline probe (https://github.com/NVIDIA/garak) into GitHub Actions CI.\n   - **Vendor-neutrality note:** OpenAI announced its acquisition of Promptfoo on March 9, 2026 (https://openai.com/index/openai-to-acquire-promptfoo/). Keep your eval suite portable by reviewing **UK AISI `Inspect AI` / `Inspect Cyber`** (https://inspect.aisi.org.uk/ and https://inspect.cyber.aisi.org.uk/) — independent, model-agnostic Python evals.\n   - **Supply-chain CI defense (mandatory 20-min postmortem):** Read the March 2026 **TeamPCP (`CVE-2026-33634`)** Trivy → `LiteLLM` PyPI compromise ([AV26-283](https://www.cyber.gc.ca/en/alerts-advisories/aqua-security-security-advisory-av26-283), [GHSA-69fq-xp46-6x23](https://github.com/advisories/GHSA-69fq-xp46-6x23)). Pin **all** GitHub Actions in your workflow to immutable 40-char commit SHAs (never bare `@vX` tags) and set `permissions: contents: read`. Optional free badges from **OpenSSF Education** (https://openssf.org/training/): `LFD126` (*Finding \u0026 Fixing Vulns Using AI*), `LFEL1006` (*Scorecard*), or `LFS182` (*Sigstore*).\n4. **Defensive SOC / KQL hunting (replaces `LetsDefend` 1h/mo cap — new content moved to HTB Oct 2026):** Complete *KC7 Cyber* `KQL 101` (https://kc7cyber.com/module/kql-101-an-introduction-to-kusto-query-language) + 1 investigation (`A Rap Beef` at https://kc7cyber.com/) and 1 *CyberDefenders* (https://cyberdefenders.org/blue-team-labs/) or *BTLO* (https://blueteamlabs.online/) DFIR case. Write **3 KQL/Sigma detection rules** over your `v2.0` agent logs.", "outputsMd": "- `agent-v2/` (tagged `v2.0-hardened` + SHA-pinned GitHub Actions CI + before/after table + residual risk note) → `output/`\n- `model-armor-comparison.md` → `output/`\n- `detections/` (3 KQL/Sigma rules + 1 DFIR incident report) → `output/`\n- `check.md` → `./check.md`", "checkMd": "**Reproducibility + AI-off check:** A stranger (or CI run) can execute the `Promptfoo` suite against `v1.0` vs. `v2.0` and observe failing attacks blocked on `v2.0`, every third-party Action in `.github/workflows/` is SHA-pinned with zero committed secrets, and you can explain cold why mutable tags failed in `CVE-2026-33634`. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [07_launch](../07_launch/CONTEXT.md).", "inputsMd": "- Working (this run): `../05_attack-labs/output/finbot-vapt-report.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stage `07`.", "rawMd": "# 06_defend-ci — Hardened `v2.0`, CI Red-Team \u0026 KQL (**Core Artefact `#3`**)\n\nOne job: ship the centrepiece portfolio repo where attacks that succeeded on `v1.0` deterministically fail in CI on `v2.0`, backed by SIEM detection rules.\n\n## Inputs\n- Working (this run): `../05_attack-labs/output/finbot-vapt-report.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/`, `_handoff/`, or Stage `07`.\n\n## Process\n1. **Refactor `v2.0-hardened`:** Walk *OWASP FinBot Guided ACS Defense Lab* (https://owasp-genai-acs.org/docs/labs/finbot/; Docker ~6–8 GB RAM, or study concepts + apply directly if browser-only). Rebuild your Stage `03` agent with: token-bound MCP identity, Pydantic/Zod strict schemas, ADK human-in-the-loop approval callbacks, RAG data delimiters, and loop/token kill switch.\n2. **Custom Code vs. Managed Guardrail (Month 5 — ~14 `Google Skills` credits):** Take *Model Armor* video course (0 cr, https://www.skills.google/course_templates/1385). Read briefs before clicking unpausable lab timers: *Active Shielding* (https://www.skills.google/focuses/164909?parent=catalog), *Sanitize w/ Model Armor* (https://www.skills.google/focuses/167199?parent=catalog), and *Protect AI Workloads* (https://www.skills.google/course_templates/1889). Verify sub-lab credit totals logged in! Record a **Custom Code vs. Model Armor catch/miss matrix** (note single-turn / encoding bypass limits).\n3. **Automated CI Red-Teaming \u0026 Supply-Chain Integrity:**\n   - Review *OpenAI Academy — Evaluate AI Applications* (https://help.openai.com/en/articles/20001270-openai-academy-courses). Wire **`Promptfoo`** (`promptfoo eval --no-share --fail-on-error`, https://github.com/promptfoo/promptfoo, OWASP agentic docs: https://www.promptfoo.dev/docs/red-team/owasp-agentic-ai/) and **`NVIDIA garak`** baseline probe (https://github.com/NVIDIA/garak) into GitHub Actions CI.\n   - **Vendor-neutrality note:** OpenAI announced its acquisition of Promptfoo on March 9, 2026 (https://openai.com/index/openai-to-acquire-promptfoo/). Keep your eval suite portable by reviewing **UK AISI `Inspect AI` / `Inspect Cyber`** (https://inspect.aisi.org.uk/ and https://inspect.cyber.aisi.org.uk/) — independent, model-agnostic Python evals.\n   - **Supply-chain CI defense (mandatory 20-min postmortem):** Read the March 2026 **TeamPCP (`CVE-2026-33634`)** Trivy → `LiteLLM` PyPI compromise ([AV26-283](https://www.cyber.gc.ca/en/alerts-advisories/aqua-security-security-advisory-av26-283), [GHSA-69fq-xp46-6x23](https://github.com/advisories/GHSA-69fq-xp46-6x23)). Pin **all** GitHub Actions in your workflow to immutable 40-char commit SHAs (never bare `@vX` tags) and set `permissions: contents: read`. Optional free badges from **OpenSSF Education** (https://openssf.org/training/): `LFD126` (*Finding \u0026 Fixing Vulns Using AI*), `LFEL1006` (*Scorecard*), or `LFS182` (*Sigstore*).\n4. **Defensive SOC / KQL hunting (replaces `LetsDefend` 1h/mo cap — new content moved to HTB Oct 2026):** Complete *KC7 Cyber* `KQL 101` (https://kc7cyber.com/module/kql-101-an-introduction-to-kusto-query-language) + 1 investigation (`A Rap Beef` at https://kc7cyber.com/) and 1 *CyberDefenders* (https://cyberdefenders.org/blue-team-labs/) or *BTLO* (https://blueteamlabs.online/) DFIR case. Write **3 KQL/Sigma detection rules** over your `v2.0` agent logs.\n\n## Outputs\n- `agent-v2/` (tagged `v2.0-hardened` + SHA-pinned GitHub Actions CI + before/after table + residual risk note) → `output/`\n- `model-armor-comparison.md` → `output/`\n- `detections/` (3 KQL/Sigma rules + 1 DFIR incident report) → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**Reproducibility + AI-off check:** A stranger (or CI run) can execute the `Promptfoo` suite against `v1.0` vs. `v2.0` and observe failing attacks blocked on `v2.0`, every third-party Action in `.github/workflows/` is SHA-pinned with zero committed secrets, and you can explain cold why mutable tags failed in `CVE-2026-33634`. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, update `STATUS.md`, and open [07_launch](../07_launch/CONTEXT.md)."}, {"id": "07_launch", "kind": "stage", "path": "stages/07_launch/CONTEXT.md", "title": "Specialized Lane \u0026 Portfolio Launch (Core Artefact #4)", "fullTitle": "07_launch — Specialized Lane \u0026 Portfolio Launch (Core Artefact #4)", "description": "Ship one specialized lane capstone, polish your 3-layer GitHub portfolio, and apply conditional cert gates ($0 default).", "oneJob": "Pick one hiring lane, ship its capstone artefact, polish your portfolio, and enter the weekly market/community loop.", "cost": "$0 default (optional post-Stage 07 certs)", "hardwareTier": "browser-only", "lanes": ["all"], "unlock": "", "hoursRaw": "Fast 15h | Std 16h | Slow 18h", "hours": {"fast-14w": 15, "standard-24w": 16, "slow-34w": 18}, "processMd": "1. **Pick ONE lane** (by Stage `01` fit + Stage `06` energy) and ship **Core Artefact `#4`**:\n   - **AppSec / AI Product Security (`fast-14w` default):** Clear *GitHub Skills — Secure Code Game Season 2* (https://github.com/skills/secure-code-game, free Codespaces quota; note Seasons 3–4 are paused) and publish a CodeQL fix PR / advisory. *(Optional deeper free MOOCs: **University of Helsinki Cyber Security Base 2026** https://cybersecuritybase.mooc.fi/ · **OpenSSF `LFD126`** https://training.linuxfoundation.org/training/finding-and-fixing-vulnerabilities-using-ai-lfd126/.)*\n   - **AI Red Team / Offensive:** Automated *Microsoft PyRIT* (https://github.com/microsoft/PyRIT) multi-turn notebook against *Dreadnode Crucible* (https://crucible.dreadnode.io) + `garak` report.\n   - **Defensive / SOC / Analyst:** *flAWS2.cloud* Attacker + Defender tracks (http://flaws2.cloud/) + 2 Tier-2 IR reports + Python alert-enrichment script. *(See optional `homelab-16gb` [`blue-team-homelab`](../../electives/blue-team-homelab/CONTEXT.md) for Wazuh/Velociraptor/Zeek/OpenCTI.)*\n   - **GRC / AI Governance:** `NIST AI 600-1` + `ISO/IEC 42001` control matrix (`OWASP AI Exchange` + `CoSAI-RM`), AI/MCP Acceptable Use Policy, audit review of Stage `06` CI outputs, and Go/No-Go Launch Memo. *(Optional free badge: **OpenSSF `LFEL1001` EU CRA**, https://openssf.org/training/.)*\n2. **3-layer GitHub portfolio polish:** One shareable root link answering *\"here is what I built, broke in a lab, fixed, and measured.\"* Label vendor course badges honestly as **completion badges**, not professional certifications.\n3. **Conditional certification gate ($0 default):** Test ~30 targeted applications first. Only pay if job ads actively filter:\n   - SOC/Cloud value pick: Microsoft `SC-200` / `AZ-500` (~$165 USD)\n   - Generalist HR filter: CompTIA `Security+ SY0-801` (~$395 reseller; free videos: https://www.professormesser.com/sy0-801-certification-course/)\n   - Year-2 AppSec/Pentest: PortSwigger `BSCP` ($598 USD w/ Burp Pro: https://portswigger.net/web-security/certification)\n4. **Community \u0026 weekly loop (Metro Vancouver / remote):** 1 lab + 1 write-up + 5 targeted applications + 1 community touch (`OWASP Vancouver`, `ISACA Vancouver`: https://engage.isaca.org/vancouverchapter/events/eventdescription?CalendarEventKey=3cab0f16-9f22-4860-8a92-01a0109388f9\u0026CommunityKey=7ccf56df-771f-43ce-a1e3-5340f9d291e0\u0026Home=%2Fevents%2Fcalendar, `BSides Vancouver` June 6–7, 2027: https://www.bsidesvancouver.com/, and **Canadian Centre for Cyber Security Learning Hub**: https://www.cyber.gc.ca/en/education-community/learning-hub — verify public vs. GC-employee access per course).", "outputsMd": "- `lane-capstone/` (**Core Artefact `#4`**) → `output/`\n- `portfolio-index.md` → `output/`\n- `check.md` → `./check.md`", "checkMd": "**Final AI-off human gate:** Close your AI chat, confirm one shareable portfolio link unites Core Artefacts `#1`–`#4`, walk through your flagship trade-offs aloud in 3 minutes, verify badges are labeled honestly, and confirm zero unapproved paid certs were front-loaded. Write `pass` / `fail: \u003cwhy\u003e` in `check.md` and mark `STATUS.md` complete (or detour into an elective in `../../electives/`).", "inputsMd": "- Working (this run): `../06_defend-ci/output/agent-v2/`\n- Working (this run): `../06_defend-ci/output/detections/`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/` or `_handoff/` *(optional post-Stage `07` extensions live in `../../electives/`)*.", "rawMd": "# 07_launch — Specialized Lane \u0026 Portfolio Launch (**Core Artefact `#4`**)\n\nOne job: pick **one** hiring lane, ship its capstone artefact, polish your portfolio, and enter the weekly market/community loop.\n\n## Inputs\n- Working (this run): `../06_defend-ci/output/agent-v2/`\n- Working (this run): `../06_defend-ci/output/detections/`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/pacing-matrix.md`\n\nDo NOT load: `_archive/` or `_handoff/` *(optional post-Stage `07` extensions live in `../../electives/`)*.\n\n## Process\n1. **Pick ONE lane** (by Stage `01` fit + Stage `06` energy) and ship **Core Artefact `#4`**:\n   - **AppSec / AI Product Security (`fast-14w` default):** Clear *GitHub Skills — Secure Code Game Season 2* (https://github.com/skills/secure-code-game, free Codespaces quota; note Seasons 3–4 are paused) and publish a CodeQL fix PR / advisory. *(Optional deeper free MOOCs: **University of Helsinki Cyber Security Base 2026** https://cybersecuritybase.mooc.fi/ · **OpenSSF `LFD126`** https://training.linuxfoundation.org/training/finding-and-fixing-vulnerabilities-using-ai-lfd126/.)*\n   - **AI Red Team / Offensive:** Automated *Microsoft PyRIT* (https://github.com/microsoft/PyRIT) multi-turn notebook against *Dreadnode Crucible* (https://crucible.dreadnode.io) + `garak` report.\n   - **Defensive / SOC / Analyst:** *flAWS2.cloud* Attacker + Defender tracks (http://flaws2.cloud/) + 2 Tier-2 IR reports + Python alert-enrichment script. *(See optional `homelab-16gb` [`blue-team-homelab`](../../electives/blue-team-homelab/CONTEXT.md) for Wazuh/Velociraptor/Zeek/OpenCTI.)*\n   - **GRC / AI Governance:** `NIST AI 600-1` + `ISO/IEC 42001` control matrix (`OWASP AI Exchange` + `CoSAI-RM`), AI/MCP Acceptable Use Policy, audit review of Stage `06` CI outputs, and Go/No-Go Launch Memo. *(Optional free badge: **OpenSSF `LFEL1001` EU CRA**, https://openssf.org/training/.)*\n2. **3-layer GitHub portfolio polish:** One shareable root link answering *\"here is what I built, broke in a lab, fixed, and measured.\"* Label vendor course badges honestly as **completion badges**, not professional certifications.\n3. **Conditional certification gate ($0 default):** Test ~30 targeted applications first. Only pay if job ads actively filter:\n   - SOC/Cloud value pick: Microsoft `SC-200` / `AZ-500` (~$165 USD)\n   - Generalist HR filter: CompTIA `Security+ SY0-801` (~$395 reseller; free videos: https://www.professormesser.com/sy0-801-certification-course/)\n   - Year-2 AppSec/Pentest: PortSwigger `BSCP` ($598 USD w/ Burp Pro: https://portswigger.net/web-security/certification)\n4. **Community \u0026 weekly loop (Metro Vancouver / remote):** 1 lab + 1 write-up + 5 targeted applications + 1 community touch (`OWASP Vancouver`, `ISACA Vancouver`: https://engage.isaca.org/vancouverchapter/events/eventdescription?CalendarEventKey=3cab0f16-9f22-4860-8a92-01a0109388f9\u0026CommunityKey=7ccf56df-771f-43ce-a1e3-5340f9d291e0\u0026Home=%2Fevents%2Fcalendar, `BSides Vancouver` June 6–7, 2027: https://www.bsidesvancouver.com/, and **Canadian Centre for Cyber Security Learning Hub**: https://www.cyber.gc.ca/en/education-community/learning-hub — verify public vs. GC-employee access per course).\n\n## Outputs\n- `lane-capstone/` (**Core Artefact `#4`**) → `output/`\n- `portfolio-index.md` → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**Final AI-off human gate:** Close your AI chat, confirm one shareable portfolio link unites Core Artefacts `#1`–`#4`, walk through your flagship trade-offs aloud in 3 minutes, verify badges are labeled honestly, and confirm zero unapproved paid certs were front-loaded. Write `pass` / `fail: \u003cwhy\u003e` in `check.md` and mark `STATUS.md` complete (or detour into an elective in `../../electives/`)."}], "electives": [{"id": "ai-hacking", "kind": "elective", "path": "electives/ai-hacking/CONTEXT.md", "title": "Offensive AI Security Delta Sprint ($0)", "fullTitle": "ai-hacking — Offensive AI Security Delta Sprint ($0)", "description": "Karpathy LLM intro, garak/Promptfoo/PyRIT comparison, and reusable red-team harness ($0).", "oneJob": "Deepen offensive AI red-teaming beyond the core pipeline by comparing all three open-source test layers and building a reusable personal red-team harness.", "cost": "$0 (free Gemini Flash / local Ollama quotas)", "hardwareTier": "laptop-8gb", "lanes": ["red-team", "appsec"], "unlock": "After Core Stage 04_threat-model or 06_defend-ci", "hoursRaw": "", "hours": {"fast-14w": 0, "standard-24w": 0, "slow-34w": 0}, "processMd": "1. **Why LLMs fundamentally fail:** Watch Andrej Karpathy's 1-hr *Intro to LLMs* and write a crisp 5-line explanation of tokenization and why models cannot natively separate data from instructions.\n2. **Three-Tool Layer Comparison** against your **own** synthetic agent or local lab target (never third-party endpoints!):\n   - **`NVIDIA garak`** (https://github.com/NVIDIA/garak) — endpoint probe scanner\n   - **`Promptfoo`** (https://github.com/promptfoo/promptfoo) — CI PR regression gate *(note: OpenAI acquisition announced Mar 2026)*\n   - **`Microsoft PyRIT`** (https://github.com/microsoft/PyRIT) — adaptive multi-turn attacker-LLM orchestrator\n   - *Optional independent / guardrail layer:* **UK AISI `Inspect AI` / `Inspect Cyber`** (https://inspect.aisi.org.uk/ · https://inspect.cyber.aisi.org.uk/), **Meta `PurpleLlama` / `LlamaFirewall`** (https://github.com/meta-llama/purplellama), and *Mindgard AI Security Labs* (browser companion — verify free limits logged in: https://mindgard.ai/).\n   Record a table comparing what each tool catches, misses, cost/latency, vendor-neutrality, and CI fit.\n3. **Reusable Personal Harness + Methodology:** Assemble a lightweight target-adapter harness (prompt library + scoring + report template) and a 1-page *\"How I'd Red-Team Your Agent\"* methodology pairing every attack step with its deterministic external defense.", "outputsMd": "- `red-team-trio-comparison.md` → `output/`\n- `harness/` (no real API keys, synthetic targets only) → `output/`\n- `methodology-one-pager.md` → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off ROE + completeness check:** Confirm `garak`, `Promptfoo`, and `PyRIT` are compared on distinct layers, zero unauthorized targets or live commercial payloads exist, and 2026 OWASP IDs (`ASI01`–`ASI10` + `LLM01`–`LLM10:2026`) are used. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).", "inputsMd": "- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Working (optional, if built in core): `../../stages/04_threat-model/output/THREAT_MODEL.md`\n- Source draft (only if needed): `../../_archive/shared-md-inputs/side-course-ai-hacking.md`\n\nDo NOT load: Stages `00`–`02`, other electives, or `_archive/audit-report/`.", "rawMd": "# Elective: AI Hacking (Offensive AI Security Delta Sprint)\n\nOne job: deepen offensive AI red-teaming beyond the core pipeline by comparing all three open-source test layers and building a reusable personal red-team harness.\n\n- **Cost \u0026 Hardware Badge:** **`$0`** within free Google AI Studio Gemini Flash API / local `Ollama` quotas (synthetic data only!).\n- **Unlock Gate:** Complete **`04_threat-model`** (recommended: **`06_defend-ci`**) first so this runs as a sharp delta sprint instead of repeating core labs.\n- **Duration:** ~35–45 h full draft; ~15–20 h delta when skipping core overlaps.\n\n## Inputs\n- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Working (optional, if built in core): `../../stages/04_threat-model/output/THREAT_MODEL.md`\n- Source draft (only if needed): `../../_archive/shared-md-inputs/side-course-ai-hacking.md`\n\nDo NOT load: Stages `00`–`02`, other electives, or `_archive/audit-report/`.\n\n## Overlap Skip List \u0026 2027 Fixes\n- **SKIP if already completed in Core Stages `04`–`06`:** `PortSwigger` Apprentice server-side \u0026 Web LLM labs, `OWASP FinBot` base walkthrough, basic MCP poisoning labs, and first-time `Promptfoo` CI setup (~2/3 of the original draft overlaps core!).\n- **2027 Taxonomy Upgrade:** Replace the draft's `OWASP LLM Top 10 (2025)` reference with **`OWASP Top 10 for Agentic Applications 2026 (ASI01–ASI10)`** (https://genai.owasp.org/top-10-for-agentic-applications-2026/) + **`OWASP LLM Top 10: 2026`** (https://genai.owasp.org/top-10-for-llm-applications-2026/).\n- **`Hacker101` caveat:** Community reports note 26 CTF points do not automatically yield private bounty invites — invites often stall until valid public bugs are triaged. Treat bug bounty strictly as optional, published-scope-only.\n\n## Process (Net-New Focus)\n1. **Why LLMs fundamentally fail:** Watch Andrej Karpathy's 1-hr *Intro to LLMs* and write a crisp 5-line explanation of tokenization and why models cannot natively separate data from instructions.\n2. **Three-Tool Layer Comparison** against your **own** synthetic agent or local lab target (never third-party endpoints!):\n   - **`NVIDIA garak`** (https://github.com/NVIDIA/garak) — endpoint probe scanner\n   - **`Promptfoo`** (https://github.com/promptfoo/promptfoo) — CI PR regression gate *(note: OpenAI acquisition announced Mar 2026)*\n   - **`Microsoft PyRIT`** (https://github.com/microsoft/PyRIT) — adaptive multi-turn attacker-LLM orchestrator\n   - *Optional independent / guardrail layer:* **UK AISI `Inspect AI` / `Inspect Cyber`** (https://inspect.aisi.org.uk/ · https://inspect.cyber.aisi.org.uk/), **Meta `PurpleLlama` / `LlamaFirewall`** (https://github.com/meta-llama/purplellama), and *Mindgard AI Security Labs* (browser companion — verify free limits logged in: https://mindgard.ai/).\n   Record a table comparing what each tool catches, misses, cost/latency, vendor-neutrality, and CI fit.\n3. **Reusable Personal Harness + Methodology:** Assemble a lightweight target-adapter harness (prompt library + scoring + report template) and a 1-page *\"How I'd Red-Team Your Agent\"* methodology pairing every attack step with its deterministic external defense.\n\n## Outputs\n- `red-team-trio-comparison.md` → `output/`\n- `harness/` (no real API keys, synthetic targets only) → `output/`\n- `methodology-one-pager.md` → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off ROE + completeness check:** Confirm `garak`, `Promptfoo`, and `PyRIT` are compared on distinct layers, zero unauthorized targets or live commercial payloads exist, and 2026 OWASP IDs (`ASI01`–`ASI10` + `LLM01`–`LLM10:2026`) are used. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md)."}, {"id": "blue-team-homelab", "kind": "elective", "path": "electives/blue-team-homelab/CONTEXT.md", "title": "Self-Hosted SOC, DFIR \u0026 RE Lab ($0 OSS, 16GB+)", "fullTitle": "blue-team-homelab — Self-Hosted SOC, DFIR \u0026 RE Lab ($0 OSS, 16GB+)", "description": "Optional homelab stack: Wazuh 5.0, Velociraptor, Zeek 9.0, Prowler 5, Shuffle, OpenCTI/MISP, and Ghidra/OST2.", "oneJob": "Graduate from browser-based SIEM practice (KC7 Cyber) to running and wiring real open-source security infrastructure on a home mini-PC, desktop, or dedicated VM — without breaking the core $0 laptop guarantee.", "cost": "$0 software (16–32 GB RAM homelab recommended)", "hardwareTier": "homelab-16gb", "lanes": ["soc", "red-team"], "unlock": "After Core Stage 02_foundations or 06_defend-ci", "hoursRaw": "", "hours": {"fast-14w": 0, "standard-24w": 0, "slow-34w": 0}, "processMd": "1. **Module A — Core Detection Stack (`Wazuh 5.0` + `Zeek 9.0` + `Velociraptor`):**\n   - Deploy **Wazuh** (GPLv2, https://documentation.wazuh.com/current/quickstart.html) in Docker (`vm.max_map_count \u003e= 262144`) with 1 test Linux/Windows VM agent.\n   - Replay a sanitized practice PCAP through **`Zeek 9.0 LTS`** (`zeek -r`, https://zeek.org/) + `jq` (or run **`Security Onion`** if you have 16+ GB RAM).\n   - Install **`Velociraptor`** (AGPL-3.0, https://www.rapid7.com/products/velociraptor/) to run 2 VQL forensic hunts — document clearly why it is a *DFIR/hunting* tool rather than a blocking NGAV/EDR replacement.\n2. **Module B — Cloud Posture \u0026 SOAR (`Prowler 5` + `Shuffle`):**\n   - Audit a personal sandbox account or mock IaC config with **`Prowler 5`** (Apache-2.0, https://github.com/prowler-cloud/prowler) — never point scanners at accounts you do not own.\n   - Optionally wire 1 alert-enrichment webhook playbook in **`Shuffle`** (AGPL-3.0) or compare it against a lightweight Python/`Google ADK` triage script.\n3. **Module C — Threat Intel via MCP (`MISP` vs. `OpenCTI`):**\n   - Compare **`MISP`** (https://www.misp-project.org/) vs. **`OpenCTI`** (https://filigran.io/guides/detect-and-hunt/open-source-siem-platforms) data models (event IOCs vs. STIX 2.1 graph). Optional advanced lab: expose read-only MCP queries with **human-gated writes** (pattern: https://brandefense.io/blog/opencti-vs-misp-ai-agent/).\n4. **Module D — Reverse Engineering Detour (`Ghidra 12.2` + `OST2`):**\n   - Only if pivoting to malware analysis/vuln research: start *OpenSecurityTraining2 `Arch1001`* (https://ost2.fyi/) and inspect benign self-compiled binaries in **`Ghidra`** (no live malware on your host OS!).", "outputsMd": "- `homelab-architecture.md` (resource budget, RAM measured, attack/detection test) → `output/`\n- `check.md` → `./check.md`", "checkMd": "**AI-off ROE + reproducibility check:** Confirm zero real home IPs/credentials/malware samples are committed, explain cold the difference between **SIEM (`Wazuh`), DFIR hunting (`Velociraptor`), passive NSM (`Zeek`), static scanning (`Trivy`), and eBPF runtime (`Falco`)**, and document measured RAM/disk usage. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).", "inputsMd": "- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/tool-crosswalk.md`\n- Working (optional, if built in core): `../../stages/06_defend-ci/output/detections/`\n\nDo NOT load: `_archive/`, `_handoff/`, or unrelated electives.", "rawMd": "# Elective: Blue-Team Homelab (`$0` OSS, `16–32 GB RAM`)\n\nOne job: graduate from browser-based SIEM practice (`KC7 Cyber`) to **running and wiring real open-source security infrastructure** on a home mini-PC, desktop, or dedicated VM — without breaking the core `$0` laptop guarantee.\n\n\u003e **HARDWARE WARNING (\"FREE SOFTWARE ≠ FREE TO RUN\")**  \n\u003e Check measured footprints in [`_shared/tool-crosswalk.md`](../../_shared/tool-crosswalk.md) before spinning up containers: `Wazuh 5.0` all-in-one needs **4 vCPU / 8 GB RAM / 50 GB disk**, `OpenVAS` appliances ask for **8–12 GB RAM / 500 GB disk**, `Shuffle` adds **~4 GB RAM**, and `OpenCTI` idles at **3.39 GiB** (vs. `MISP` **1.65 GiB**; 8–16 GB recommended). Do **not** start this stack on an 8 GB laptop or Chromebook.\n\n## Inputs\n- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Reference (every run): `../../_shared/tool-crosswalk.md`\n- Working (optional, if built in core): `../../stages/06_defend-ci/output/detections/`\n\nDo NOT load: `_archive/`, `_handoff/`, or unrelated electives.\n\n## Process (Pick ONE Module — Don't Install Everything at Once!)\n1. **Module A — Core Detection Stack (`Wazuh 5.0` + `Zeek 9.0` + `Velociraptor`):**\n   - Deploy **Wazuh** (GPLv2, https://documentation.wazuh.com/current/quickstart.html) in Docker (`vm.max_map_count \u003e= 262144`) with 1 test Linux/Windows VM agent.\n   - Replay a sanitized practice PCAP through **`Zeek 9.0 LTS`** (`zeek -r`, https://zeek.org/) + `jq` (or run **`Security Onion`** if you have 16+ GB RAM).\n   - Install **`Velociraptor`** (AGPL-3.0, https://www.rapid7.com/products/velociraptor/) to run 2 VQL forensic hunts — document clearly why it is a *DFIR/hunting* tool rather than a blocking NGAV/EDR replacement.\n2. **Module B — Cloud Posture \u0026 SOAR (`Prowler 5` + `Shuffle`):**\n   - Audit a personal sandbox account or mock IaC config with **`Prowler 5`** (Apache-2.0, https://github.com/prowler-cloud/prowler) — never point scanners at accounts you do not own.\n   - Optionally wire 1 alert-enrichment webhook playbook in **`Shuffle`** (AGPL-3.0) or compare it against a lightweight Python/`Google ADK` triage script.\n3. **Module C — Threat Intel via MCP (`MISP` vs. `OpenCTI`):**\n   - Compare **`MISP`** (https://www.misp-project.org/) vs. **`OpenCTI`** (https://filigran.io/guides/detect-and-hunt/open-source-siem-platforms) data models (event IOCs vs. STIX 2.1 graph). Optional advanced lab: expose read-only MCP queries with **human-gated writes** (pattern: https://brandefense.io/blog/opencti-vs-misp-ai-agent/).\n4. **Module D — Reverse Engineering Detour (`Ghidra 12.2` + `OST2`):**\n   - Only if pivoting to malware analysis/vuln research: start *OpenSecurityTraining2 `Arch1001`* (https://ost2.fyi/) and inspect benign self-compiled binaries in **`Ghidra`** (no live malware on your host OS!).\n\n## Outputs\n- `homelab-architecture.md` (resource budget, RAM measured, attack/detection test) → `output/`\n- `check.md` → `./check.md`\n\n## Check\n**AI-off ROE + reproducibility check:** Confirm zero real home IPs/credentials/malware samples are committed, explain cold the difference between **SIEM (`Wazuh`), DFIR hunting (`Velociraptor`), passive NSM (`Zeek`), static scanning (`Trivy`), and eBPF runtime (`Falco`)**, and document measured RAM/disk usage. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md)."}, {"id": "clouds-against-humanity", "kind": "elective", "path": "electives/clouds-against-humanity/CONTEXT.md", "title": "Zero-Trust DevSecOps Lab ($0 / ~$12/mo)", "fullTitle": "clouds-against-humanity — Zero-Trust DevSecOps Lab ($0 / ~$12/mo)", "description": "OpenTofu, Spacelift, Doppler, and Twingate Zero-Trust cloud lab ($0 Stage 0; ~$12/mo Stage 1 + teardown).", "oneJob": "Experience real IaC, GitOps, centralized secrets, and Zero-Trust networking (zero open public inbound ports) with explicit billing guardrails and teardown proof.", "cost": "$0 Stage 0 | ~$12/mo Stage 1 (DigitalOcean)", "hardwareTier": "paid-optional", "lanes": ["appsec", "soc"], "unlock": "After Core Stage 02_foundations (Cloud IAM) or 06_defend-ci", "hoursRaw": "", "hours": {"fast-14w": 0, "standard-24w": 0, "slow-34w": 0}, "processMd": "1. **Stage 0 (`$0` — architecture \u0026 threat model):** Read `docs/wiki/` and `docs/cost.md` upstream. Build an **`OWASP Threat Dragon`** model showing why `Twingate` Zero-Trust replaces public SSH, bastion hosts, and traditional VPNs. Write your mock-provider **`OpenTofu`** plan + VPC default-deny firewall design.\n2. **Optional Stage 1 (`~$12/mo` — explicit opt-in only):** Confirm billing budget alerts are active **before** creating any droplet. Wire **`Spacelift`** (GitOps CI/CD), **`Doppler`** (centralized secrets — never commit secrets!), and **`Twingate`** connector (zero open public inbound ports).\n3. **Teardown \u0026 Failure Log (mandatory if Stage 1 ran):** Run `tofu destroy`, verify **0 remaining billable resources** in the cloud console, and write a date-stamped cost + *\"decisions that were wrong the first time\"* `Lessons learned` log.", "outputsMd": "- `zero-trust-threat-model.md` (or exported Threat Dragon JSON) → `output/`\n- `cost-and-lessons-log.md` (incl. `tofu destroy` verification timestamp if Stage 1 ran) → `output/`\n- `check.md` → `./check.md`", "checkMd": "Human billing + safety gate: verify **zero secrets** in Git, confirm whether you stopped at Stage 0 (`$0`) or completed Stage 1 with **`tofu destroy` proof + zero orphaned droplets/volumes**. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).", "inputsMd": "- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Source audit (only if needed): `../../_archive/external-repo-references/clouds-against-humanity-and-electives-audit.md`\n\nDo NOT load: unrelated core stages or other electives.", "rawMd": "# Elective: Clouds Against Humanity (Zero-Trust DevSecOps)\n\nOne job: experience real IaC, GitOps, centralized secrets, and Zero-Trust networking (zero open public inbound ports) with explicit billing guardrails and teardown proof.\n\n\u003e **BILLING \u0026 TEARDOWN WARNING**\n\u003e - **Stage 0 = `$0`:** Reading `docs/wiki/`, building `OWASP Threat Dragon` threat models, mock-provider IaC checks, and defining VPC + default-deny firewall rules.\n\u003e - **Stage 1 = `~$12/month` (PAID):** Provisioning two DigitalOcean droplets + a `Twingate` connector (`~$13–$34/mo` equivalent on GCP once free trial credits expire). **Do not start Stage 1 without setting cloud billing alerts and budgeting for immediate teardown (`tofu destroy`).**\n\n- **Upstream Repo:** https://github.com/ChiefGyk3D/Clouds-Against-Humanity (Apache-2.0, launched Oct 10, 2026; check `docs/wiki/` and `docs/cost.md` for current pricing).\n- **Unlock Gate:** After **`02_foundations`** (Cloud IAM \u0026 networking baseline) or post-**`06_defend-ci`** as a DevSecOps extension. Assumes help-desk/router/Linux comfort.\n\n## Inputs\n- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Source audit (only if needed): `../../_archive/external-repo-references/clouds-against-humanity-and-electives-audit.md`\n\nDo NOT load: unrelated core stages or other electives.\n\n## Process\n1. **Stage 0 (`$0` — architecture \u0026 threat model):** Read `docs/wiki/` and `docs/cost.md` upstream. Build an **`OWASP Threat Dragon`** model showing why `Twingate` Zero-Trust replaces public SSH, bastion hosts, and traditional VPNs. Write your mock-provider **`OpenTofu`** plan + VPC default-deny firewall design.\n2. **Optional Stage 1 (`~$12/mo` — explicit opt-in only):** Confirm billing budget alerts are active **before** creating any droplet. Wire **`Spacelift`** (GitOps CI/CD), **`Doppler`** (centralized secrets — never commit secrets!), and **`Twingate`** connector (zero open public inbound ports).\n3. **Teardown \u0026 Failure Log (mandatory if Stage 1 ran):** Run `tofu destroy`, verify **0 remaining billable resources** in the cloud console, and write a date-stamped cost + *\"decisions that were wrong the first time\"* `Lessons learned` log.\n\n## Outputs\n- `zero-trust-threat-model.md` (or exported Threat Dragon JSON) → `output/`\n- `cost-and-lessons-log.md` (incl. `tofu destroy` verification timestamp if Stage 1 ran) → `output/`\n- `check.md` → `./check.md`\n\n## Check\nHuman billing + safety gate: verify **zero secrets** in Git, confirm whether you stopped at Stage 0 (`$0`) or completed Stage 1 with **`tofu destroy` proof + zero orphaned droplets/volumes**. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md)."}, {"id": "free-cyber-foundations", "kind": "elective", "path": "electives/free-cyber-foundations/CONTEXT.md", "title": "Free Cybersecurity Foundations ($0)", "fullTitle": "free-cyber-foundations — Free Cybersecurity Foundations ($0)", "description": "CS50 Cyber, TCM SOC 101, and dual-chair incident lab ($0; VirtualBox needs desktop RAM).", "oneJob": "Add defender-first intuition (CS50 + TCM SOC 101) and a dual-chair offensive/defensive incident write-up — without bloating the core pipeline.", "cost": "$0 (desktop RAM needed for local VirtualBox/AD)", "hardwareTier": "homelab-16gb", "lanes": ["soc", "red-team", "grc"], "unlock": "Before or within Core Stage 01_fit-gate / 02_foundations", "hoursRaw": "", "hours": {"fast-14w": 0, "standard-24w": 0, "slow-34w": 0}, "processMd": "1. **Defender-first baseline:** Complete *Harvard CS50's Introduction to Cybersecurity* (~8h, freeCodeCamp YouTube: https://www.freecodecamp.org/news/learn-cybersecurity-from-harvard-university/) and audit your own devices/accounts (no secrets in Git!) into a **1-page Personal Security Baseline**.\n2. **Offensive methodology + reporting (desktop only for VM labs):** Sample Heath Adams' *Full Ethical Hacking Course* (freeCodeCamp YouTube) focusing on enumeration flow and client-grade report structure.\n3. **SOC fundamentals:** Complete *TCM Security `SOC 101`* (March 2025 free YouTube course, ~11h 51m): phishing header/MalDoc analysis, `tcpdump`/Wireshark, and `Snort` basics.\n4. **Same Incident from Both Chairs:** On an authorized practice scenario (or sanitized sample PCAP/phishing email), write an offensive finding **side by side** with a defensive SOC incident ticket (what happened, evidence, verdict, escalation).", "outputsMd": "- `personal-security-baseline.md` (sanitized, no real IPs/emails/passwords) → `output/`\n- `dual-chair-incident.md` → `output/`\n- `check.md` → `./check.md`", "checkMd": "Human self-check: explain hashing vs. encryption vs. encoding cold, confirm zero personal account details leaked into `personal-security-baseline.md`, and verify both offensive + defensive views exist for the same incident. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).", "inputsMd": "- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Source draft (only if needed): `../../_archive/shared-md-inputs/side-curriculum-free-cybersecurity-foundations.md`\n\nDo NOT load: Stages `03`–`07`, other electives, or `_archive/audit-report/`.", "rawMd": "# Elective: Free Cybersecurity Foundations\n\nOne job: add defender-first intuition (CS50 + TCM `SOC 101`) and a dual-chair offensive/defensive incident write-up — without bloating the core pipeline.\n\n- **Cost \u0026 Hardware Badge:** **`$0`** on YouTube/browser. Local VirtualBox / Active Directory labs require desktop RAM (not mobile/Chromebook friendly).\n- **Unlock Gate:** Anytime before or right after `01_fit-gate`. Do **not** run simultaneously at full speed alongside the core track.\n- **Duration:** ~6 weeks (~40–55 h total if run solo; shorter when skipping overlaps).\n\n## Inputs\n- Reference (every run): `../../STATUS.md`\n- Reference (every run): `../../_shared/ROE.md`\n- Source draft (only if needed): `../../_archive/shared-md-inputs/side-curriculum-free-cybersecurity-foundations.md`\n\nDo NOT load: Stages `03`–`07`, other electives, or `_archive/audit-report/`.\n\n## Overlap Skip List \u0026 2027 Fixes\n- **Replace paywalled `TryHackMe Cyber Security 101`** references in the original draft with **100% free `TryHackMe Pre Security`** (https://tryhackme.com/path/outline/presecurity).\n- **Replace `LetsDefend`** (1 free lab hr/mo cap) with **`KC7 Cyber`** (https://kc7cyber.com/) or **`BTLO`** (https://blueteamlabs.online/).\n- **Vintage warning:** Heath Adams' 15h *Full Ethical Hacking Course* dates to **July 2019** — treat it for **methodology and report writing**, not tool-version pinning.\n- **Skip overlap:** If you already cleared `01_fit-gate`, skip duplicate `Pre Security` and introductory networking/Linux rooms.\n\n## Process (Net-New Focus)\n1. **Defender-first baseline:** Complete *Harvard CS50's Introduction to Cybersecurity* (~8h, freeCodeCamp YouTube: https://www.freecodecamp.org/news/learn-cybersecurity-from-harvard-university/) and audit your own devices/accounts (no secrets in Git!) into a **1-page Personal Security Baseline**.\n2. **Offensive methodology + reporting (desktop only for VM labs):** Sample Heath Adams' *Full Ethical Hacking Course* (freeCodeCamp YouTube) focusing on enumeration flow and client-grade report structure.\n3. **SOC fundamentals:** Complete *TCM Security `SOC 101`* (March 2025 free YouTube course, ~11h 51m): phishing header/MalDoc analysis, `tcpdump`/Wireshark, and `Snort` basics.\n4. **Same Incident from Both Chairs:** On an authorized practice scenario (or sanitized sample PCAP/phishing email), write an offensive finding **side by side** with a defensive SOC incident ticket (what happened, evidence, verdict, escalation).\n\n## Outputs\n- `personal-security-baseline.md` (sanitized, no real IPs/emails/passwords) → `output/`\n- `dual-chair-incident.md` → `output/`\n- `check.md` → `./check.md`\n\n## Check\nHuman self-check: explain hashing vs. encryption vs. encoding cold, confirm zero personal account details leaked into `personal-security-baseline.md`, and verify both offensive + defensive views exist for the same incident. Write `pass` / `fail: \u003cwhy\u003e` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md)."}], "crosswalk": {"tools": [{"num": "1", "group": "classic", "category": "SIEM", "paid": "**Splunk ES** (Cisco; ingest pricing. *Splunk Free:* 500 MB/day, no alerts/auth)", "free": "**Wazuh** (GPLv2, v5.0; SIEM + HIDS/XDR + FIM + CIS compliance)", "pairCheck": "True Pair", "isMismatch": false, "ram": "`homelab-16gb` *(8 GB min all-in-one ≤25 agents, 50 GB disk)*", "learning": "`browser-only`: **KC7 Cyber** (KQL) + Splunk/Sentinel free training"}, {"num": "2", "group": "classic", "category": "Endpoint Hunting", "paid": "**Falcon Insight XDR** (CrowdStrike commercial EDR/NGAV)", "free": "**Velociraptor** (Rapid7, AGPL-3.0; **VQL** DFIR \u0026 hunting — *no* blocking NGAV)", "pairCheck": "Partial", "isMismatch": true, "ram": "`laptop-8gb` *(2–4 GB lab VM)*", "learning": "`electives/blue-team-homelab` (clarify EDR vs. DFIR)"}, {"num": "3", "group": "classic", "category": "Network Monitoring", "paid": "**Corelight** (Commercial Zeek + Suricata + YARA, founded by Zeek creators)", "free": "**Zeek** (BSD, **9.0 LTS**; passive protocol logs, Spicy parsers, no GUI)", "pairCheck": "Upstream / Commercial", "isMismatch": true, "ram": "`laptop-8gb` offline PCAP (`zeek -r`); `homelab-16gb` live cluster", "learning": "`zeek -r file.pcap` + Wireshark in Stage `02`"}, {"num": "4", "group": "classic", "category": "Vulnerability Scans", "paid": "**Nessus Pro** (~\\$4,790/yr). **Nessus Essentials (2026 cliff):** 30-day license, **5 IPs**, 30-day delayed plugins, no exports *(free Plus for verified students)*", "free": "**OpenVAS** (Greenbone Community, GPL/AGPL; unlimited IPs, **no CIS checks**, omits Cisco/Exchange/PAN NVTs reserved for paid Enterprise Feed)", "pairCheck": "True Pair (major feed caveats)", "isMismatch": false, "ram": "`homelab-16gb` *(8–12 GB RAM, 500 GB appliance spec)*", "learning": "For AppSec/devs: prefer **`Trivy` / `Semgrep` / `Nuclei`** over heavy network scanners"}, {"num": "5", "group": "classic", "category": "Web App Testing", "paid": "**Burp Suite Pro** (\\$499/yr; required for \\$99 `BSCP`). *Burp Community* is free forever (manual proxy)", "free": "**ZAP** (*by Checkmarx*; free \u0026 OSS; full active scanner + CI automation)", "pairCheck": "True Pair (manual vs. DAST)", "isMismatch": false, "ram": "`laptop-8gb` *(1–2 GB RAM / CI Docker)*", "learning": "**Burp Community** (PortSwigger labs) + **ZAP** (CI DAST)"}, {"num": "6", "group": "classic", "category": "CSPM", "paid": "**Orca Security** (Agentless CNAPP/CSPM + AI-SPM)", "free": "**Prowler 5** (Apache-2.0; 2,500+ checks, AWS/Azure/GCP/K8s/M365, MCP server; Cloud \\$79/acct)", "pairCheck": "True Pair", "isMismatch": false, "ram": "`laptop-8gb` CLI *(2–4 GB local server)*", "learning": "Follow `flAWS2.cloud` + Stage `02` GCP IAM labs"}, {"num": "7", "group": "classic", "category": "Image Scanning", "paid": "**Sysdig Secure** (eBPF **runtime** security — real OSS twin is CNCF **`Falco`**)", "free": "**Trivy** (Aqua, Apache-2.0; images, IaC, K8s, SBOM, secrets). **Warning: `CVE-2026-33634` (Mar 2026)** hijacked tags → **LiteLLM PyPI backdoor**", "pairCheck": "Mismatch! (static vs. runtime)", "isMismatch": true, "ram": "`laptop-8gb` CLI (`\u003c1 GB`)", "learning": "SHA-pin **`Trivy`** in CI + pair w/ **`Falco`** for runtime"}, {"num": "8", "group": "classic", "category": "Threat Intel", "paid": "**Recorded Future** (Mastercard, \\$2.65B; commercial CTI **feeds** + Graph)", "free": "**MISP** (AGPL-3.0 **TIP**). *Alt:* **OpenCTI** (Apache-2.0 Community, STIX 2.1)", "pairCheck": "Mismatch! (feeds vs. platform)", "isMismatch": true, "ram": "`homelab-16gb` *(idle: MISP 1.65 GiB / OpenCTI 3.39 GiB; prod 8–16 GB)*", "learning": "`blue-team-homelab` optional (query via read-only MCP!)"}, {"num": "9", "group": "classic", "category": "SOAR", "paid": "**Cortex XSOAR** (Palo Alto; transitioning to `Cortex AgentiX`)", "free": "**Shuffle** (AGPL-3.0; Cloud Free: 2,000 runs/mo, Starter \\$24/mo). *Alts:* `Tines Community`, `n8n`", "pairCheck": "True Pair", "isMismatch": false, "ram": "`homelab-16gb` *(~4 GB RAM)*", "learning": "Python + `Google ADK` deterministic tool callbacks"}, {"num": "10", "group": "classic", "category": "SSO / Identity", "paid": "**Okta** (SaaS workforce, customer \u0026 AI-agent IdP)", "free": "**Keycloak** (Apache-2.0; OIDC/OAuth 2.0/SAML/LDAP). *Alts:* `Authentik`, `Casdoor`", "pairCheck": "True Pair", "isMismatch": false, "ram": "`laptop-8gb` *(~1.25 GB pod base)*", "learning": "Stage `02`/`03` OAuth 2.1 + MCP token-binding design"}, {"num": "11", "group": "classic", "category": "Binary Analysis", "paid": "**IDA Pro** (€1,099/yr; Home €365/yr)", "free": "**Ghidra** (NSA, Apache-2.0, **12.2**; built-in decompiler + headless scripts)", "pairCheck": "True Pair", "isMismatch": false, "ram": "`laptop-8gb` *(4–8 GB JVM)*", "learning": "**RE lane only** — pair w/ `OpenSecurityTraining2 (Arch1001)`"}, {"num": "12", "group": "classic", "category": "LLM Testing", "paid": "**Mindgard** (Enterprise ~\\$16K+/scope; *also* free web `AI Security Labs`)", "free": "**NVIDIA garak** (Apache-2.0; 190+ probe CLI scanner)", "pairCheck": "True Pair (scope differs)", "isMismatch": false, "ram": "`laptop-8gb` CLI *(needs API/Ollama)*", "learning": "**`garak`** + **`Promptfoo`/`Inspect AI`** + **`PyRIT`**"}, {"num": "13", "group": "missing-2027", "category": "Runtime eBPF Security", "paid": "Sysdig Secure, Cortex Cloud", "free": "**Falco** (CNCF), **Cilium Tetragon**, **Tracee**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Detects runtime syscalls/escapes that static scanners miss."}, {"num": "14", "group": "missing-2027", "category": "Supply Chain, SBOM \u0026 Signing", "paid": "Chainguard, Endor Labs", "free": "**Sigstore / Cosign**, **OpenSSF Scorecard**, **OSV-Scanner**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Direct defense vs. `CVE-2026-33634`, LiteLLM \u0026 Axios hijacks."}, {"num": "15", "group": "missing-2027", "category": "SAST \u0026 Secrets Scanning", "paid": "Semgrep Pro, Checkmarx One", "free": "**Semgrep OSS**, **CodeQL** (public repos), **Gitleaks**, **TruffleHog**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Catch vulns in AI-written code (Sonar 2026: 72% daily AI coding)."}, {"num": "16", "group": "missing-2027", "category": "Detection-as-Code \u0026 BAS", "paid": "AttackIQ, Cymulate", "free": "**Sigma / Hayabusa / Chainsaw**, **YARA**, **OpenAEV**, **Stratus Red Team**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Verify detections actually fire against simulated TTPs."}, {"num": "17", "group": "missing-2027", "category": "AI Runtime Guardrails", "paid": "Model Armor, Check Point (Lakera)", "free": "**Meta LlamaFirewall**, **NVIDIA NeMo Guardrails**, **Guardrails AI**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "In-path checks (always pair w/ deterministic code outside LLM)."}, {"num": "18", "group": "missing-2027", "category": "Agentic Eval Frameworks", "paid": "OpenAI Frontier (`Promptfoo`)", "free": "**UK AISI `Inspect AI` / `Inspect Cyber`**, **`Microsoft PyRIT`**, **`DeepTeam`**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Vendor-independent evals after OpenAI acquired Promptfoo (Mar 2026)."}, {"num": "19", "group": "missing-2027", "category": "MCP Security \u0026 Non-Human ID", "paid": "WorkOS, Aembit, Okta for AI", "free": "**MCP Inspector**, **Obot OSS**, **Casdoor**, **Pipelock**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "Directly addresses `OWASP ASI03` \u0026 MCP tool poisoning."}, {"num": "20", "group": "missing-2027", "category": "AI Tracing \u0026 Observability", "paid": "Datadog LLM Obs, LangSmith Pro", "free": "**OpenTelemetry GenAI**, **Inspect log viewer**", "pairCheck": "Missing in viral charts", "isMismatch": false, "ram": "2027 AI / Supply-Chain Layer", "learning": "You cannot detect indirect injection or tool loops without traces."}], "watchlist": ["**`Snyk Learn` (`learn.snyk.io`):** Deprecating permanently **January 15, 2027** — use **OpenSSF `LFD121` / `LFD126`** + **PortSwigger** instead.", "**`Tenable Nessus Essentials`:** No longer 16 IPs forever — now **30 days / 5 IPs / 30-day delayed plugins / no exports**.", "**`LetsDefend`:** Annual plans ended; **new content exclusively on Hack The Box** since Oct 15, 2026 (free Basic = 1h/mo labs).", "**`ISC2 CC` free exam:** Closed May 20, 2026 (\\$199 + \\$50/yr AMF).", "**`Google AI Studio` Pro API:** Removed from free tier Apr 1, 2026 (`gemini-2.5-pro` deprecated Dec 1, 2026) — verify live Flash quotas at https://aistudio.google.com/docs/rate-limits."]}, "roe": ["1. Authorized Targets Only", "2. Data Hygiene \u0026 Free-Tier API Warning", "3. Defense Pairing \u0026 Public Write-Ups", "4. Safe Cost Boundaries", "5. Attribution \u0026 Licensing"]}</script>
+<script>
+(() => {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("site-data").textContent);
+  const STORAGE_KEY = "guided_learning_state_v1";
+
+  const defaultState = {
+    track: "standard-24w",
+    hw: "all",
+    lane: "all",
+    passed: {},
+    notes: {}
+  };
+
+  let state = loadState();
+  let activeModuleId = DATA.stages[0]?.id || "";
+  let toolFilter = "all";
+  let timerSeconds = 20 * 60;
+  let timerHandle = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return { ...structuredClone(defaultState), ...parsed, passed: parsed.passed || {}, notes: parsed.notes || {} };
+    } catch {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    renderProgress();
+    renderStatusPreview();
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-visible");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("is-visible"), 2200);
+  }
+
+  /* Strict HTML escaping before formatting safe inline markdown */
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(raw) {
+    try {
+      const u = new URL(raw);
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  function formatInlineMd(raw, basePath = "README.md") {
+    let s = esc(String(raw ?? "").replace(/\\\$/g, "$"));
+    // Code spans first (stash placeholders)
+    const codes = [];
+    s = s.replace(/`([^`]+)`/g, (_, c) => {
+      codes.push(`<code>${c}</code>`);
+      return `\u0000C${codes.length - 1}\u0000`;
+    });
+    // External Markdown links [label](https://...)
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) =>
+      `<a href="${safeUrl(url.replace(/&amp;/g, "&"))}" target="_blank" rel="noopener noreferrer">${label}</a>`
+    );
+    // Relative repo Markdown links [label](../path/file.md) resolved against current file path
+    const baseUrl = `https://github.com/poferraz/guided-learning/blob/main/${basePath}`;
+    s = s.replace(/\[([^\]]+)\]\(((?:\.\.?\/|stages\/|electives\/|_shared\/)[^)\s]+)\)/g, (_, label, rel) => {
+      let resolved = baseUrl;
+      try { resolved = new URL(rel.replace(/&amp;/g, "&"), baseUrl).href; } catch {}
+      return `<a href="${safeUrl(resolved)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+    // Bare https:// URLs not already inside quotes
+    s = s.replace(/(^|[\s(>])(https?:\/\/[^\s)<,;]+)/g, (m, pre, url) => {
+      const clean = url.replace(/[.)]+$/, "");
+      const trail = url.slice(clean.length);
+      return `${pre}<a href="${safeUrl(clean.replace(/&amp;/g, "&"))}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
+    });
+    // Bold + italic (handle ***x***, **x**, and *x* cleanly)
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+    // Restore code spans
+    s = s.replace(/\u0000C(\d+)\u0000/g, (_, i) => codes[Number(i)]);
+    return s;
+  }
+
+  function formatBlockMd(raw, basePath = "README.md") {
+    if (!raw) return "";
+    const lines = raw.split(/\r?\n/);
+    const out = [];
+    let listType = null;
+
+    const closeList = () => {
+      if (listType) { out.push(`</${listType}>`); listType = null; }
+    };
+
+    for (const line of lines) {
+      const t = line.trim();
+      if (!t) { closeList(); continue; }
+      const ul = t.match(/^[-*]\s+(.+)$/);
+      const ol = t.match(/^\d+\.\s+(.+)$/);
+      const bq = t.match(/^>\s*(.+)$/);
+      if (ul) {
+        if (listType !== "ul") { closeList(); out.push("<ul>"); listType = "ul"; }
+        out.push(`<li>${formatInlineMd(ul[1], basePath)}</li>`);
+      } else if (ol) {
+        if (listType !== "ol") { closeList(); out.push("<ol>"); listType = "ol"; }
+        out.push(`<li>${formatInlineMd(ol[1], basePath)}</li>`);
+      } else if (bq) {
+        closeList();
+        out.push(`<blockquote>${formatInlineMd(bq[1], basePath)}</blockquote>`);
+      } else {
+        closeList();
+        out.push(`<p>${formatInlineMd(t, basePath)}</p>`);
+      }
+    }
+    closeList();
+    return out.join("");
+  }
+
+  function hwBadge(tier) {
+    const map = {
+      "browser-only": ["badge-browser", "Browser-only"],
+      "laptop-8gb": ["badge-laptop", "Laptop 8 GB"],
+      "homelab-16gb": ["badge-homelab", "Homelab 16 GB+"],
+      "paid-optional": ["badge-paid", "Paid optional"]
+    };
+    const [cls, label] = map[tier] || ["badge-neutral", tier];
+    return `<span class="badge ${cls}">${esc(label)}</span>`;
+  }
+
+  /* Tab switching with find-in-page sync */
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+  function selectTab(tab, focusIt = false) {
+    for (const t of tabs) {
+      const active = t === tab;
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+      const p = document.getElementById(t.dataset.panel);
+      if (active) {
+        p.removeAttribute("hidden");
+        p.setAttribute("tabindex", "0");
+      } else {
+        p.setAttribute("hidden", "until-found");
+        p.removeAttribute("tabindex");
+      }
+    }
+    if (focusIt) tab.focus();
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = idx === 0 ? 0 : -1;
+    tab.addEventListener("click", () => selectTab(tab));
+    tab.addEventListener("keydown", (e) => {
+      let next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      if (e.key === "Home") next = tabs[0];
+      if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  panels.forEach((panel) => {
+    panel.addEventListener("beforematch", () => {
+      const owner = tabs.find((t) => t.dataset.panel === panel.id);
+      if (owner) selectTab(owner);
+    });
+  });
+
+  /* Filters */
+  const fTrack = document.getElementById("filter-track");
+  const fHw = document.getElementById("filter-hw");
+  const fLane = document.getElementById("filter-lane");
+  const fSearch = document.getElementById("filter-search");
+
+  fTrack.value = state.track;
+  fHw.value = state.hw;
+  fLane.value = state.lane;
+
+  function matchesModule(m) {
+    if (state.hw !== "all" && m.hardwareTier !== state.hw) return false;
+    if (state.lane !== "all" && !m.lanes.includes("all") && !m.lanes.includes(state.lane)) return false;
+    const q = fSearch.value.trim().toLowerCase();
+    if (q) {
+      const hay = `${m.id} ${m.title} ${m.description} ${m.oneJob} ${m.rawMd}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function renderLedger(containerId, items, showHours) {
+    const el = document.getElementById(containerId);
+    const filtered = items.filter(matchesModule);
+    if (!filtered.length) {
+      el.innerHTML = `<div class="empty-state">No modules match the active filters.<br><button type="button" class="btn" data-reset-filters>Clear filters</button></div>`;
+      el.querySelector("[data-reset-filters]")?.addEventListener("click", () => {
+        state.hw = "all"; state.lane = "all"; fHw.value = "all"; fLane.value = "all"; fSearch.value = "";
+        saveState(); renderCurriculum();
+      });
+      return;
+    }
+    el.innerHTML = filtered.map((m) => {
+      const isDone = Boolean(state.passed[m.id]);
+      const hrs = showHours && m.hours[state.track] ? `${m.hours[state.track]}h` : m.cost.split("(")[0].trim();
+      return `
+        <article class="ledger-row ${isDone ? "is-done" : ""}" data-id="${esc(m.id)}">
+          <input type="checkbox" class="ledger-check" data-check="${esc(m.id)}" aria-label="Mark ${esc(m.id)} passed" ${isDone ? "checked" : ""}>
+          <span class="ledger-id">${esc(m.id)}</span>
+          <div class="ledger-main">
+            <span class="ledger-title">${esc(m.title)}</span>
+            <p class="ledger-desc">${esc(m.oneJob || m.description)}</p>
+          </div>
+          <span class="ledger-tier">${hwBadge(m.hardwareTier)}</span>
+          <span class="ledger-hours">${esc(hrs)}</span>
+          <button type="button" class="btn ledger-open" data-open="${esc(m.id)}">Open</button>
+        </article>`;
+    }).join("");
+
+    el.querySelectorAll("[data-check]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.dataset.check;
+        if (cb.checked) state.passed[id] = true; else delete state.passed[id];
+        saveState(); renderCurriculum();
+      });
+    });
+    el.querySelectorAll("[data-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openDetail(btn.dataset.open));
+    });
+  }
+
+  function renderCurriculum() {
+    renderLedger("core-ledger", DATA.stages, true);
+    renderLedger("electives-ledger", DATA.electives, false);
+    const total = DATA.stages.reduce((acc, s) => acc + (s.hours[state.track] || 0), 0);
+    document.getElementById("core-hours-meta").textContent = `${state.track} · ${total}h total`;
+    renderProgress();
+  }
+
+  function renderProgress() {
+    const done = DATA.stages.filter((s) => state.passed[s.id]).length;
+    const total = DATA.stages.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("progress-label").textContent = `Core progress: ${done} / ${total} stages passed (${pct}%)`;
+    document.getElementById("progress-fill").style.width = `${pct}%`;
+  }
+
+  [fTrack, fHw, fLane].forEach((sel) => {
+    sel.addEventListener("change", () => {
+      state.track = fTrack.value;
+      state.hw = fHw.value;
+      state.lane = fLane.value;
+      saveState();
+      renderCurriculum();
+    });
+  });
+  fSearch.addEventListener("input", renderCurriculum);
+
+  /* Native Modal Dialog Reader */
+  const dlg = document.getElementById("detail-dialog");
+  const allModules = [...DATA.stages, ...DATA.electives];
+
+  function findModule(id) {
+    return allModules.find((m) => m.id === id);
+  }
+
+  function openDetail(id) {
+    const m = findModule(id);
+    if (!m) return;
+    activeModuleId = m.id;
+    document.getElementById("dlg-title").textContent = m.fullTitle;
+    document.getElementById("dlg-badges").innerHTML = [
+      hwBadge(m.hardwareTier),
+      `<span class="badge badge-neutral">${esc(m.cost)}</span>`,
+      m.hoursRaw ? `<span class="badge badge-neutral">${esc(m.hoursRaw)}</span>` : "",
+      m.unlock ? `<span class="badge badge-neutral">Unlock: ${esc(m.unlock)}</span>` : ""
+    ].join("");
+    document.getElementById("dlg-body").innerHTML = [
+      m.oneJob ? `<p><strong>Goal:</strong> ${esc(m.oneJob)}</p>` : "",
+      m.processMd ? `<h3>Process</h3>${formatBlockMd(m.processMd, m.path)}` : "",
+      m.outputsMd ? `<h3>Outputs</h3>${formatBlockMd(m.outputsMd, m.path)}` : "",
+      m.checkMd ? `<h3>AI-Off Check</h3>${formatBlockMd(m.checkMd, m.path)}` : ""
+    ].join("");
+    document.getElementById("dlg-path").textContent = m.path;
+    document.getElementById("dlg-toggle-done").textContent = state.passed[m.id] ? "Unmark pass" : "Mark pass";
+    dlg.showModal();
+  }
+
+  /* Light-dismiss fallback where closedby is absent */
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    let pressedOut = false;
+    const isOut = (e) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    dlg.addEventListener("pointerdown", (e) => { pressedOut = isOut(e); });
+    dlg.addEventListener("pointerup", (e) => { if (pressedOut && isOut(e)) dlg.close(); });
+  } else {
+    dlg.setAttribute("closedby", "any");
+  }
+
+  document.getElementById("dlg-toggle-done").addEventListener("click", () => {
+    if (state.passed[activeModuleId]) delete state.passed[activeModuleId];
+    else state.passed[activeModuleId] = true;
+    document.getElementById("dlg-toggle-done").textContent = state.passed[activeModuleId] ? "Unmark pass" : "Mark pass";
+    saveState();
+    renderCurriculum();
+    showToast(state.passed[activeModuleId] ? `Marked ${activeModuleId} passed` : `Unmarked ${activeModuleId}`);
+  });
+
+  document.getElementById("dlg-open-gate").addEventListener("click", () => {
+    dlg.close();
+    gateSelect.value = activeModuleId;
+    renderGatePrompt();
+    selectTab(document.getElementById("tab-gate"));
+  });
+
+  /* Tool Crosswalk */
+  function renderTools() {
+    const q = document.getElementById("tool-search").value.trim().toLowerCase();
+    const rows = DATA.crosswalk.tools.filter((t) => {
+      if (toolFilter === "classic" && t.group !== "classic") return false;
+      if (toolFilter === "missing-2027" && t.group !== "missing-2027") return false;
+      if (toolFilter === "mismatch" && !t.isMismatch) return false;
+      if (q) {
+        const hay = `${t.category} ${t.paid} ${t.free} ${t.pairCheck} ${t.ram} ${t.learning}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const tbody = document.getElementById("tool-tbody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:24px;">No tools match that filter.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map((t) => {
+      const pairCls = t.isMismatch ? "badge-paid" : (t.group === "missing-2027" ? "badge-homelab" : "badge-browser");
+      return `<tr>
+        <td style="font-family:var(--font-mono);color:var(--ink-muted);">${esc(t.num)}</td>
+        <td><strong>${esc(t.category)}</strong></td>
+        <td>${formatInlineMd(t.paid)}</td>
+        <td>${formatInlineMd(t.free)}</td>
+        <td><span class="badge ${pairCls}">${esc(t.pairCheck)}</span></td>
+        <td>${formatInlineMd(t.ram)}</td>
+        <td>${formatInlineMd(t.learning)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  document.querySelectorAll("[data-tool-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      toolFilter = btn.dataset.toolFilter;
+      document.querySelectorAll("[data-tool-filter]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn))
+      );
+      renderTools();
+    });
+  });
+  document.getElementById("tool-search").addEventListener("input", renderTools);
+  document.getElementById("watchlist-list").innerHTML =
+    DATA.crosswalk.watchlist.map((item) => `<li>${formatInlineMd(item)}</li>`).join("");
+
+  /* AI-Off Gate & Timer */
+  const gateSelect = document.getElementById("gate-module");
+  const gateNotes = document.getElementById("gate-notes");
+  const timerEl = document.getElementById("timer-display");
+
+  gateSelect.innerHTML = allModules.map((m) =>
+    `<option value="${esc(m.id)}">${esc(m.kind === "stage" ? "Stage" : "Elective")}: ${esc(m.id)} — ${esc(m.title)}</option>`
+  ).join("");
+
+  function renderGatePrompt() {
+    const m = findModule(gateSelect.value);
+    if (!m) return;
+    document.getElementById("gate-prompt").innerHTML = m.checkMd
+      ? formatBlockMd(m.checkMd, m.path)
+      : "<p>Explain this module's core trade-off cold without notes.</p>";
+    gateNotes.value = state.notes[m.id] || "";
+  }
+
+  function updateTimerDisplay() {
+    const mm = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+    const ss = String(timerSeconds % 60).padStart(2, "0");
+    timerEl.textContent = `${mm}:${ss}`;
+  }
+
+  function startTimer(secs) {
+    clearInterval(timerHandle);
+    if (typeof secs === "number") timerSeconds = secs;
+    updateTimerDisplay();
+    timerHandle = setInterval(() => {
+      if (timerSeconds <= 0) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        showToast("Time up — write pass or fail: <why> honestly.");
+        return;
+      }
+      timerSeconds -= 1;
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  gateSelect.addEventListener("change", renderGatePrompt);
+  gateNotes.addEventListener("input", () => {
+    state.notes[gateSelect.value] = gateNotes.value;
+    saveState();
+  });
+  document.getElementById("timer-start").addEventListener("click", () => startTimer(20 * 60));
+  document.getElementById("timer-3m").addEventListener("click", () => startTimer(3 * 60));
+  document.getElementById("timer-pause").addEventListener("click", () => { clearInterval(timerHandle); timerHandle = null; });
+  document.getElementById("timer-reset").addEventListener("click", () => { clearInterval(timerHandle); timerHandle = null; timerSeconds = 20 * 60; updateTimerDisplay(); });
+
+  document.getElementById("gate-mark-pass").addEventListener("click", () => {
+    state.passed[gateSelect.value] = true;
+    saveState(); renderCurriculum();
+    showToast(`Marked ${gateSelect.value} passed`);
+  });
+  document.getElementById("gate-mark-fail").addEventListener("click", () => {
+    delete state.passed[gateSelect.value];
+    saveState(); renderCurriculum();
+    showToast(`Marked ${gateSelect.value} incomplete`);
+  });
+
+  function buildStatusYaml() {
+    const firstOpenStage = DATA.stages.find((s) => !state.passed[s.id]);
+    const passedStages = DATA.stages.filter((s) => state.passed[s.id]);
+    const lastPassed = passedStages.length ? passedStages[passedStages.length - 1].id : "null";
+    const cur = firstOpenStage ? firstOpenStage.id : "07_launch";
+    const nextFile = firstOpenStage ? firstOpenStage.path : "stages/07_launch/CONTEXT.md";
+    return [
+      "---",
+      "branch_role: personal-run",
+      `track: ${state.track}`,
+      `current_stage: ${cur}`,
+      "paused_core_stage: null",
+      "active_elective: null",
+      "active_log: null",
+      `last_completed_check: ${lastPassed}`,
+      `next_file: ${nextFile}`,
+      "---"
+    ].join("\n");
+  }
+
+  function renderStatusPreview() {
+    document.getElementById("status-preview").textContent = buildStatusYaml();
+  }
+
+  document.getElementById("copy-status").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(buildStatusYaml());
+      showToast("Copied STATUS.md frontmatter");
+    } catch {
+      showToast("Clipboard blocked — select text manually");
+    }
+  });
+
+  document.getElementById("reset-progress").addEventListener("click", () => {
+    state.passed = {};
+    state.notes = {};
+    saveState();
+    renderCurriculum();
+    renderGatePrompt();
+    showToast("Cleared local progress");
+  });
+
+  document.getElementById("jump-export").addEventListener("click", () => {
+    selectTab(document.getElementById("tab-gate"));
+    document.getElementById("export-heading").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* Hydrate static counts + ROE */
+  document.getElementById("meta-electives").textContent = `${DATA.electives.length} optional`;
+  document.getElementById("meta-tools").textContent = `${DATA.crosswalk.tools.length} categories`;
+  document.getElementById("roe-list").innerHTML = DATA.roe.map((r) => `<li>${esc(r)}</li>`).join("");
+
+  renderCurriculum();
+  renderTools();
+  renderGatePrompt();
+  renderStatusPreview();
+})();
+</script>
+</body>
+</html>

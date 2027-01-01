@@ -39,7 +39,9 @@ This workspace includes an optional tutoring skill grounded in Google's 5 offici
 - Verify link & contract health anytime with Python 3 (zero external deps):
   ```bash
   python3 -I _tools/links.py
+  python3 -I _tools/build_site.py   # rebuild static GitHub Pages explorer → docs/index.html
   ```
+- Enable **Settings → Pages → Source: GitHub Actions** to publish the interactive `$0` explorer (`Track × Hardware × Lane` filters, 20-row Tool Crosswalk, AI-Off Check Timer, and `STATUS.md` exporter) automatically via `.github/workflows/pages.yml` (all Actions SHA-pinned).
 
 ## License & Attribution
 
