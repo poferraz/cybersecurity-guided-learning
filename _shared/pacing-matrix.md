@@ -45,5 +45,6 @@ Free Starter accounts grant **35 credits/month** (video courses cost 0 credits; 
 ## 4. Weekly Study Rhythm & Browser Fallbacks
 
 - **Weekly loop:** Session A (*Learn* on Provider 1) → Session B (*Practise/Break* on Provider 2) → Session C (*Ship* proof to Git).
-- **No-local-Docker fallback:** Hosted `OWASP FinBot CTF` + `picoCTF Webshell` + `KC7 Cyber` run in any browser; local Docker (`FinBot ACS` / `Juice Shop` / `DVMCP`) needs ~6–8 GB RAM.
+- **No-local-Docker fallback:** Hosted `OWASP FinBot CTF` + `picoCTF Webshell` + `KC7 Cyber` + `SadServers` + `pwn.college` run in any browser; local Docker (`FinBot ACS` / `Juice Shop` / `crAPI` / `DVMCP`) needs ~6–8 GB RAM.
+- **Volatile free-tier API caveat:** Google AI Studio removed Gemini Pro models from the free API tier (Apr 2026) and deprecated `gemini-2.5-pro` (Dec 2026, routing to `gemini-3.8-flash`). Always verify current Flash/Flash-Lite quotas live at https://aistudio.google.com/docs/rate-limits rather than relying on cached daily limits — and keep local `Ollama` ready as an offline fallback.
 - **Public library note:** Check your local library (e.g., Vancouver Public Library `vpl.ca`, verify logged-in 2027 access) for free `LinkedIn Learning` or `Gale Presents: Udemy` supplements before paying for courses.

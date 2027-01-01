@@ -32,9 +32,10 @@ Do NOT load: Stages `00`–`02`, other electives, or `_archive/audit-report/`.
 1. **Why LLMs fundamentally fail:** Watch Andrej Karpathy's 1-hr *Intro to LLMs* and write a crisp 5-line explanation of tokenization and why models cannot natively separate data from instructions.
 2. **Three-Tool Layer Comparison** against your **own** synthetic agent or local lab target (never third-party endpoints!):
    - **`NVIDIA garak`** (https://github.com/NVIDIA/garak) — endpoint probe scanner
-   - **`Promptfoo`** (https://github.com/promptfoo/promptfoo) — CI PR regression gate
+   - **`Promptfoo`** (https://github.com/promptfoo/promptfoo) — CI PR regression gate *(note: OpenAI acquisition announced Mar 2026)*
    - **`Microsoft PyRIT`** (https://github.com/microsoft/PyRIT) — adaptive multi-turn attacker-LLM orchestrator
-   Record a table comparing what each tool catches, misses, cost/latency, and CI fit.
+   - *Optional independent / guardrail layer:* **UK AISI `Inspect AI` / `Inspect Cyber`** (https://inspect.aisi.org.uk/ · https://inspect.cyber.aisi.org.uk/), **Meta `PurpleLlama` / `LlamaFirewall`** (https://github.com/meta-llama/purplellama), and *Mindgard AI Security Labs* (browser companion — verify free limits logged in: https://mindgard.ai/).
+   Record a table comparing what each tool catches, misses, cost/latency, vendor-neutrality, and CI fit.
 3. **Reusable Personal Harness + Methodology:** Assemble a lightweight target-adapter harness (prompt library + scoring + report template) and a 1-page *"How I'd Red-Team Your Agent"* methodology pairing every attack step with its deterministic external defense.
 
 ## Outputs
@@ -44,4 +45,4 @@ Do NOT load: Stages `00`–`02`, other electives, or `_archive/audit-report/`.
 - `check.md` → `./check.md`
 
 ## Check
-Human ROE + completeness check: confirm `garak`, `Promptfoo`, and `PyRIT` are compared on distinct layers, zero unauthorized targets or live commercial payloads exist, and 2026 OWASP IDs are used. Write `pass` / `fail: <why>` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).
+**AI-off ROE + completeness check:** Confirm `garak`, `Promptfoo`, and `PyRIT` are compared on distinct layers, zero unauthorized targets or live commercial payloads exist, and 2026 OWASP IDs (`ASI01`–`ASI10` + `LLM01`–`LLM10:2026`) are used. Write `pass` / `fail: <why>` in `check.md`, then **return to core**: clear `active_elective` and restore `paused_core_stage` in [STATUS.md](../../STATUS.md).
