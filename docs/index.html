@@ -134,23 +134,23 @@
     display: block;
   }
 
-  /* Top Menu Bar (54px tall, matching comp) */
+  /* Top Menu Bar (50px tall, matching Classic Desktop comp) */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 30;
-    height: 54px;
-    background: var(--paper);
+    min-height: 50px;
+    background: var(--white);
     border-bottom: 2px solid var(--ink);
     display: flex;
     align-items: center;
-    padding: 0 26px 0 20px;
-    gap: 28px;
+    padding: 0 24px;
+    gap: 24px;
   }
   .brand {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 23px;
+    font-size: 20px;
     line-height: 1;
     letter-spacing: -0.015em;
     color: var(--ink);
@@ -165,38 +165,38 @@
     text-underline-offset: 4px;
   }
 
-  .tablist {
+  .topnav {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
     min-width: 0;
   }
-  .tablist::-webkit-scrollbar { display: none; }
+  .topnav::-webkit-scrollbar { display: none; }
 
-  .tab-btn {
+  .nav-link-btn {
     position: relative;
     flex: none;
     background: transparent;
     border: 0;
     padding: 6px 2px;
     font-family: var(--font-display);
-    font-size: 19px;
+    font-size: 16.5px;
     font-weight: 400;
     color: var(--ink);
     cursor: pointer;
     white-space: nowrap;
   }
-  .tab-btn:hover {
+  .nav-link-btn:hover {
     background: var(--ink);
-    color: var(--paper);
+    color: var(--white);
   }
-  .tab-btn[aria-selected="true"] {
+  .nav-link-btn[aria-current="true"] {
     font-weight: 700;
   }
-  .tab-btn[aria-selected="true"]::after {
+  .nav-link-btn[aria-current="true"]::after {
     content: "";
     position: absolute;
     left: 0;
@@ -210,12 +210,25 @@
     display: flex;
     align-items: center;
   }
-  #jump-export {
-    width: 186px;
-    height: 38px;
-    padding: 0;
-    font-size: 19px;
-    font-weight: 400;
+  .core-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    background: var(--ink);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    white-space: nowrap;
+    border: 2px solid var(--ink);
+    text-decoration: none;
+  }
+  .core-stamp:hover {
+    background: var(--white);
+    color: var(--ink);
   }
 
   /* 1-bit buttons */
@@ -226,7 +239,7 @@
     gap: 6px;
     padding: 7px 14px;
     border: 2px solid var(--ink);
-    background: var(--paper);
+    background: var(--white);
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 13px;
@@ -234,10 +247,12 @@
     cursor: pointer;
     white-space: nowrap;
     box-shadow: var(--shadow-ctl);
+    text-decoration: none;
   }
   .btn:hover {
     background: var(--ink);
-    color: var(--paper);
+    color: var(--white);
+    text-decoration: none;
   }
   .btn:active {
     transform: translate(1px, 1px);
@@ -245,51 +260,104 @@
   }
   .btn-primary {
     background: var(--ink);
-    color: var(--paper);
+    color: var(--white);
     border: 2px solid var(--ink);
-    box-shadow: none;
-    height: 38px;
+    box-shadow: 3px 3px 0 var(--ink);
+    height: 40px;
     padding: 0 22px;
     font-family: var(--font-display);
     font-size: 16.5px;
-    font-weight: 400;
+    font-weight: 700;
     letter-spacing: 0.01em;
   }
   .btn-primary:hover {
-    background: var(--paper);
+    background: var(--white);
     color: var(--ink);
+  }
+  .btn-bezel {
+    position: relative;
+    height: 48px;
+    padding: 0 28px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--white);
+    border: 2px solid var(--ink);
+    outline: 2px solid var(--white);
+    outline-offset: -5px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .btn-bezel:hover {
+    background: var(--white);
+    color: var(--ink);
+    outline-color: var(--ink);
   }
   .btn-ghost {
     box-shadow: none;
-    border-width: 1px;
+    border-width: 1.5px;
+  }
+  .hero-link {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1.5px;
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  .hero-link:hover {
+    background: var(--ink);
+    color: var(--white);
+    text-decoration: none;
   }
 
-  /* Desktop Workspace (File-Browser Shell) */
-  .workspace {
+  /* Desktop Stage & Window Grid (Classic Desktop) */
+  .desktop-shell {
     flex: 1;
     width: 100%;
-    max-width: 1344px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 42px 34px 48px 36px;
-    display: grid;
-    grid-template-columns: 234px minmax(0, 1fr);
+    padding: 48px 36px 56px;
+    display: flex;
+    flex-direction: column;
     gap: 36px;
+  }
+
+  /* First Viewport: 2 staggered floating windows + full-width Tracks & Rules strip */
+  .desktop-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: 40px 44px;
     align-items: start;
+  }
+  .win-readme {
+    grid-column: 1;
+  }
+  .win-stages {
+    grid-column: 2;
+    margin-top: 28px;
+  }
+  .win-rules {
+    grid-column: 1 / -1;
+    margin-top: 6px;
   }
 
   /* Classic 1-bit Window Chrome */
   .win {
-    background: var(--paper);
+    background: var(--white);
     border: 2px solid var(--ink);
-    box-shadow: var(--shadow-win);
+    box-shadow: 5px 5px 0 var(--ink);
     min-width: 0;
   }
   .win-bar {
-    height: 34px;
+    height: 32px;
     display: flex;
     align-items: center;
-    padding: 0 10px;
-    gap: 8px;
+    padding: 0 10px 0 12px;
+    gap: 10px;
     border-bottom: 2px solid var(--ink);
     background: var(--paper);
     color: var(--ink);
@@ -301,140 +369,294 @@
   }
   .win-bar.is-inverted {
     background: var(--ink);
-    color: var(--paper);
-    position: relative;
-    justify-content: center;
+    color: var(--white);
+    justify-content: space-between;
   }
-  .win-bar.is-inverted .close-box {
-    position: absolute;
-    left: 12px;
-    background: var(--paper);
-    border-color: var(--paper);
+  .win-bar.is-striped {
+    background: var(--white);
+    color: var(--ink);
   }
-  .close-box {
-    width: 13px;
-    height: 13px;
-    border: 2px solid var(--ink);
-    background: var(--paper);
+  .close-glyph {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+    color: var(--ink);
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
   }
+  .win-bar.is-inverted .close-glyph {
+    border-color: var(--white);
+    background: var(--white);
+  }
+  .close-glyph::before,
+  .close-glyph::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 1.5px;
+    background: var(--ink);
+  }
+  .close-glyph::before { transform: rotate(45deg); }
+  .close-glyph::after { transform: rotate(-45deg); }
+
   .title-stripes {
     flex: 1;
-    height: 14px;
+    height: 13px;
     background-image: repeating-linear-gradient(
       to bottom,
       var(--ink) 0px,
       var(--ink) 1px,
-      var(--paper) 1px,
-      var(--paper) 3px
+      var(--white) 1px,
+      var(--white) 3px
     );
   }
   .win-bar-title {
     white-space: nowrap;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.015em;
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
   }
 
-  /* Left INDEX Sidebar */
-  .sidebar {
-    min-height: 626px;
-    display: flex;
-    flex-direction: column;
-    position: sticky;
-    top: 74px;
+  /* Window 1: README.md hero */
+  .readme-body {
+    padding: 36px 38px 40px;
   }
-  .index-list {
-    list-style: none;
-    margin: 0;
-    padding: 16px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .index-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border: 1.5px solid transparent;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 400;
-    text-align: left;
-    cursor: pointer;
-  }
-  .index-btn:hover {
-    border-color: var(--ink);
-    background: var(--white);
-  }
-  .index-btn[aria-current="true"] {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--ink);
-    font-weight: 700;
-  }
-  .index-btn[aria-current="true"] svg {
-    color: var(--paper);
-  }
-  .sidebar-spacer {
-    flex: 1;
-  }
-
-  /* Right column stacks distinct 1-bit windows so Curriculum closes cleanly inside the first viewport */
-  .main-col {
-    display: flex;
-    flex-direction: column;
-    gap: 36px;
-    min-width: 0;
-  }
-  .win-core {
-    min-height: 626px;
-    display: flex;
-    flex-direction: column;
-  }
-  .win-core .win-body {
-    flex: 1;
-    padding: 20px 20px 24px 22px;
-  }
-  /* Main Curriculum Window Body */
-  .win-body {
-    padding: 20px 20px 24px 22px;
-  }
-  .panel-inner {
-    display: block;
-  }
-
   .hero-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 33px;
+    font-size: clamp(2.15rem, 3.85vw, 3.35rem);
     font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
     color: var(--ink);
+    text-wrap: balance;
   }
   .hero-lead {
-    margin: 6px 0 0;
+    margin: 18px 0 0;
     font-family: var(--font-display);
-    font-size: 19px;
-    line-height: 1.3;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    line-height: 1.42;
+    color: var(--ink);
+    max-width: 36ch;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    margin-top: 28px;
+  }
+
+  /* Window 2: Core Stages (00–07) 4x2 pixel folder grid */
+  .folder-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 8px;
+    padding: 20px 18px 22px;
+  }
+  .folder-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 6px 10px;
+    background: transparent;
+    border: 2px solid transparent;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    min-width: 0;
+  }
+  .folder-tile:hover {
+    border-color: var(--ink);
+    background: var(--paper);
+  }
+  .folder-tile.is-focus {
+    background: var(--white);
+  }
+  .folder-tile.is-focus::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(90deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(0deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(0deg, var(--ink) 50%, transparent 50%);
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-size: 6px 2px, 6px 2px, 2px 6px, 2px 6px;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    animation: marching-ants 1.2s steps(6) infinite;
+  }
+  .folder-svg {
+    width: 48px;
+    height: 36px;
+    display: block;
+    flex: none;
+    shape-rendering: crispEdges;
+  }
+  .folder-label {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
     color: var(--ink);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .folder-tile.is-done .folder-label::before {
+    content: "[x] ";
+    font-weight: 700;
+  }
+  .folder-tile.is-focus .folder-label {
+    font-weight: 700;
   }
 
-  /* Filter Toolbar (4 sharp square controls matching comp) */
+  /* Window 3: Tracks & Rules bar */
+  .rules-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    background: var(--white);
+  }
+  .rules-cell {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 16px;
+    background: transparent;
+    border: 0;
+    border-left: 1.5px dotted var(--ink);
+    font-family: var(--font-display);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .rules-cell:first-child {
+    border-left: 0;
+  }
+  .rules-cell:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .rules-cell[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .rules-cell-static {
+    cursor: default;
+  }
+  .rules-cell-static:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* Interactive Explorer Window Tabs */
+  .win-tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 18px 0 14px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+    min-height: 46px;
+  }
+  .tablist {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .tablist::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    position: relative;
+    flex: none;
+    background: transparent;
+    border: 2px solid transparent;
+    border-bottom: 0;
+    padding: 8px 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    background: var(--white);
+    border-color: var(--ink);
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--white);
+    border-color: var(--ink);
+    font-weight: 700;
+    margin-bottom: -2px;
+    padding-bottom: 10px;
+  }
+
+  #jump-export {
+    height: 32px;
+    padding: 0 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+  }
+
+  /* Explorer Window Body */
+  .win-body {
+    padding: 22px 24px 26px;
+    background: var(--white);
+  }
+  .panel-inner {
+    display: block;
+  }
+  .explorer-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .explorer-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .explorer-note {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Filter Toolbar (4 sharp square controls) */
   .controls {
     display: grid;
-    grid-template-columns: 228px 170px 124px minmax(0, 1fr);
+    grid-template-columns: 228px 170px 132px minmax(0, 1fr);
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 16px;
   }
   .field {
     display: flex;
@@ -453,11 +675,6 @@
     white-space: nowrap;
     border: 0;
   }
-  .ctrl-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
   .field select,
   .field input[type="search"] {
     width: 100%;
@@ -468,7 +685,7 @@
     border: 2px solid var(--ink);
     box-shadow: var(--shadow-ctl);
     font-family: var(--font-display);
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     appearance: none;
     -webkit-appearance: none;
@@ -505,20 +722,20 @@
 
   /* Progress Strip */
   .progress-row {
-    margin-top: 20px;
+    margin-top: 18px;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 14px;
     align-items: center;
     font-family: var(--font-display);
-    font-size: 18.5px;
+    font-size: 17px;
     line-height: 1.25;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
   .progress-bar-wrap {
-    height: 22px;
-    border: 1px solid var(--ink);
+    height: 20px;
+    border: 1.5px solid var(--ink);
     background-color: var(--paper);
     background-image: var(--stipple-25);
     overflow: hidden;
@@ -529,20 +746,20 @@
     background: var(--ink);
   }
 
-  /* Ledger — exact 8-row core spine inside first viewport */
+  /* Ledger — exact 8-row core spine */
   .ledger {
-    margin-top: 26px;
+    margin-top: 18px;
     border: 2px solid var(--ink);
     background: var(--white);
   }
   .ledger-row {
     position: relative;
     display: grid;
-    grid-template-columns: 152px minmax(0, 1fr) auto auto;
+    grid-template-columns: 156px minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 12px;
-    height: 41px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 4px 12px;
     border-top: 1px solid var(--ink);
     background: var(--white);
     cursor: pointer;
@@ -662,8 +879,12 @@
   .electives-ledger .ledger-row {
     height: auto;
     min-height: 54px;
-    padding: 8px 12px;
+    padding: 10px 14px;
+    gap: 16px;
     grid-template-columns: 205px minmax(0, 1fr) auto auto;
+  }
+  .electives-ledger .ledger-hours {
+    font-size: 13px;
   }
   .electives-ledger .ledger-main {
     white-space: normal;
@@ -969,27 +1190,27 @@
   .toast.is-visible { opacity: 1; }
 
   @media (max-width: 1080px) {
-    .workspace {
+    .desktop-shell {
+      padding: 24px 18px 40px;
+      gap: 24px;
+    }
+    .desktop-hero {
       grid-template-columns: 1fr;
-      padding: 20px 16px 40px;
-      gap: 18px;
+      gap: 24px;
     }
-    .sidebar {
-      min-height: 0;
-      position: static;
+    .win-stages {
+      grid-column: 1;
+      margin-top: 0;
     }
-    .index-list {
-      flex-direction: row;
-      flex-wrap: wrap;
-      padding: 10px;
-      gap: 6px;
+    .readme-body {
+      padding: 28px 26px 30px;
     }
-    .index-btn {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 14px;
+    .rules-cell {
+      flex: 1 1 33%;
+      border-top: 1.5px dotted var(--ink);
     }
-    .sidebar-spacer { display: none; }
+    .rules-cell:nth-child(-n+3) { border-top: 0; }
+    .rules-cell:nth-child(3n+1) { border-left: 0; }
     .controls {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -999,20 +1220,71 @@
   @media (max-width: 680px) {
     .topbar {
       padding: 8px 12px;
-      gap: 8px;
+      gap: 8px 14px;
       height: auto;
       min-height: 50px;
       flex-wrap: wrap;
     }
-    .brand { font-size: 17px; }
-    .tablist { gap: 14px; order: 3; width: 100%; flex-basis: 100%; }
+    .brand { font-size: 16.5px; }
+    .topnav {
+      gap: 4px 10px;
+      order: 3;
+      width: 100%;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
+    .nav-link-btn { font-size: 13.5px; padding: 4px 1px; }
     .top-actions { margin-left: auto; }
-    #jump-export { width: auto; height: 32px; padding: 0 12px; font-size: 13.5px; }
-    .btn-primary { height: 34px; padding: 0 12px; font-size: 13.5px; }
+    .core-stamp { padding: 3px 8px; font-size: 11px; }
     .hide-sm { display: none; }
+    .desktop-shell { padding: 16px 12px 32px; gap: 20px; }
+    .win { box-shadow: 3px 3px 0 var(--ink); }
+    .readme-body { padding: 20px 18px 22px; }
+    .hero-title { font-size: 30px; }
+    .hero-lead { font-size: 15.5px; }
+    .hero-actions { gap: 14px; margin-top: 20px; }
+    .btn-bezel { height: 42px; padding: 0 20px; font-size: 16px; }
+    .hero-link { font-size: 16px; }
+    .folder-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 6px;
+      padding: 14px 12px 16px;
+    }
+    .rules-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rules-cell {
+      padding: 10px 6px;
+      font-size: 12px;
+      white-space: normal;
+      text-align: center;
+      border-left: 1.5px dotted var(--ink);
+      border-top: 1.5px dotted var(--ink);
+    }
+    .rules-cell:nth-child(-n+3) {
+      grid-column: span 2;
+      border-top: 0;
+    }
+    .rules-cell:nth-child(1) { border-left: 0; }
+    .rules-cell:nth-child(4),
+    .rules-cell:nth-child(5) {
+      grid-column: span 3;
+    }
+    .rules-cell:nth-child(4) { border-left: 0; }
+    .rules-cell-wide { grid-column: 1 / -1; border-left: 0 !important; }
+    .win-tabs-bar {
+      padding: 8px 12px 0;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn { padding: 6px 10px; font-size: 11.5px; }
+    .tab-btn[aria-selected="true"] { padding-bottom: 8px; }
+    #jump-export {
+      order: -1;
+      width: 100%;
+      margin-bottom: 4px;
+    }
     .win-body { padding: 14px; }
-    .hero-title { font-size: 26px; }
-    .hero-lead { font-size: 15px; white-space: normal; }
+    .explorer-title { font-size: 20px; }
     .controls { grid-template-columns: 1fr; }
     .progress-row { grid-template-columns: 1fr; gap: 6px; }
     .ledger-row {
@@ -1026,7 +1298,8 @@
     .electives-ledger .ledger-row { grid-template-columns: minmax(0, 1fr) auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ledger-row.is-focus::after { animation: none; }
+    .ledger-row.is-focus::after,
+    .folder-tile.is-focus::after { animation: none; }
   }
   @media (forced-colors: active) {
     .win, .btn, .badge, dialog, .ledger { border-color: CanvasText; }
@@ -1037,250 +1310,250 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#curriculum" id="brand-link">Cybersecurity Guided Learning</a>
+  <a class="brand" href="#top" id="brand-link">Cybersecurity Guided Learning</a>
 
-  <nav class="tablist" role="tablist" aria-label="Workspace views">
-    <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-selected="true" data-panel="panel-curriculum">Curriculum</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-crosswalk" aria-selected="false" data-panel="panel-crosswalk">Tool Crosswalk</button>
-    <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">AI-Off Gate</button>
+  <nav class="topnav" aria-label="Primary sections">
+    <button type="button" class="nav-link-btn" data-nav="stages" aria-current="true">Stages</button>
+    <button type="button" class="nav-link-btn" data-nav="electives">Electives</button>
+    <button type="button" class="nav-link-btn" data-nav="crosswalk">Crosswalk</button>
+    <button type="button" class="nav-link-btn" data-nav="gate">AI-Off Gate</button>
+    <button type="button" class="nav-link-btn" data-nav="roe">ROE</button>
+    <button type="button" class="nav-link-btn" data-nav="explorer">Explorer</button>
   </nav>
 
   <div class="top-actions">
-    <button type="button" class="btn btn-primary" id="jump-export">Export STATUS.md</button>
+    <a class="core-stamp" href="#explorer-window" id="core-stamp-link">$0 CORE</a>
   </div>
 </header>
 
-<div class="workspace">
-  <!-- LEFT WINDOW: INDEX -->
-  <aside class="win sidebar" aria-label="Curriculum index">
-    <div class="win-bar">
-      <span class="close-box" aria-hidden="true"></span>
-      <span class="title-stripes" aria-hidden="true"></span>
-      <span class="win-bar-title">INDEX</span>
-      <span class="title-stripes" aria-hidden="true"></span>
-    </div>
-    <ul class="index-list">
-      <li>
-        <button type="button" class="index-btn" data-nav="core" aria-current="true">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h5l1.5 2H15v9H1z"/></svg>
-          <span>Core (00-07)</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="index-btn" data-nav="electives">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h5l1.5 2H15v9H1z"/></svg>
-          <span id="idx-electives">Electives (4)</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="index-btn" data-nav="crosswalk">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11"/><line x1="1.5" y1="6.5" x2="14.5" y2="6.5"/><line x1="6" y1="6.5" x2="6" y2="13.5"/></svg>
-          <span id="idx-crosswalk">Crosswalk (20)</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="index-btn" data-nav="gate">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="9" r="5"/><line x1="8" y1="9" x2="8" y2="6"/><line x1="6" y1="2" x2="10" y2="2"/></svg>
-          <span>AI-Off Gate</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="index-btn" data-nav="roe">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z"/><line x1="5.5" y1="7.5" x2="10.5" y2="7.5"/><line x1="5.5" y1="10.5" x2="10.5" y2="10.5"/></svg>
-          <span>ROE.md</span>
-        </button>
-      </li>
-      <li>
-        <button type="button" class="index-btn" data-nav="status">
-          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z"/><line x1="5.5" y1="7.5" x2="10.5" y2="7.5"/><line x1="5.5" y1="10.5" x2="9" y2="10.5"/></svg>
-          <span>STATUS.md</span>
-        </button>
-      </li>
-    </ul>
-    <div class="sidebar-spacer"></div>
-  </aside>
-
-  <!-- RIGHT COLUMN: DISTINCT 1-BIT WINDOWS -->
-  <div class="main-col">
-    <main class="win win-core" id="main-window">
+<div class="desktop-shell" id="top">
+  <!-- FIRST VIEWPORT: CLASSIC DESKTOP 3-WINDOW COMPOSITION -->
+  <section class="desktop-hero" aria-label="Curriculum overview">
+    <!-- WINDOW 1: README.md -->
+    <div class="win win-readme">
       <div class="win-bar is-inverted">
-        <span class="close-box" aria-hidden="true"></span>
-        <span class="win-bar-title" id="main-bar-title">Curriculum // $0 CORE</span>
+        <span class="win-bar-title">README.md</span>
+        <span class="close-glyph" aria-hidden="true"></span>
+      </div>
+      <div class="readme-body">
+        <h1 class="hero-title">Cybersecurity Guided Learning</h1>
+        <p class="hero-lead">Free, forkable AI + cybersecurity curriculum. Build, break in safe legal labs, fix, and prove.</p>
+        <div class="hero-actions">
+          <a class="btn btn-bezel" href="https://github.com/poferraz/cybersecurity-guided-learning/fork" target="_blank" rel="noopener noreferrer">Fork &amp; Start</a>
+          <a class="hero-link" href="#explorer-window" id="open-explorer-link">Open Explorer &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW 2: Core Stages (00–07) -->
+    <div class="win win-stages" id="stages-window">
+      <div class="win-bar is-inverted">
+        <span class="win-bar-title">Core Stages (00&ndash;07)</span>
+        <span class="close-glyph" aria-hidden="true"></span>
+      </div>
+      <div class="folder-grid" id="folder-grid" aria-label="Core stage folders"></div>
+    </div>
+
+    <!-- WINDOW 3: Tracks & Rules -->
+    <div class="win win-rules" aria-label="Tracks and curriculum rules">
+      <div class="win-bar is-inverted">
+        <span class="win-bar-title">Tracks &amp; Rules</span>
+        <span class="close-glyph" aria-hidden="true"></span>
+      </div>
+      <div class="rules-strip" id="rules-strip"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EXPLORER WINDOW -->
+  <main class="win" id="explorer-window">
+    <div class="win-bar is-inverted">
+      <span class="win-bar-title" id="main-bar-title">Curriculum // $0 CORE</span>
+      <span class="close-glyph" aria-hidden="true"></span>
+    </div>
+
+    <div class="win-tabs-bar">
+      <div class="tablist" role="tablist" aria-label="Explorer views">
+        <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-selected="true" data-panel="panel-curriculum">Curriculum</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-crosswalk" aria-selected="false" data-panel="panel-crosswalk">Tool Crosswalk</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">AI-Off Gate</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="jump-export">Export STATUS.md</button>
+    </div>
+
+    <div class="win-body">
+      <!-- PANEL 1: CURRICULUM (CORE 00-07) -->
+      <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" tabindex="0">
+        <div class="panel-inner">
+          <div class="explorer-head">
+            <h2 class="explorer-title">Core Curriculum Ledger</h2>
+            <p class="explorer-note">Select any stage to read its full CONTEXT.md or mark pass locally.</p>
+          </div>
+
+          <div class="controls" aria-label="Filter curriculum">
+            <div class="field">
+              <label class="sr-only" for="filter-track">Track</label>
+              <select id="filter-track">
+                <option value="fast-14w">fast-14w (140h)</option>
+                <option value="standard-24w" selected>standard-24w (192h)</option>
+                <option value="slow-34w">slow-34w (220h)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="filter-hw">Hardware Tier</label>
+              <select id="filter-hw">
+                <option value="all">All hardware</option>
+                <option value="browser-only">Browser-only</option>
+                <option value="laptop-8gb">Laptop 8 GB</option>
+                <option value="homelab-16gb">Homelab 16 GB+</option>
+                <option value="paid-optional">Paid optional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="filter-lane">Role Lane</label>
+              <select id="filter-lane">
+                <option value="all">All lanes</option>
+                <option value="appsec">AppSec</option>
+                <option value="red-team">Red Team</option>
+                <option value="soc">SOC / DFIR</option>
+                <option value="grc">GRC</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="filter-search">Filter stages &amp; labs</label>
+              <input type="search" id="filter-search" placeholder="Filter stages &amp; labs">
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <span id="progress-label">Core progress: 0 / 8 stages passed</span>
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="ledger" id="core-ledger" aria-label="Core stages 00 through 07"></div>
+        </div>
       </div>
 
-      <div class="win-body">
-        <!-- PANEL 1: CURRICULUM (CORE 00-07) -->
-        <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" tabindex="0">
-          <div class="panel-inner">
-            <h1 class="hero-title">Cybersecurity Guided Learning</h1>
-            <p class="hero-lead">Free, forkable AI + cybersecurity curriculum. Build, break in safe legal labs, fix, and prove.</p>
-
-            <div class="controls" aria-label="Filter curriculum">
-              <div class="field">
-                <label class="sr-only" for="filter-track">Track</label>
-                <select id="filter-track">
-                  <option value="fast-14w">fast-14w (140h)</option>
-                  <option value="standard-24w" selected>standard-24w (192h)</option>
-                  <option value="slow-34w">slow-34w (220h)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="sr-only" for="filter-hw">Hardware Tier</label>
-                <select id="filter-hw">
-                  <option value="all">All hardware</option>
-                  <option value="browser-only">Browser-only</option>
-                  <option value="laptop-8gb">Laptop 8 GB</option>
-                  <option value="homelab-16gb">Homelab 16 GB+</option>
-                  <option value="paid-optional">Paid optional</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="sr-only" for="filter-lane">Role Lane</label>
-                <select id="filter-lane">
-                  <option value="all">All lanes</option>
-                  <option value="appsec">AppSec</option>
-                  <option value="red-team">Red Team</option>
-                  <option value="soc">SOC / DFIR</option>
-                  <option value="grc">GRC</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="sr-only" for="filter-search">Filter stages &amp; labs</label>
-                <input type="search" id="filter-search" placeholder="Filter stages &amp; labs">
-              </div>
+      <!-- PANEL 2: TOOL CROSSWALK -->
+      <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
+        <div class="panel-inner">
+          <div class="table-toolbar">
+            <div class="chip-group" role="group" aria-label="Tool categories">
+              <button type="button" class="chip" data-tool-filter="all" aria-pressed="true">All 20</button>
+              <button type="button" class="chip" data-tool-filter="classic" aria-pressed="false">12 Classic Evaluated</button>
+              <button type="button" class="chip" data-tool-filter="missing-2027" aria-pressed="false">8 Missing 2027</button>
+              <button type="button" class="chip" data-tool-filter="mismatch" aria-pressed="false">Layer Mismatches</button>
             </div>
-
-            <div class="progress-row">
-              <span id="progress-label">Core progress: 0 / 8 stages passed</span>
-              <div class="progress-bar-wrap" aria-hidden="true">
-                <div class="progress-bar-fill" id="progress-fill"></div>
-              </div>
-            </div>
-
-            <div class="ledger" id="core-ledger" aria-label="Core stages 00 through 07"></div>
-          </div>
-        </div>
-
-        <!-- PANEL 2: TOOL CROSSWALK -->
-        <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
-          <div class="panel-inner">
-            <div class="table-toolbar">
-              <div class="chip-group" role="group" aria-label="Tool categories">
-                <button type="button" class="chip" data-tool-filter="all" aria-pressed="true">All 20</button>
-                <button type="button" class="chip" data-tool-filter="classic" aria-pressed="false">12 Classic Evaluated</button>
-                <button type="button" class="chip" data-tool-filter="missing-2027" aria-pressed="false">8 Missing 2027</button>
-                <button type="button" class="chip" data-tool-filter="mismatch" aria-pressed="false">Layer Mismatches</button>
-              </div>
-              <div class="field" style="min-width: 240px;">
-                <label class="sr-only" for="tool-search">Search tools</label>
-                <input type="search" id="tool-search" placeholder="Filter tool, license, CVE...">
-              </div>
-            </div>
-
-            <div class="table-scroll">
-              <table>
-                <colgroup>
-                  <col style="width: 4%;">
-                  <col style="width: 13%;">
-                  <col style="width: 19%;">
-                  <col style="width: 21%;">
-                  <col style="width: 11%;">
-                  <col style="width: 13%;">
-                  <col style="width: 19%;">
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>Category</th>
-                    <th>Paid Enterprise</th>
-                    <th>Free / OSS Reality</th>
-                    <th>Pair Check</th>
-                    <th>RAM / Layer</th>
-                    <th>$0 Learning Substitute</th>
-                  </tr>
-                </thead>
-                <tbody id="tool-tbody"></tbody>
-              </table>
-            </div>
-
-            <div class="watchlist" id="watchlist-box">
-              <h2>Deprecation &amp; Paywall Watchlist (Verified Jan 2027)</h2>
-              <ul id="watchlist-list"></ul>
+            <div class="field" style="min-width: 240px;">
+              <label class="sr-only" for="tool-search">Search tools</label>
+              <input type="search" id="tool-search" placeholder="Filter tool, license, CVE...">
             </div>
           </div>
-        </div>
 
-        <!-- PANEL 3: AI-OFF GATE WORKBENCH -->
-        <div role="tabpanel" id="panel-gate" aria-labelledby="tab-gate" hidden="until-found">
-          <div class="panel-inner">
-            <div class="gate-grid">
-              <section class="surface-box" aria-labelledby="gate-heading">
-                <h2 id="gate-heading">Closed-Book AI-Off Check Timer</h2>
-                <p class="hint-text">
-                  Close AI chat tabs before starting the timer. Recall cold, then record <code>pass</code> or <code>fail: &lt;why&gt;</code> honestly.
-                </p>
+          <div class="table-scroll">
+            <table>
+              <colgroup>
+                <col style="width: 4%;">
+                <col style="width: 13%;">
+                <col style="width: 19%;">
+                <col style="width: 21%;">
+                <col style="width: 11%;">
+                <col style="width: 13%;">
+                <col style="width: 19%;">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Category</th>
+                  <th>Paid Enterprise</th>
+                  <th>Free / OSS Reality</th>
+                  <th>Pair Check</th>
+                  <th>RAM / Layer</th>
+                  <th>$0 Learning Substitute</th>
+                </tr>
+              </thead>
+              <tbody id="tool-tbody"></tbody>
+            </table>
+          </div>
 
-                <div class="field" style="margin-top: 14px;">
-                  <label class="field-label-vis" for="gate-module">Target Stage / Elective</label>
-                  <select id="gate-module"></select>
-                </div>
-
-                <div class="timer-display" id="timer-display" aria-live="off">20:00</div>
-                <div class="timer-controls">
-                  <button type="button" class="btn btn-primary" id="timer-start">Start 20m</button>
-                  <button type="button" class="btn" id="timer-3m">3m Cold Pitch</button>
-                  <button type="button" class="btn" id="timer-pause">Pause</button>
-                  <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
-                </div>
-
-                <div class="check-prompt" id="gate-prompt"></div>
-
-                <div class="field">
-                  <label class="field-label-vis" for="gate-notes">Closed-book recall notes (localStorage only)</label>
-                  <textarea id="gate-notes" class="note-area" placeholder="Write what you explained cold without notes, or fail: <what was still fuzzy>..."></textarea>
-                </div>
-
-                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-                  <button type="button" class="btn btn-primary" id="gate-mark-pass">Mark pass</button>
-                  <button type="button" class="btn" id="gate-mark-fail">Mark incomplete</button>
-                </div>
-              </section>
-
-              <aside class="surface-box" id="status-box" aria-labelledby="export-heading">
-                <h2 id="export-heading" style="font-size:18px;">Local Progress &rarr; STATUS.md</h2>
-                <p class="hint-text">Stored locally in your browser. Copy into your personal branch's <code>STATUS.md</code>.</p>
-                <pre class="status-preview" id="status-preview"></pre>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  <button type="button" class="btn btn-primary" id="copy-status">Copy STATUS.md</button>
-                  <button type="button" class="btn" id="reset-progress">Reset progress</button>
-                </div>
-                <h2 style="margin-top:22px;font-size:18px;">ROE Guardrails</h2>
-                <ul style="margin:0;padding-left:18px;font-size:13px;" id="roe-list"></ul>
-              </aside>
-            </div>
+          <div class="watchlist" id="watchlist-box">
+            <h2>Deprecation &amp; Paywall Watchlist (Verified Jan 2027)</h2>
+            <ul id="watchlist-list"></ul>
           </div>
         </div>
       </div>
-    </main>
 
-    <!-- SEPARATE BELOW-THE-FOLD WINDOW: ELECTIVES -->
-    <section class="win" id="electives-section" aria-label="Optional side branches">
-      <div class="win-bar">
-        <span class="close-box" aria-hidden="true"></span>
-        <span class="title-stripes" aria-hidden="true"></span>
-        <span class="win-bar-title">Optional Side Branches<span class="hide-sm"> // Unlock &amp; Cost Gated</span></span>
-        <span class="title-stripes" aria-hidden="true"></span>
-      </div>
-      <div class="win-body" style="padding:14px 20px 20px;">
-        <div class="ledger electives-ledger" id="electives-ledger" style="margin-top:0;"></div>
-      </div>
-    </section>
+      <!-- PANEL 3: AI-OFF GATE WORKBENCH -->
+      <div role="tabpanel" id="panel-gate" aria-labelledby="tab-gate" hidden="until-found">
+        <div class="panel-inner">
+          <div class="gate-grid">
+            <section class="surface-box" aria-labelledby="gate-heading">
+              <h2 id="gate-heading">Closed-Book AI-Off Check Timer</h2>
+              <p class="hint-text">
+                Close AI chat tabs before starting the timer. Recall cold, then record <code>pass</code> or <code>fail: &lt;why&gt;</code> honestly.
+              </p>
 
-    <footer class="win win-footer-bar">
-      <span>Built from <code>_tools/build_site.py</code> &middot; zero backend &middot; CC BY 4.0 / MIT</span>
-      <span>Source: <a href="https://github.com/poferraz/cybersecurity-guided-learning" target="_blank" rel="noopener noreferrer">poferraz/cybersecurity-guided-learning</a> &middot; authorized labs only</span>
-    </footer>
-  </div>
+              <div class="field" style="margin-top: 14px;">
+                <label class="field-label-vis" for="gate-module">Target Stage / Elective</label>
+                <select id="gate-module"></select>
+              </div>
+
+              <div class="timer-display" id="timer-display" aria-live="off">20:00</div>
+              <div class="timer-controls">
+                <button type="button" class="btn btn-primary" id="timer-start">Start 20m</button>
+                <button type="button" class="btn" id="timer-3m">3m Cold Pitch</button>
+                <button type="button" class="btn" id="timer-pause">Pause</button>
+                <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+              </div>
+
+              <div class="check-prompt" id="gate-prompt"></div>
+
+              <div class="field">
+                <label class="field-label-vis" for="gate-notes">Closed-book recall notes (localStorage only)</label>
+                <textarea id="gate-notes" class="note-area" placeholder="Write what you explained cold without notes, or fail: <what was still fuzzy>..."></textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                <button type="button" class="btn btn-primary" id="gate-mark-pass">Mark pass</button>
+                <button type="button" class="btn" id="gate-mark-fail">Mark incomplete</button>
+              </div>
+            </section>
+
+            <aside class="surface-box" id="status-box" aria-labelledby="export-heading">
+              <h2 id="export-heading" style="font-size:18px;">Local Progress &rarr; STATUS.md</h2>
+              <p class="hint-text">Stored locally in your browser. Copy into your personal branch's <code>STATUS.md</code>.</p>
+              <pre class="status-preview" id="status-preview"></pre>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn btn-primary" id="copy-status">Copy STATUS.md</button>
+                <button type="button" class="btn" id="reset-progress">Reset progress</button>
+              </div>
+              <h2 style="margin-top:22px;font-size:18px;">ROE Guardrails</h2>
+              <ul style="margin:0;padding-left:18px;font-size:13px;" id="roe-list"></ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SEPARATE BELOW-THE-FOLD WINDOW: ELECTIVES -->
+  <section class="win" id="electives-section" aria-label="Optional side branches">
+    <div class="win-bar is-striped">
+      <span class="title-stripes" aria-hidden="true"></span>
+      <span class="win-bar-title">Optional Side Branches<span class="hide-sm"> // Unlock &amp; Cost Gated</span></span>
+      <span class="title-stripes" aria-hidden="true"></span>
+      <span class="close-glyph" aria-hidden="true"></span>
+    </div>
+    <div class="win-body" style="padding:16px 24px 22px;">
+      <div class="ledger electives-ledger" id="electives-ledger" style="margin-top:0;"></div>
+    </div>
+  </section>
+
+  <footer class="win win-footer-bar">
+    <span>Built from <code>_tools/build_site.py</code> &middot; zero backend &middot; CC BY 4.0 / MIT</span>
+    <span>Source: <a href="https://github.com/poferraz/cybersecurity-guided-learning" target="_blank" rel="noopener noreferrer">poferraz/cybersecurity-guided-learning</a> &middot; authorized labs only</span>
+  </footer>
 </div>
 
 <dialog id="detail-dialog" aria-labelledby="dlg-title">
@@ -1468,8 +1741,9 @@
 
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-  const indexBtns = Array.from(document.querySelectorAll("[data-nav]"));
+  const navBtns = Array.from(document.querySelectorAll("[data-nav]"));
   const mainBarTitle = document.getElementById("main-bar-title");
+  const explorerWin = document.getElementById("explorer-window");
 
   const barTitles = {
     "panel-curriculum": "Curriculum // $0 CORE",
@@ -1477,8 +1751,8 @@
     "panel-gate": "AI-Off Gate // Closed-Book Check"
   };
 
-  function setIndexActive(navKey) {
-    indexBtns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.nav === navKey)));
+  function setNavActive(navKey) {
+    navBtns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.nav === navKey)));
   }
 
   function selectTab(tab, focusIt = false, navOverride = null) {
@@ -1496,8 +1770,8 @@
         p.removeAttribute("tabindex");
       }
     }
-    const navMap = { "tab-curriculum": "core", "tab-crosswalk": "crosswalk", "tab-gate": "gate" };
-    setIndexActive(navOverride || navMap[tab.id] || "core");
+    const navMap = { "tab-curriculum": "explorer", "tab-crosswalk": "crosswalk", "tab-gate": "gate" };
+    setNavActive(navOverride || navMap[tab.id] || "stages");
     if (focusIt) tab.focus();
   }
 
@@ -1522,32 +1796,42 @@
   });
 
   const roeDlg = document.getElementById("roe-dialog");
-  indexBtns.forEach((btn) => {
+  navBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const k = btn.dataset.nav;
-      if (k === "core") {
-        selectTab(document.getElementById("tab-curriculum"), false, "core");
+      if (k === "stages") {
+        setNavActive("stages");
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (k === "electives") {
-        selectTab(document.getElementById("tab-curriculum"), false, "electives");
+        setNavActive("electives");
         document.getElementById("electives-section").scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (k === "crosswalk") {
         selectTab(document.getElementById("tab-crosswalk"), false, "crosswalk");
+        explorerWin.scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (k === "gate") {
         selectTab(document.getElementById("tab-gate"), false, "gate");
+        explorerWin.scrollIntoView({ behavior: "smooth", block: "start" });
       } else if (k === "roe") {
         roeDlg.showModal();
-      } else if (k === "status") {
-        selectTab(document.getElementById("tab-gate"), false, "status");
-        document.getElementById("status-box").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (k === "explorer") {
+        selectTab(document.getElementById("tab-curriculum"), false, "explorer");
+        explorerWin.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     });
   });
 
   document.getElementById("brand-link").addEventListener("click", (e) => {
     e.preventDefault();
-    selectTab(document.getElementById("tab-curriculum"), false, "core");
+    selectTab(document.getElementById("tab-curriculum"), false, "stages");
     window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  ["open-explorer-link", "core-stamp-link"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      e.preventDefault();
+      selectTab(document.getElementById("tab-curriculum"), false, "explorer");
+      explorerWin.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 
   const fTrack = document.getElementById("filter-track");
@@ -1555,9 +1839,79 @@
   const fLane = document.getElementById("filter-lane");
   const fSearch = document.getElementById("filter-search");
 
+  function trackTotal(key) {
+    return DATA.stages.reduce((sum, s) => sum + (s.hours?.[key] || 0), 0);
+  }
+
+  ["fast-14w", "standard-24w", "slow-34w"].forEach((key) => {
+    const opt = fTrack.querySelector(`option[value="${key}"]`);
+    if (opt) opt.textContent = `${key} (${trackTotal(key)}h)`;
+  });
+
   fTrack.value = state.track;
   fHw.value = state.hw;
   fLane.value = state.lane;
+
+  let selectedFolderId = "";
+
+  function folderSvg(isFocus, isDone, idx) {
+    const patId = `fd-${idx}`;
+    const bodyFill = isFocus ? `url(#${patId})` : "#ffffff";
+    const tabFill = isDone ? "#0a0a0a" : (isFocus ? `url(#${patId})` : "#ffffff");
+    const defs = isFocus
+      ? `<defs><pattern id="${patId}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#ffffff"/><rect width="2" height="2" fill="#0a0a0a"/><rect x="2" y="2" width="2" height="2" fill="#0a0a0a"/></pattern></defs>`
+      : "";
+    return `<svg class="folder-svg" viewBox="0 0 48 36" aria-hidden="true">${defs}<path d="M2 5h16l4 4h24v24H2z" fill="${bodyFill}" stroke="#0a0a0a" stroke-width="2"/><path d="M2 5h16l4 4H2z" fill="${tabFill}" stroke="#0a0a0a" stroke-width="2"/><line x1="2" y1="14" x2="46" y2="14" stroke="#0a0a0a" stroke-width="2"/></svg>`;
+  }
+
+  function renderFolders() {
+    const grid = document.getElementById("folder-grid");
+    const focusId = selectedFolderId || focusStageId();
+    grid.innerHTML = DATA.stages.map((s, idx) => {
+      const isDone = Boolean(state.passed[s.id]);
+      const isFocus = s.id === focusId;
+      return `
+        <button type="button" class="folder-tile ${isDone ? "is-done" : ""} ${isFocus ? "is-focus" : ""}" data-folder="${esc(s.id)}" title="${esc(s.fullTitle)}">
+          ${folderSvg(isFocus, isDone, idx)}
+          <span class="folder-label">${esc(s.id)}</span>
+        </button>`;
+    }).join("");
+    grid.querySelectorAll("[data-folder]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedFolderId = btn.dataset.folder;
+        renderFolders();
+        openDetail(btn.dataset.folder);
+      });
+    });
+  }
+
+  function renderRulesStrip() {
+    const strip = document.getElementById("rules-strip");
+    const tracks = ["fast-14w", "standard-24w", "slow-34w"].map((k) =>
+      `<button type="button" class="rules-cell" data-track-pick="${k}" aria-pressed="${String(state.track === k)}">${k} (${trackTotal(k)}h)</button>`
+    ).join("");
+    strip.innerHTML = [
+      tracks,
+      `<button type="button" class="rules-cell" data-rule-nav="electives">${DATA.electives.length} side branches</button>`,
+      `<a class="rules-cell" href="https://github.com/poferraz/cybersecurity-guided-learning/blob/main/.agents/skills/guided-learning-tutor/SKILL.md" target="_blank" rel="noopener noreferrer">LearnLM Tutor</a>`,
+      `<button type="button" class="rules-cell rules-cell-wide" data-rule-nav="roe">MIT / CC BY 4.0 &middot; Authorized labs only</button>`
+    ].join("");
+    strip.querySelectorAll("[data-track-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.track = btn.dataset.trackPick;
+        fTrack.value = state.track;
+        saveState();
+        renderCurriculum();
+        renderRulesStrip();
+        showToast(`Track set to ${state.track} (${trackTotal(state.track)}h)`);
+      });
+    });
+    strip.querySelector('[data-rule-nav="electives"]')?.addEventListener("click", () => {
+      setNavActive("electives");
+      document.getElementById("electives-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    strip.querySelector('[data-rule-nav="roe"]')?.addEventListener("click", () => roeDlg.showModal());
+  }
 
   function matchesModule(m) {
     if (state.hw !== "all" && m.hardwareTier !== state.hw) return false;
@@ -1611,6 +1965,8 @@
   }
 
   function renderCurriculum() {
+    renderFolders();
+    renderRulesStrip();
     renderLedger("core-ledger", DATA.stages, true);
     renderLedger("electives-ledger", DATA.electives, false);
     renderProgress();
@@ -1841,12 +2197,10 @@
   });
 
   document.getElementById("jump-export").addEventListener("click", () => {
-    selectTab(document.getElementById("tab-gate"), false, "status");
+    selectTab(document.getElementById("tab-gate"), false, "gate");
     document.getElementById("export-heading").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  document.getElementById("idx-electives").textContent = `Electives (${DATA.electives.length})`;
-  document.getElementById("idx-crosswalk").textContent = `Crosswalk (${DATA.crosswalk.tools.length})`;
   const roeHtml = DATA.roe.map((r) => `<li>${esc(r)}</li>`).join("");
   document.getElementById("roe-list").innerHTML = roeHtml;
   document.getElementById("roe-dialog-list").innerHTML = roeHtml;
