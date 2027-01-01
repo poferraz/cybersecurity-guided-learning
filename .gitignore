@@ -25,10 +25,14 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ruff_cache/
 
 # Node / TypeScript
 node_modules/
 dist/
+build/
+coverage/
+*.egg-info/
 .next/
 
 # Tooling / OS
@@ -37,3 +41,4 @@ Thumbs.db
 *.swp
 *.swo
 .vscode/settings.json
+.idea/

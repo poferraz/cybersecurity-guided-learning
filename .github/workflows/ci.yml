@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate repository structure, JSON configs, and curriculum links
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for req in ("README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "AGENTS.md", "CONTEXT.md", "STATUS.md"):
+              assert Path(req).is_file(), f"Missing {req}"
+          for cfg in ("release-please-config.json", ".release-please-manifest.json", ".repolinterrc.json"):
+              json.loads(Path(cfg).read_text(encoding="utf-8"))
+          print("ok: repository structure and configs verified")
+          PY
+          python3 -I _tools/links.py

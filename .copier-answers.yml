@@ -1,0 +1,18 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_src_path: "~/.agents/skills/repo-factory/_shared/copier-template"
+owner: poferraz
+repo_slug: guided-learning
+display_name: Guided Learning
+tagline: Free, forkable AI + cybersecurity curriculum built for self-paced learning.
+description: Free, forkable AI + cybersecurity curriculum with 8 $0 core stages, 4
+    side branches, a LearnLM tutor skill, and a GitHub Pages explorer.
+flavor: polyglot
+brand_preset: swiss-proof
+license_type: MIT
+author_name: Paulo Ferraz
+year: '2027'
+initial_version: 0.1.0
+package_name: guided-learning
+topics_csv: cybersecurity,ai-security,curriculum,self-paced-learning,owasp,learnlm,guided-learning,github-pages,open-source
+enable_oidc_publish: false
+enable_ghcr: false
