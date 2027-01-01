@@ -20,7 +20,7 @@ Examples of unacceptable behavior include:
 
 ## Enforcement
 
-Project maintainers are responsible for clarifying and enforcing our standards of acceptable behavior. Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at `https://github.com/poferraz/guided-learning/security/advisories/new`.
+Project maintainers are responsible for clarifying and enforcing our standards of acceptable behavior. Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers at `https://github.com/poferraz/cybersecurity-guided-learning/security/advisories/new`.
 
 ## Attribution
 

@@ -1,26 +1,90 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="title-light desc-light">
-  <title id="title-light">Guided Learning — Light Banner</title>
-  <desc id="desc-light">Free, forkable AI + cybersecurity curriculum built for self-paced learning.</desc>
+  <title id="title-light">Cybersecurity Guided Learning — Light Banner</title>
+  <desc id="desc-light">Free, forkable AI + cybersecurity curriculum. Build, break in safe legal labs, fix, and prove.</desc>
   <defs>
+    <pattern id="stipple50" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#FFFFFF"/>
+      <rect x="0" y="0" width="2" height="2" fill="#000000"/>
+      <rect x="2" y="2" width="2" height="2" fill="#000000"/>
+    </pattern>
+    <pattern id="pinstripe" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#FFFFFF"/>
+      <rect x="0" y="1" width="4" height="1" fill="#000000"/>
+    </pattern>
     <style>
-      .sans { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
-      .mono { font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .mono { font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+      .disp { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-weight: 800; letter-spacing: -1.4px; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="1199" height="359" rx="8" fill="#FAFAFA" stroke="#D4D4D8" stroke-width="1"/>
-  <line x1="1" y1="48" x2="1199" y2="48" stroke="#D4D4D8" stroke-width="1"/>
+  <!-- 50% stipple 1-bit desktop ground -->
+  <rect width="1200" height="360" fill="url(#stipple50)" shape-rendering="crispEdges"/>
 
-  <text x="36" y="29" class="mono" font-size="12" font-weight="700" letter-spacing="1.4" fill="#525252">OPEN CURRICULUM // 2027</text>
-  <text x="900" y="29" text-anchor="end" class="mono" font-size="12" font-weight="600" letter-spacing="1.2" fill="#525252">poferraz / guided-learning</text>
-  <rect x="920" y="12" width="244" height="24" rx="3" fill="none" stroke="#C81E1E" stroke-width="1.25"/>
-  <text x="1042" y="28" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#C81E1E">$0 CORE · MIT / CC BY 4.0</text>
+  <!-- Hard pixel offset shadow + main window -->
+  <rect x="28" y="28" width="1152" height="312" fill="#000000" shape-rendering="crispEdges"/>
+  <rect x="22" y="22" width="1152" height="312" fill="#FFFFFF" stroke="#000000" stroke-width="2" shape-rendering="crispEdges"/>
 
-  <text x="36" y="106" class="mono" font-size="12" font-weight="700" letter-spacing="1.5" fill="#C81E1E">AI + CYBERSECURITY FROM ZERO</text>
-  <text x="36" y="168" class="sans" font-size="50" font-weight="800" letter-spacing="-1.2" fill="#121212">Guided Learning</text>
-  <text x="36" y="216" class="sans" font-size="20" font-weight="500" fill="#525252">Free, forkable AI + cybersecurity curriculum built for self-paced learning.</text>
+  <!-- Pinstriped titlebar -->
+  <line x1="22" y1="56" x2="1174" y2="56" stroke="#000000" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="34" y="32" width="14" height="14" fill="#FFFFFF" stroke="#000000" stroke-width="2" shape-rendering="crispEdges"/>
+  <rect x="60" y="31" width="366" height="16" fill="url(#pinstripe)" shape-rendering="crispEdges"/>
+  <text x="598" y="44" text-anchor="middle" class="mono" font-size="13" font-weight="700" letter-spacing="0.4" fill="#000000">poferraz/cybersecurity-guided-learning</text>
+  <rect x="770" y="31" width="390" height="16" fill="url(#pinstripe)" shape-rendering="crispEdges"/>
 
-  <line x1="36" y1="264" x2="1164" y2="264" stroke="#D4D4D8" stroke-width="1"/>
-  <text x="36" y="308" class="mono" font-size="13" font-weight="600" letter-spacing="0.8" fill="#525252">8 CORE STAGES ($0) · 4 SIDE BRANCHES · LEARNLM TUTOR · GITHUB PAGES EXPLORER</text>
-  <text x="1164" y="308" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#C81E1E">v0.1.0</text>
+  <!-- Hero row -->
+  <g transform="translate(52, 92)">
+    <!-- Hard shadow + 96x96 pixel terminal emblem -->
+    <rect x="5" y="5" width="96" height="96" fill="#000000" shape-rendering="crispEdges"/>
+    <rect x="0" y="0" width="96" height="96" fill="#FFFFFF" stroke="#000000" stroke-width="2" shape-rendering="crispEdges"/>
+    <g transform="translate(16, 16) scale(4)" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="16" height="2" fill="#000000"/>
+      <rect x="0" y="2" width="2" height="14" fill="#000000"/>
+      <rect x="14" y="2" width="2" height="14" fill="#000000"/>
+      <rect x="2" y="14" width="12" height="2" fill="#000000"/>
+      <rect x="4" y="5" width="2" height="2" fill="#000000"/>
+      <rect x="6" y="7" width="2" height="2" fill="#000000"/>
+      <rect x="4" y="9" width="2" height="2" fill="#000000"/>
+      <rect x="8" y="9" width="4" height="2" fill="#000000"/>
+    </g>
+  </g>
+
+  <text x="178" y="138" class="disp" font-size="38" fill="#000000">Cybersecurity Guided Learning</text>
+  <text x="178" y="172" class="mono" font-size="14.5" font-weight="500" fill="#000000">Free, forkable AI + cybersecurity curriculum.</text>
+  <text x="178" y="194" class="mono" font-size="14.5" font-weight="500" fill="#000000">Build, break in safe legal labs, fix, and prove.</text>
+
+  <!-- Right inverted stamp -->
+  <rect x="880" y="104" width="264" height="36" fill="#000000" shape-rendering="crispEdges"/>
+  <text x="1012" y="127" text-anchor="middle" class="mono" font-size="13" font-weight="700" letter-spacing="0.6" fill="#FFFFFF">$0 CORE · MIT / CC BY 4.0</text>
+  <text x="1144" y="160" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#000000">Authorized labs only</text>
+  <text x="1144" y="178" text-anchor="end" class="mono" font-size="12" font-weight="500" fill="#000000">LearnLM Tutor · 3 free tracks</text>
+
+  <!-- Divider + 8-stage index strip -->
+  <line x1="52" y1="238" x2="1144" y2="238" stroke="#000000" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <g class="mono" font-size="11.5" font-weight="700" text-anchor="middle" shape-rendering="crispEdges">
+    <rect x="52" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="116" y="282" fill="#000000">00_setup</text>
+
+    <!-- Marching-ants active fit gate -->
+    <rect x="190" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="254" y="282" fill="#000000">01_fit-gate</text>
+
+    <rect x="328" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="392" y="282" fill="#000000">02_foundations</text>
+
+    <rect x="466" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="530" y="282" fill="#000000">03_build-agent</text>
+
+    <rect x="604" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="668" y="282" fill="#000000">04_threat-model</text>
+
+    <rect x="742" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="806" y="282" fill="#000000">05_attack-labs</text>
+
+    <rect x="880" y="256" width="128" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+    <text x="944" y="282" fill="#000000">06_defend-ci</text>
+
+    <rect x="1018" y="256" width="126" height="44" fill="#000000" stroke="#000000" stroke-width="2"/>
+    <text x="1081" y="282" fill="#FFFFFF">07_launch</text>
+  </g>
 </svg>

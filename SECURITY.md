@@ -6,7 +6,7 @@
 
 Report security vulnerabilities privately via GitHub Security Advisories:
 
-- `https://github.com/poferraz/guided-learning/security/advisories/new`
+- `https://github.com/poferraz/cybersecurity-guided-learning/security/advisories/new`
 
 Please include:
 1. A description of the vulnerability and its potential impact.

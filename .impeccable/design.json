@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T22:45:00Z",
+  "title": "Design System: Cybersecurity Guided Learning",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Matte Paper",
+        "canonical": "#f7f7f7",
+        "tonalRamp": [
+          "#242424",
+          "#404040",
+          "#636363",
+          "#8c8c8c",
+          "#b5b5b5",
+          "#d4d4d4",
+          "#ebebeb",
+          "#f7f7f7"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Pure Bitmap White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#696969",
+          "#8f8f8f",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f0f0f0",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Carbon Pixel Ink",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#1f1f1f",
+          "#3a3a39",
+          "#595958",
+          "#7a7a79",
+          "#a0a09f",
+          "#cfcfce",
+          "#f7f7f7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#3a3a39",
+        "tonalRamp": [
+          "#141414",
+          "#262625",
+          "#3a3a39",
+          "#595958",
+          "#7a7a79",
+          "#a3a3a2",
+          "#cfcfce",
+          "#f0f0ef"
+        ]
+      },
+      "focus-wash": {
+        "role": "neutral",
+        "displayName": "Focus Row Wash",
+        "canonical": "#ececec",
+        "tonalRamp": [
+          "#242424",
+          "#3d3d3d",
+          "#5e5e5e",
+          "#828282",
+          "#ababab",
+          "#cccccc",
+          "#dfdfdf",
+          "#ececec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Main explorer H1 headline."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Top menu bar identity."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headers and dialog titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tagline and stage summaries."
+      },
+      "mono": {
+        "displayName": "Mono Data",
+        "purpose": "Stage IDs, hours, titlebars, YAML, and timer digits."
+      },
+      "label": {
+        "displayName": "Stamp / Label",
+        "purpose": "Cost badges, table headers, chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "window",
+        "value": "4px 4px 0 #0a0a0a",
+        "purpose": "Primary and auxiliary 1-bit desktop windows."
+      },
+      {
+        "name": "control",
+        "value": "2px 2px 0 #0a0a0a",
+        "purpose": "Standard buttons, selects, and search inputs."
+      },
+      {
+        "name": "dialog",
+        "value": "6px 6px 0 #0a0a0a",
+        "purpose": "Native modal readers."
+      }
+    ],
+    "motion": [
+      {
+        "name": "marching-ants",
+        "value": "1.2s steps(8) infinite",
+        "purpose": "Active stage focus outline; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1080px"
+      },
+      {
+        "name": "mobile",
+        "value": "680px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Inverted Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action such as Export STATUS.md or Start 20m.",
+      "html": "<button class=\"ds-btn-primary\">Export STATUS.md</button>",
+      "css": ".ds-btn-primary { height: 38px; padding: 0 22px; background: #0a0a0a; color: #f7f7f7; border: 2px solid #0a0a0a; font-family: 'Scada', sans-serif; font-size: 16.5px; cursor: pointer; } .ds-btn-primary:hover { background: #f7f7f7; color: #0a0a0a; } .ds-btn-primary:focus-visible { outline: 2px dotted #0a0a0a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Bordered Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Secondary action with 2px hard pixel shadow.",
+      "html": "<button class=\"ds-btn\">3m Cold Pitch</button>",
+      "css": ".ds-btn { padding: 7px 14px; background: #f7f7f7; color: #0a0a0a; border: 2px solid #0a0a0a; box-shadow: 2px 2px 0 #0a0a0a; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; cursor: pointer; } .ds-btn:hover { background: #0a0a0a; color: #f7f7f7; } .ds-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0a0a0a; }"
+    },
+    {
+      "name": "$0 Core Stamp",
+      "kind": "chip",
+      "refersTo": "badge-core-free",
+      "description": "Signals verified $0 required core stage or browser-only elective.",
+      "html": "<span class=\"ds-badge-free\">$0</span>",
+      "css": ".ds-badge-free { display: inline-flex; padding: 2px 7px; border: 1.5px solid #0a0a0a; background: #ffffff; color: #0a0a0a; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }"
+    },
+    {
+      "name": "Homelab 16G+ Stamp",
+      "kind": "chip",
+      "description": "Signals $0 OSS software requiring 16–32 GB desktop RAM.",
+      "html": "<span class=\"ds-badge-hw\">16G+</span>",
+      "css": ".ds-badge-hw { display: inline-flex; padding: 2px 7px; border: 2px dashed #0a0a0a; background: #f7f7f7; color: #0a0a0a; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }"
+    },
+    {
+      "name": "PAID Optional Stamp",
+      "kind": "chip",
+      "refersTo": "badge-paid-gate",
+      "description": "Inverted warning badge reserved for optional paid cloud/lab branches.",
+      "html": "<span class=\"ds-badge-paid\">PAID</span>",
+      "css": ".ds-badge-paid { display: inline-flex; padding: 2px 7px; border: 1.5px solid #0a0a0a; background: #0a0a0a; color: #f7f7f7; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One-Bit Desk",
+    "overview": "Cybersecurity Guided Learning rejects dark neon-green hacker clichés, padlocks, glowing edges, and generic slate developer-docs templates. Its visual world draws from early 1-bit personal workstation operating systems filtered through modern minimalist restraint: crisp binary polarity, ordered checkerboard stipple dithers, pinstriped window titlebars, sharp zero-radius borders, hard pixel offset shadows, and a single marching-ants focus state.\n\nEvery learning surface—from the light/dark GitHub README banners (1200×360) and Open Graph social preview (1280×640) to the zero-backend static curriculum explorer (docs/index.html)—speaks this same stark civic-workstation grammar. Color never carries meaning alone; polarity inversion, stroke style, and stipple pattern do the signaling cleanly for all learners.",
+    "keyCharacteristics": [
+      "Pure binary polarity (#f7f7f7 / #ffffff paper vs. #0a0a0a carbon ink; exact #000000 / #ffffff inversion in standalone GitHub SVGs).",
+      "Ordered 50% checkerboard stipple desktop ground (assets/plates/dither-bg.png, tiled crisp at background-size: 30px auto = exact 2px cells with image-rendering: pixelated).",
+      "Sharp square geometry (0px radius), 2px solid #0a0a0a window frames, and hard pixel offset shadows (4px 4px 0 #0a0a0a).",
+      "Self-hosted Scada + JetBrains Mono WOFF2 fonts (docs/fonts/) with zero external font requests and strict CSP (font-src 'self').",
+      "One authored motion: steps(8) marching-ants dashed border around the active focus stage (01_fit-gate by default, paused under prefers-reduced-motion)."
+    ],
+    "rules": [
+      {
+        "name": "The Polarity Means State Rule",
+        "body": "Never add red, green, amber, or blue accents. $0 core stages stay light boxed (1.5px solid); 16 GB+ homelab hardware shifts to bold dashed border (2px dashed); PAID optional branches invert to solid ink (#0a0a0a background, #f7f7f7 text).",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep the dither-bg.png tile scaled at an exact integer cell divisor (background-size: 30px auto for the 120×400 8px-cell tile) with image-rendering: pixelated so edges never moiré.",
+      "Do maintain strict light/dark parity on GitHub banners (assets/banner-light.svg and assets/banner-dark.svg) using pure #FFFFFF and #000000.",
+      "Do pair every state distinction with border style, inversion, or text ([x], $0, 16G+, PAID) so nothing relies on color.",
+      "Do self-host all fonts inside docs/fonts/ and rebuild docs/index.html exclusively via python3 -I _tools/build_site.py."
+    ],
+    "donts": [
+      "Don't introduce matrix green neon, purple cyberpunk gradients, glowing borders, padlocks, or skulls.",
+      "Don't place stipple dithers directly behind body copy or ledger descriptions—use flat #f7f7f7, #ffffff, or #ececec.",
+      "Don't re-add external Google Fonts links or loosen the font-src 'self' CSP in _tools/build_site.py.",
+      "Don't invent star counts, learner totals, testimonials, or unverified tool benchmarks inside banners, cards, or explorer copy."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "72366393f9936f963d75b80507f61f287fdd2392bc0de764735b462d2c4e9644"
+  }
+}

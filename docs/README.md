@@ -1,4 +1,4 @@
-# Guided Learning — GitHub Pages Explorer
+# Cybersecurity Guided Learning — GitHub Pages Explorer
 
 This directory serves the zero-backend interactive curriculum explorer (`index.html`) deployed via GitHub Pages (`.github/workflows/pages.yml`, all Actions SHA-pinned).
 

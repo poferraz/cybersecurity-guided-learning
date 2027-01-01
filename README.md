@@ -2,20 +2,20 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-    <img alt="Guided Learning — Free, Forkable AI + Cybersecurity Curriculum" src="assets/banner-light.svg" width="100%">
+    <img alt="Cybersecurity Guided Learning — Free, Forkable AI + Cybersecurity Curriculum" src="assets/banner-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/poferraz/guided-learning/actions/workflows/ci.yml"><img src="https://github.com/poferraz/guided-learning/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/poferraz/guided-learning/actions/workflows/link-check.yml"><img src="https://github.com/poferraz/guided-learning/actions/workflows/link-check.yml/badge.svg" alt="Link Health Check"></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/poferraz/guided-learning"><img src="https://api.securityscorecards.dev/projects/github.com/poferraz/guided-learning/badge" alt="OpenSSF Scorecard"></a>
-  <img src="https://img.shields.io/badge/core_cost-%240-15803d.svg" alt="Core Cost $0">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-121212.svg" alt="MIT License for code"></a>
+  <a href="https://github.com/poferraz/cybersecurity-guided-learning/actions/workflows/ci.yml"><img src="https://github.com/poferraz/cybersecurity-guided-learning/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/poferraz/cybersecurity-guided-learning/actions/workflows/link-check.yml"><img src="https://github.com/poferraz/cybersecurity-guided-learning/actions/workflows/link-check.yml/badge.svg" alt="Link Health Check"></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/poferraz/cybersecurity-guided-learning"><img src="https://api.securityscorecards.dev/projects/github.com/poferraz/cybersecurity-guided-learning/badge" alt="OpenSSF Scorecard"></a>
+  <img src="https://img.shields.io/badge/core_cost-%240-000000.svg" alt="Core Cost $0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-000000.svg" alt="MIT License for code"></a>
   <img src="https://img.shields.io/badge/prose-CC%20BY%204.0-525252.svg" alt="CC BY 4.0 for curriculum prose">
 </p>
 
-**Guided Learning** is a free, forkable **AI + cybersecurity curriculum** built for real beginners — no CS degree, no paid subscriptions, and no guesswork. Learn the few fundamentals that actually matter by **building something small, breaking it in a safe legal lab, fixing it with real controls, and keeping proof you can show.**
+**Cybersecurity Guided Learning** is a free, forkable **AI + cybersecurity curriculum** built for real beginners — no CS degree, no paid subscriptions, and no guesswork. Learn the few fundamentals that actually matter by **building something small, breaking it in a safe legal lab, fixing it with real controls, and keeping proof you can show.**
 
 ---
 

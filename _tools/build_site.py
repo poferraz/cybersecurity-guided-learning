@@ -13,6 +13,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -219,65 +220,91 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
-<title>guided-learning // AI + Cybersecurity ($0 Core)</title>
-<meta name="description" content="Hardware-honest, $0-core AI + Cybersecurity learning GPS, paid-to-OSS tool crosswalk, and AI-off closed-book check workbench.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c0f0e' stroke='%23e8b85b' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23e8b85b'%3E%3E_%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Cybersecurity Guided Learning // $0 Core</title>
+<meta name="description" content="Free, forkable AI + cybersecurity curriculum. Build, break in safe legal labs, fix, and prove.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23ffffff'/%3E%3Crect x='1' y='1' width='14' height='2' fill='%23000000'/%3E%3Crect x='1' y='3' width='2' height='12' fill='%23000000'/%3E%3Crect x='13' y='3' width='2' height='12' fill='%23000000'/%3E%3Crect x='3' y='13' width='10' height='2' fill='%23000000'/%3E%3Crect x='4' y='5' width='2' height='2' fill='%23000000'/%3E%3Crect x='6' y='7' width='2' height='2' fill='%23000000'/%3E%3Crect x='4' y='9' width='2' height='2' fill='%23000000'/%3E%3Crect x='8' y='9' width='4' height='2' fill='%23000000'/%3E%3C/svg%3E">
 <style>
-  :root {
-    color-scheme: dark;
-    --bg: #0c0f0e;
-    --bg-elevated: #121715;
-    --bg-panel: #171d1b;
-    --bg-hover: #1c2421;
-    --line: #28322e;
-    --line-strong: #3a4742;
-    --ink: #dde6e1;
-    --ink-muted: #93a69e;
-    --ink-dim: #73877f;
-    --accent: #e8b85b;
-    --accent-ink: #12140d;
-    --ok: #68ba8f;
-    --ok-soft: rgba(104, 186, 143, 0.14);
-    --warn: #e0a94c;
-    --warn-soft: rgba(224, 169, 76, 0.14);
-    --danger: #e07667;
-    --danger-soft: rgba(224, 118, 103, 0.14);
-    --info: #7ab3cf;
-    --info-soft: rgba(122, 179, 207, 0.14);
-    --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --radius: 3px;
-    --max-w: 1180px;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    accent-color: var(--accent);
-    scrollbar-color: #3a4742 #0c0f0e;
+  @font-face {
+    font-family: "Scada";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/scada-400-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Scada";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/scada-400-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "Scada";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/scada-700-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "Scada";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/scada-700-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
   }
 
-  @supports not (scrollbar-color: auto) {
-    ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
+  :root {
+    color-scheme: light;
+    --paper: #f7f7f7;
+    --white: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #3a3a39;
+    --font-display: "Scada", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --border-w: 2px;
+    --shadow-win: 4px 4px 0 #0a0a0a;
+    --shadow-ctl: 2px 2px 0 #0a0a0a;
+    --stipple-25: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='4' fill='%23f7f7f7'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%230a0a0a'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%230a0a0a'/%3E%3C/svg%3E");
+    --stipple-12: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='4' fill='%23f7f7f7'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%230a0a0a'/%3E%3C/svg%3E");
+    accent-color: #0a0a0a;
+    scrollbar-color: #0a0a0a #f7f7f7;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   html {
-    background: var(--bg);
+    background: var(--paper);
     color: var(--ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: 16px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
   }
 
   body {
@@ -285,99 +312,84 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     min-height: 100svh;
     display: flex;
     flex-direction: column;
-    background:
-      linear-gradient(to bottom, rgba(232, 184, 91, 0.03), transparent 220px),
-      var(--bg);
-    background-attachment: fixed;
-  }
-
-  /* Subtle CRT scanline texture kept barely perceptible */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 3px,
-      rgba(255, 255, 255, 0.012) 4px
-    );
-    z-index: 0;
+    background-color: var(--paper);
+    background-image: url("plates/dither-bg.png");
+    background-repeat: repeat;
+    background-size: 30px auto;
+    image-rendering: pixelated;
+    caret-color: var(--ink);
   }
 
   a {
-    color: var(--accent);
+    color: var(--ink);
     text-underline-offset: 3px;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
   }
-  a:hover { color: #f4cc7d; }
+  a:hover {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
 
   button, input, select, textarea {
     font: inherit;
     color: inherit;
+    border-radius: 0;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px dotted var(--ink);
     outline-offset: 2px;
   }
 
-  .wrap {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0 20px;
+  /* 1-bit pixel icon helper */
+  .px-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    shape-rendering: crispEdges;
+    display: block;
   }
 
-  /* Top Console Bar */
+  /* Top Menu Bar (54px tall, matching comp) */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(12, 15, 14, 0.94);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(8px);
-  }
-  .topbar-inner {
+    z-index: 30;
+    height: 54px;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
     display: flex;
     align-items: center;
-    gap: 20px;
-    min-height: 58px;
-    justify-content: space-between;
+    padding: 0 26px 0 20px;
+    gap: 28px;
   }
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 0.98rem;
-    letter-spacing: -0.02em;
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: -0.015em;
     color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
+    flex: none;
   }
-  .brand-mark {
-    display: inline-grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    border-radius: var(--radius);
+  .brand:hover {
+    background: transparent;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   .tablist {
     display: flex;
-    align-items: stretch;
-    gap: 4px;
+    align-items: center;
+    gap: 24px;
     overflow-x: auto;
     scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
   }
   .tablist::-webkit-scrollbar { display: none; }
 
@@ -386,303 +398,515 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     flex: none;
     background: transparent;
     border: 0;
-    padding: 18px 14px;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-muted);
+    padding: 6px 2px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--ink);
     cursor: pointer;
     white-space: nowrap;
-    transition: color 150ms var(--ease);
   }
-  .tab-btn:hover { color: var(--ink); }
+  .tab-btn:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
   .tab-btn[aria-selected="true"] {
-    color: var(--ink);
+    font-weight: 700;
   }
   .tab-btn[aria-selected="true"]::after {
     content: "";
     position: absolute;
-    inset: auto 10px 0 10px;
-    border-block-end: 2px solid var(--accent);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-bottom: 2px solid var(--ink);
   }
 
   .top-actions {
+    flex: none;
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex: none;
+  }
+  #jump-export {
+    width: 186px;
+    height: 38px;
+    padding: 0;
+    font-size: 19px;
+    font-weight: 400;
   }
 
+  /* 1-bit buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 7px 12px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line-strong);
-    background: var(--bg-elevated);
+    padding: 7px 14px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
     color: var(--ink);
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: border-color 150ms var(--ease), background 150ms var(--ease), color 150ms var(--ease);
     white-space: nowrap;
+    box-shadow: var(--shadow-ctl);
   }
   .btn:hover {
-    border-color: var(--accent);
-    background: var(--bg-hover);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--ink);
   }
   .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: none;
+    height: 38px;
+    padding: 0 22px;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
   .btn-primary:hover {
-    background: #f2c76e;
-    border-color: #f2c76e;
-    color: var(--accent-ink);
+    background: var(--paper);
+    color: var(--ink);
   }
   .btn-ghost {
-    border-color: transparent;
-    background: transparent;
-    color: var(--ink-muted);
-  }
-  .btn-ghost:hover {
-    color: var(--ink);
-    border-color: var(--line);
-    background: var(--bg-elevated);
+    box-shadow: none;
+    border-width: 1px;
   }
 
-  /* Header Thesis Band */
-  .hero {
-    padding: 40px 0 28px;
-    border-bottom: 1px solid var(--line);
-  }
-  .hero h1 {
-    margin: 0 0 12px;
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    font-weight: 700;
-    max-width: 24ch;
-    text-wrap: balance;
-  }
-  .hero-lead {
-    margin: 0;
-    color: var(--ink-muted);
-    max-width: 66ch;
-    font-size: 0.98rem;
-  }
-  .hero-meta {
-    margin-top: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 24px;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .hero-meta span strong {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  /* Main */
-  main {
+  /* Desktop Workspace (File-Browser Shell) */
+  .workspace {
     flex: 1;
-    padding: 28px 0 64px;
+    width: 100%;
+    max-width: 1344px;
+    margin: 0 auto;
+    padding: 42px 34px 48px 36px;
+    display: grid;
+    grid-template-columns: 234px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
   }
 
+  /* Classic 1-bit Window Chrome */
+  .win {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-win);
+    min-width: 0;
+  }
+  .win-bar {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 8px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    user-select: none;
+    overflow: hidden;
+  }
+  .win-bar.is-inverted {
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    justify-content: center;
+  }
+  .win-bar.is-inverted .close-box {
+    position: absolute;
+    left: 12px;
+    background: var(--paper);
+    border-color: var(--paper);
+  }
+  .close-box {
+    width: 13px;
+    height: 13px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    flex: none;
+  }
+  .title-stripes {
+    flex: 1;
+    height: 14px;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0px,
+      var(--ink) 1px,
+      var(--paper) 1px,
+      var(--paper) 3px
+    );
+  }
+  .win-bar-title {
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  /* Left INDEX Sidebar */
+  .sidebar {
+    min-height: 626px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 74px;
+  }
+  .index-list {
+    list-style: none;
+    margin: 0;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .index-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 400;
+    text-align: left;
+    cursor: pointer;
+  }
+  .index-btn:hover {
+    border-color: var(--ink);
+    background: var(--white);
+  }
+  .index-btn[aria-current="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    font-weight: 700;
+  }
+  .index-btn[aria-current="true"] svg {
+    color: var(--paper);
+  }
+  .sidebar-spacer {
+    flex: 1;
+  }
+
+  /* Right column stacks distinct 1-bit windows so Curriculum closes cleanly inside the first viewport */
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    min-width: 0;
+  }
+  .win-core {
+    min-height: 626px;
+    display: flex;
+    flex-direction: column;
+  }
+  .win-core .win-body {
+    flex: 1;
+    padding: 20px 20px 24px 22px;
+  }
+  /* Main Curriculum Window Body */
+  .win-body {
+    padding: 20px 20px 24px 22px;
+  }
   .panel-inner {
-    /* Styling wrapper inside [role="tabpanel"] so hidden="until-found" never leaves strips */
     display: block;
   }
 
-  /* Controls Row */
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .hero-lead {
+    margin: 6px 0 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Filter Toolbar (4 sharp square controls matching comp) */
   .controls {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 1.4fr);
-    gap: 12px;
-    padding: 16px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    margin-bottom: 24px;
+    grid-template-columns: 228px 170px 124px minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 22px;
   }
   .field {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
   }
-  .field label {
-    font-size: 0.74rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-    font-weight: 600;
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .ctrl-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
   }
   .field select,
   .field input[type="search"] {
-    height: 36px;
-    padding: 0 10px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line-strong);
-    background: var(--bg);
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    background: var(--white);
     color: var(--ink);
-    font-size: 0.86rem;
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-ctl);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .field select {
+    padding-right: 30px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpolygon points='1,2 11,2 6,9' fill='%230a0a0a'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+  .field input[type="search"] {
+    font-weight: 400;
+    padding-left: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%230a0a0a' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cline x1='10.5' y1='10.5' x2='14' y2='14'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 10px center;
+  }
+  .field input::placeholder {
+    color: var(--ink-soft);
   }
   .field select:hover,
   .field input[type="search"]:hover {
-    border-color: var(--ink-dim);
+    background-color: var(--paper);
   }
-  .field input::placeholder { color: var(--ink-dim); }
+  .field-label-vis {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
 
   /* Progress Strip */
   .progress-row {
-    display: flex;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
-    font-size: 0.84rem;
-    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 18.5px;
+    line-height: 1.25;
+    color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
   .progress-bar-wrap {
-    flex: 1;
-    max-width: 280px;
-    height: 6px;
-    background: var(--bg-panel);
-    border: 1px solid var(--line);
-    border-radius: 1px;
+    height: 22px;
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+    background-image: var(--stipple-25);
     overflow: hidden;
   }
   .progress-bar-fill {
     height: 100%;
-    background: var(--ok);
     width: 0%;
-    transition: width 220ms var(--ease);
+    background: var(--ink);
   }
 
+  /* Ledger — exact 8-row core spine inside first viewport */
+  .ledger {
+    margin-top: 26px;
+    border: 2px solid var(--ink);
+    background: var(--white);
+  }
+  .ledger-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 152px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    height: 41px;
+    padding: 0 12px;
+    border-top: 1px solid var(--ink);
+    background: var(--white);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+  }
+  .ledger-row:first-child { border-top: 0; }
+  .ledger-row:hover {
+    background: var(--paper);
+  }
+  .ledger-row.is-focus {
+    background-color: #ececec;
+    z-index: 2;
+  }
+  @keyframes marching-ants {
+    to { background-position: 16px 0, -16px 100%, 0 -16px, 100% 16px; }
+  }
+  .ledger-row.is-focus::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(90deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(0deg, var(--ink) 50%, transparent 50%),
+      linear-gradient(0deg, var(--ink) 50%, transparent 50%);
+    background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+    background-size: 8px 2px, 8px 2px, 2px 8px, 2px 8px;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    animation: marching-ants 1.2s steps(8) infinite;
+  }
+  .ledger-row.is-focus {
+    outline: none;
+  }
+  .ledger-row.is-done .ledger-id::before {
+    content: "[x] ";
+  }
+  .ledger-id {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ledger-main {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ledger-hours {
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    color: var(--ink);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .ledger-open {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  /* Badges — strict 1-bit polarity & pattern fill (never color alone) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .badge-browser { background: var(--white); color: var(--ink); }
+  .badge-laptop { background: var(--white); color: var(--ink); border-width: 2px; }
+  .badge-homelab { background: var(--paper); color: var(--ink); border-style: dashed; border-width: 2px; }
+  .badge-paid { background: var(--ink); color: var(--paper); }
+  .badge-neutral { background: var(--paper); color: var(--ink); }
+
+  /* Below-the-fold sections inside Curriculum window */
   .section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
-    margin: 32px 0 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--line-strong);
+    margin: 72px 0 0;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--ink);
   }
-  .section-head:first-of-type { margin-top: 8px; }
   .section-head h2 {
     margin: 0;
-    font-size: 1.05rem;
-    letter-spacing: -0.015em;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
   }
   .section-head .meta {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--ink-soft);
     font-variant-numeric: tabular-nums;
   }
 
-  /* Curriculum Ledger */
-  .ledger {
-    border-bottom: 1px solid var(--line);
+  .electives-ledger {
+    margin-top: 12px;
   }
-  .ledger-row {
-    display: grid;
-    grid-template-columns: 28px 138px minmax(0, 1fr) auto auto auto;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 10px;
-    border-top: 1px solid var(--line);
-    transition: background 140ms var(--ease);
+  .electives-ledger .ledger-row {
+    height: auto;
+    min-height: 54px;
+    padding: 8px 12px;
+    grid-template-columns: 205px minmax(0, 1fr) auto auto;
   }
-  .ledger-row:hover { background: var(--bg-elevated); }
-  .ledger-row.is-done {
-    background: rgba(104, 186, 143, 0.045);
+  .electives-ledger .ledger-main {
+    white-space: normal;
   }
-  .ledger-check {
-    width: 17px;
-    height: 17px;
-    cursor: pointer;
-    margin: 0;
-  }
-  .ledger-id {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  .ledger-main {
-    min-width: 0;
-  }
-  .ledger-title {
-    font-weight: 600;
-    font-size: 0.94rem;
-    color: var(--ink);
+  .elective-desc {
     display: block;
+    font-size: 13.5px;
+    color: var(--ink-soft);
   }
-  .ledger-desc {
-    font-size: 0.84rem;
-    color: var(--ink-muted);
-    margin: 2px 0 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .ledger-hours {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--ink-muted);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    min-width: 44px;
-    text-align: right;
-  }
-
-  /* Badges — crisp monochrome/semantic, shape + text (never color alone) */
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 8px;
-    border-radius: 2px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    line-height: 1.5;
-    border: 1px solid var(--line-strong);
-    white-space: nowrap;
-  }
-  .badge-browser { color: var(--ok); background: var(--ok-soft); border-color: rgba(104, 186, 143, 0.35); }
-  .badge-laptop { color: var(--info); background: var(--info-soft); border-color: rgba(122, 179, 207, 0.35); }
-  .badge-homelab { color: var(--warn); background: var(--warn-soft); border-color: rgba(224, 169, 76, 0.35); }
-  .badge-paid { color: var(--danger); background: var(--danger-soft); border-color: rgba(224, 118, 103, 0.38); }
-  .badge-neutral { color: var(--ink-muted); background: var(--bg-panel); border-color: var(--line); }
 
   .empty-state {
-    padding: 36px 20px;
+    padding: 28px 16px;
     text-align: center;
-    border: 1px dashed var(--line-strong);
-    border-radius: var(--radius);
-    color: var(--ink-muted);
-    font-size: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 13px;
   }
   .empty-state button { margin-top: 12px; }
 
-  /* Crosswalk Table */
+  /* Tool Crosswalk Table */
   .table-toolbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .chip-group {
     display: flex;
@@ -690,237 +914,234 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     gap: 6px;
   }
   .chip {
-    background: var(--bg-elevated);
-    border: 1px solid var(--line-strong);
-    color: var(--ink-muted);
+    background: var(--white);
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
     padding: 5px 10px;
-    border-radius: 2px;
-    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
   }
-  .chip:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .chip:hover { background: var(--paper); }
   .chip[aria-pressed="true"] {
-    color: var(--accent-ink);
-    background: var(--accent);
-    border-color: var(--accent);
-    font-weight: 600;
+    background: var(--ink);
+    color: var(--paper);
   }
-
   .table-scroll {
     overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--bg-elevated);
+    border: 2px solid var(--ink);
+    background: var(--white);
   }
   table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    min-width: 0;
-    font-size: 0.82rem;
+    font-size: 13px;
   }
   thead {
-    background: var(--bg-panel);
-    border-bottom: 1px solid var(--line-strong);
+    background: var(--ink);
+    color: var(--paper);
   }
   th {
     text-align: left;
-    padding: 10px 10px;
+    padding: 9px 10px;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--ink-muted);
-    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-weight: 700;
   }
   td {
-    padding: 11px 10px;
-    border-top: 1px solid var(--line);
+    padding: 10px;
+    border-top: 1px solid var(--ink);
     vertical-align: top;
-    color: var(--ink);
     overflow-wrap: break-word;
   }
   td .badge {
     white-space: normal;
-    line-height: 1.35;
+    line-height: 1.3;
   }
-  tbody tr:hover { background: var(--bg-hover); }
+  tbody tr:nth-child(even) { background: var(--paper); }
   td code {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
-    background: var(--bg);
+    font-size: 12px;
+    border: 1px solid var(--ink);
     padding: 1px 4px;
-    border-radius: 2px;
-    border: 1px solid var(--line);
+    background: var(--white);
   }
 
   .watchlist {
-    margin-top: 28px;
-    padding: 18px 20px;
-    border: 1px solid rgba(224, 118, 103, 0.35);
-    background: rgba(224, 118, 103, 0.06);
-    border-radius: var(--radius);
+    margin-top: 22px;
+    padding: 16px 18px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
-  .watchlist h3 {
-    margin: 0 0 10px;
-    font-size: 0.94rem;
-    color: var(--danger);
+  .watchlist a { color: var(--paper); }
+  .watchlist h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
   .watchlist ul {
     margin: 0;
     padding-left: 18px;
     display: grid;
-    gap: 6px;
-    font-size: 0.86rem;
-    color: var(--ink);
+    gap: 5px;
+    font-size: 13.5px;
   }
 
   /* AI-Off Gate Workbench */
   .gate-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
-    gap: 20px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+    gap: 18px;
     align-items: start;
   }
   .surface-box {
-    border: 1px solid var(--line);
-    background: var(--bg-elevated);
-    border-radius: var(--radius);
-    padding: 20px;
+    border: 2px solid var(--ink);
+    background: var(--white);
+    padding: 18px;
   }
   .surface-box h2, .surface-box h3 {
-    margin: 0 0 10px;
-    letter-spacing: -0.015em;
+    margin: 0 0 8px;
+    font-family: var(--font-display);
   }
   .timer-display {
     font-family: var(--font-mono);
-    font-size: clamp(2.4rem, 6vw, 3.6rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    color: var(--accent);
-    margin: 14px 0 16px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    text-align: center;
+    padding: 12px 16px;
+    margin: 14px 0;
   }
   .timer-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .check-prompt {
-    padding: 14px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-bottom: 16px;
+    padding: 12px 14px;
+    border: 1.5px dashed var(--ink);
+    background: var(--paper);
+    font-size: 14px;
+    line-height: 1.55;
+    margin-bottom: 14px;
   }
   .note-area {
     width: 100%;
     min-height: 110px;
     padding: 10px 12px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
+    background: var(--white);
+    border: 2px solid var(--ink);
     resize: vertical;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 12.5px;
     line-height: 1.5;
   }
   pre.status-preview {
-    margin: 12px 0;
+    margin: 10px 0 12px;
     padding: 12px;
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 12px;
     overflow-x: auto;
-    color: var(--ok);
-    line-height: 1.55;
+    line-height: 1.5;
   }
   .hint-text {
-    font-size: 0.82rem;
-    color: var(--ink-muted);
-    margin: 6px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 4px 0 0;
   }
 
   /* Native Dialog Reader */
   dialog {
-    width: min(780px, calc(100vw - 24px));
+    width: min(760px, calc(100vw - 24px));
     max-height: calc(100svh - 32px);
     padding: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius);
-    background: var(--bg-elevated);
+    border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    background: var(--paper);
     color: var(--ink);
   }
-  dialog:modal {
-    overscroll-behavior: contain;
-  }
+  dialog:modal { overscroll-behavior: contain; }
   dialog::backdrop {
-    background: rgba(6, 8, 7, 0.78);
-    overflow: hidden;
-    overscroll-behavior: contain;
+    background: rgba(10, 10, 10, 0.55);
   }
   .dlg-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 16px;
-    padding: 18px 22px;
-    border-bottom: 1px solid var(--line);
-    background: var(--bg-panel);
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
     position: sticky;
     top: 0;
   }
   .dlg-head h1 {
     margin: 0 0 6px;
-    font-size: 1.18rem;
-    letter-spacing: -0.02em;
+    font-size: 19px;
+    font-family: var(--font-display);
   }
   .dlg-badges {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
+  .dlg-head .badge {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .dlg-head .btn {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+    box-shadow: none;
+  }
   .dlg-body {
-    padding: 20px 22px;
+    padding: 18px 20px;
     overflow-y: auto;
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 14.5px;
+    line-height: 1.6;
     max-width: 72ch;
+    background: var(--white);
   }
   .dlg-body h3 {
-    margin: 22px 0 8px;
-    font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
+    margin: 18px 0 6px;
     font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 3px;
   }
   .dlg-body h3:first-child { margin-top: 0; }
-  .dlg-body ul, .dlg-body ol {
-    margin: 0 0 12px;
-    padding-left: 20px;
-  }
-  .dlg-body li { margin-bottom: 6px; }
+  .dlg-body ul, .dlg-body ol { margin: 0 0 10px; padding-left: 20px; }
+  .dlg-body li { margin-bottom: 5px; }
   .dlg-body code {
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    padding: 1px 4px;
-    border-radius: 2px;
+    font-size: 12.5px;
+    border: 1px solid var(--ink);
+    padding: 0 3px;
+    background: var(--paper);
   }
   .dlg-body blockquote {
     margin: 12px 0;
     padding: 10px 14px;
-    border: 1px solid rgba(224, 169, 76, 0.35);
-    background: var(--warn-soft);
-    border-radius: var(--radius);
-    font-size: 0.86rem;
+    border: 1.5px dashed var(--ink);
+    background: var(--paper);
   }
   .dlg-foot {
     display: flex;
@@ -928,9 +1149,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 14px 22px;
-    border-top: 1px solid var(--line);
-    background: var(--bg-panel);
+    padding: 12px 18px;
+    border-top: 2px solid var(--ink);
+    background: var(--paper);
+  }
+
+  /* Footer window bar below electives */
+  .win-footer-bar {
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--paper);
   }
 
   /* Toast */
@@ -940,266 +1174,331 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     right: 20px;
     z-index: 40;
     padding: 10px 14px;
-    background: var(--bg-panel);
-    border: 1px solid var(--accent);
-    color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--paper), 5px 5px 0 var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    border-radius: var(--radius);
+    font-size: 12.5px;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(6px);
-    transition: opacity 160ms var(--ease), transform 160ms var(--ease);
   }
-  .toast.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .toast.is-visible { opacity: 1; }
 
-  /* Footer */
-  footer {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid var(--line);
-    padding: 20px 0 32px;
-    color: var(--ink-dim);
-    font-size: 0.8rem;
-  }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  @media (max-width: 960px) {
-    table { table-layout: auto; min-width: 780px; }
-  }
-  @media (max-width: 900px) {
-    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .gate-grid { grid-template-columns: 1fr; }
-    .ledger-row {
-      grid-template-columns: 24px minmax(0, 1fr) auto;
-      gap: 10px;
+  @media (max-width: 1080px) {
+    .workspace {
+      grid-template-columns: 1fr;
+      padding: 20px 16px 40px;
+      gap: 18px;
     }
-    .ledger-id { grid-column: 2; font-size: 0.75rem; }
-    .ledger-main { grid-column: 2; }
-    .ledger-hours { display: none; }
-    .ledger-tier { grid-column: 2; justify-self: start; }
-    .ledger-open { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+    .sidebar {
+      min-height: 0;
+      position: static;
+    }
+    .index-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 6px;
+    }
+    .index-btn {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    .sidebar-spacer { display: none; }
+    .controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gate-grid { grid-template-columns: 1fr; }
+    table { table-layout: auto; min-width: 760px; }
   }
-  @media (max-width: 640px) {
-    .topbar-inner { gap: 8px; }
-    .tab-btn { padding: 14px 9px; font-size: 0.82rem; }
-    .top-actions { display: none; }
+  @media (max-width: 680px) {
+    .topbar {
+      padding: 8px 12px;
+      gap: 8px;
+      height: auto;
+      min-height: 50px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 17px; }
+    .tablist { gap: 14px; order: 3; width: 100%; flex-basis: 100%; }
+    .top-actions { margin-left: auto; }
+    #jump-export { width: auto; height: 32px; padding: 0 12px; font-size: 13.5px; }
+    .btn-primary { height: 34px; padding: 0 12px; font-size: 13.5px; }
+    .hide-sm { display: none; }
+    .win-body { padding: 14px; }
+    .hero-title { font-size: 26px; }
+    .hero-lead { font-size: 15px; white-space: normal; }
     .controls { grid-template-columns: 1fr; }
-    .brand-label { display: none; }
+    .progress-row { grid-template-columns: 1fr; gap: 6px; }
+    .ledger-row {
+      height: auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: 10px 12px;
+      gap: 4px 10px;
+    }
+    .ledger-main { grid-column: 1 / -1; white-space: normal; font-size: 14px; order: 3; }
+    .ledger-hours { display: none; }
+    .electives-ledger .ledger-row { grid-template-columns: minmax(0, 1fr) auto; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0.01ms !important; }
+    .ledger-row.is-focus::after { animation: none; }
   }
   @media (forced-colors: active) {
-    .tab-btn[aria-selected="true"]::after { border-block-end-color: Highlight; }
-    .badge, .btn, dialog { border-color: CanvasText; }
+    .win, .btn, .badge, dialog, .ledger { border-color: CanvasText; }
+    .tab-btn[aria-selected="true"]::after { border-bottom-color: Highlight; }
   }
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="#curriculum">
-      <span class="brand-mark" aria-hidden="true">&gt;_</span>
-      <span class="brand-label">guided-learning</span>
-    </a>
+  <a class="brand" href="#curriculum" id="brand-link">Cybersecurity Guided Learning</a>
 
-    <div class="tablist" role="tablist" aria-label="Workspace views">
-      <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-selected="true" data-panel="panel-curriculum">Curriculum</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-crosswalk" aria-selected="false" data-panel="panel-crosswalk">Tool Crosswalk</button>
-      <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">AI-Off Gate</button>
-    </div>
+  <nav class="tablist" role="tablist" aria-label="Workspace views">
+    <button type="button" class="tab-btn" role="tab" id="tab-curriculum" aria-selected="true" data-panel="panel-curriculum">Curriculum</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-crosswalk" aria-selected="false" data-panel="panel-crosswalk">Tool Crosswalk</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-gate" aria-selected="false" data-panel="panel-gate">AI-Off Gate</button>
+  </nav>
 
-    <div class="top-actions">
-      <button type="button" class="btn" id="jump-export">Export STATUS.md</button>
-    </div>
+  <div class="top-actions">
+    <button type="button" class="btn btn-primary" id="jump-export">Export STATUS.md</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>$0-core AI + Cybersecurity GPS</h1>
-    <p class="hero-lead">
-      Hardware-honest learning paths, verified Paid&nbsp;&harr;&nbsp;OSS&nbsp;&harr;&nbsp;$0 tool mappings, and closed-book <code>check.md</code> gates &mdash; compiled directly from the Markdown repository with zero backend and zero paywalls in the core spine.
-    </p>
-    <div class="hero-meta" id="hero-meta">
-      <span>CORE: <strong>8 stages &middot; $0</strong></span>
-      <span>ELECTIVES: <strong id="meta-electives">4 optional</strong></span>
-      <span>TOOLS MAPPED: <strong id="meta-tools">20 categories</strong></span>
-      <span>BUILD: <strong>Jan 2027 &middot; local-first</strong></span>
+<div class="workspace">
+  <!-- LEFT WINDOW: INDEX -->
+  <aside class="win sidebar" aria-label="Curriculum index">
+    <div class="win-bar">
+      <span class="close-box" aria-hidden="true"></span>
+      <span class="title-stripes" aria-hidden="true"></span>
+      <span class="win-bar-title">INDEX</span>
+      <span class="title-stripes" aria-hidden="true"></span>
     </div>
+    <ul class="index-list">
+      <li>
+        <button type="button" class="index-btn" data-nav="core" aria-current="true">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h5l1.5 2H15v9H1z"/></svg>
+          <span>Core (00-07)</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="index-btn" data-nav="electives">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 3h5l1.5 2H15v9H1z"/></svg>
+          <span id="idx-electives">Electives (4)</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="index-btn" data-nav="crosswalk">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11"/><line x1="1.5" y1="6.5" x2="14.5" y2="6.5"/><line x1="6" y1="6.5" x2="6" y2="13.5"/></svg>
+          <span id="idx-crosswalk">Crosswalk (20)</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="index-btn" data-nav="gate">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="9" r="5"/><line x1="8" y1="9" x2="8" y2="6"/><line x1="6" y1="2" x2="10" y2="2"/></svg>
+          <span>AI-Off Gate</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="index-btn" data-nav="roe">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z"/><line x1="5.5" y1="7.5" x2="10.5" y2="7.5"/><line x1="5.5" y1="10.5" x2="10.5" y2="10.5"/></svg>
+          <span>ROE.md</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="index-btn" data-nav="status">
+          <svg class="px-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3z"/><line x1="5.5" y1="7.5" x2="10.5" y2="7.5"/><line x1="5.5" y1="10.5" x2="9" y2="10.5"/></svg>
+          <span>STATUS.md</span>
+        </button>
+      </li>
+    </ul>
+    <div class="sidebar-spacer"></div>
+  </aside>
+
+  <!-- RIGHT COLUMN: DISTINCT 1-BIT WINDOWS -->
+  <div class="main-col">
+    <main class="win win-core" id="main-window">
+      <div class="win-bar is-inverted">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="win-bar-title" id="main-bar-title">Curriculum // $0 CORE</span>
+      </div>
+
+      <div class="win-body">
+        <!-- PANEL 1: CURRICULUM (CORE 00-07) -->
+        <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" tabindex="0">
+          <div class="panel-inner">
+            <h1 class="hero-title">Cybersecurity Guided Learning</h1>
+            <p class="hero-lead">Free, forkable AI + cybersecurity curriculum. Build, break in safe legal labs, fix, and prove.</p>
+
+            <div class="controls" aria-label="Filter curriculum">
+              <div class="field">
+                <label class="sr-only" for="filter-track">Track</label>
+                <select id="filter-track">
+                  <option value="fast-14w">fast-14w (140h)</option>
+                  <option value="standard-24w" selected>standard-24w (192h)</option>
+                  <option value="slow-34w">slow-34w (220h)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="sr-only" for="filter-hw">Hardware Tier</label>
+                <select id="filter-hw">
+                  <option value="all">All hardware</option>
+                  <option value="browser-only">Browser-only</option>
+                  <option value="laptop-8gb">Laptop 8 GB</option>
+                  <option value="homelab-16gb">Homelab 16 GB+</option>
+                  <option value="paid-optional">Paid optional</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="sr-only" for="filter-lane">Role Lane</label>
+                <select id="filter-lane">
+                  <option value="all">All lanes</option>
+                  <option value="appsec">AppSec</option>
+                  <option value="red-team">Red Team</option>
+                  <option value="soc">SOC / DFIR</option>
+                  <option value="grc">GRC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="sr-only" for="filter-search">Filter stages &amp; labs</label>
+                <input type="search" id="filter-search" placeholder="Filter stages &amp; labs">
+              </div>
+            </div>
+
+            <div class="progress-row">
+              <span id="progress-label">Core progress: 0 / 8 stages passed</span>
+              <div class="progress-bar-wrap" aria-hidden="true">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="ledger" id="core-ledger" aria-label="Core stages 00 through 07"></div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: TOOL CROSSWALK -->
+        <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
+          <div class="panel-inner">
+            <div class="table-toolbar">
+              <div class="chip-group" role="group" aria-label="Tool categories">
+                <button type="button" class="chip" data-tool-filter="all" aria-pressed="true">All 20</button>
+                <button type="button" class="chip" data-tool-filter="classic" aria-pressed="false">12 Classic Evaluated</button>
+                <button type="button" class="chip" data-tool-filter="missing-2027" aria-pressed="false">8 Missing 2027</button>
+                <button type="button" class="chip" data-tool-filter="mismatch" aria-pressed="false">Layer Mismatches</button>
+              </div>
+              <div class="field" style="min-width: 240px;">
+                <label class="sr-only" for="tool-search">Search tools</label>
+                <input type="search" id="tool-search" placeholder="Filter tool, license, CVE...">
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <colgroup>
+                  <col style="width: 4%;">
+                  <col style="width: 13%;">
+                  <col style="width: 19%;">
+                  <col style="width: 21%;">
+                  <col style="width: 11%;">
+                  <col style="width: 13%;">
+                  <col style="width: 19%;">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Category</th>
+                    <th>Paid Enterprise</th>
+                    <th>Free / OSS Reality</th>
+                    <th>Pair Check</th>
+                    <th>RAM / Layer</th>
+                    <th>$0 Learning Substitute</th>
+                  </tr>
+                </thead>
+                <tbody id="tool-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="watchlist" id="watchlist-box">
+              <h2>Deprecation &amp; Paywall Watchlist (Verified Jan 2027)</h2>
+              <ul id="watchlist-list"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: AI-OFF GATE WORKBENCH -->
+        <div role="tabpanel" id="panel-gate" aria-labelledby="tab-gate" hidden="until-found">
+          <div class="panel-inner">
+            <div class="gate-grid">
+              <section class="surface-box" aria-labelledby="gate-heading">
+                <h2 id="gate-heading">Closed-Book AI-Off Check Timer</h2>
+                <p class="hint-text">
+                  Close AI chat tabs before starting the timer. Recall cold, then record <code>pass</code> or <code>fail: &lt;why&gt;</code> honestly.
+                </p>
+
+                <div class="field" style="margin-top: 14px;">
+                  <label class="field-label-vis" for="gate-module">Target Stage / Elective</label>
+                  <select id="gate-module"></select>
+                </div>
+
+                <div class="timer-display" id="timer-display" aria-live="off">20:00</div>
+                <div class="timer-controls">
+                  <button type="button" class="btn btn-primary" id="timer-start">Start 20m</button>
+                  <button type="button" class="btn" id="timer-3m">3m Cold Pitch</button>
+                  <button type="button" class="btn" id="timer-pause">Pause</button>
+                  <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+                </div>
+
+                <div class="check-prompt" id="gate-prompt"></div>
+
+                <div class="field">
+                  <label class="field-label-vis" for="gate-notes">Closed-book recall notes (localStorage only)</label>
+                  <textarea id="gate-notes" class="note-area" placeholder="Write what you explained cold without notes, or fail: <what was still fuzzy>..."></textarea>
+                </div>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                  <button type="button" class="btn btn-primary" id="gate-mark-pass">Mark pass</button>
+                  <button type="button" class="btn" id="gate-mark-fail">Mark incomplete</button>
+                </div>
+              </section>
+
+              <aside class="surface-box" id="status-box" aria-labelledby="export-heading">
+                <h2 id="export-heading" style="font-size:18px;">Local Progress &rarr; STATUS.md</h2>
+                <p class="hint-text">Stored locally in your browser. Copy into your personal branch's <code>STATUS.md</code>.</p>
+                <pre class="status-preview" id="status-preview"></pre>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" class="btn btn-primary" id="copy-status">Copy STATUS.md</button>
+                  <button type="button" class="btn" id="reset-progress">Reset progress</button>
+                </div>
+                <h2 style="margin-top:22px;font-size:18px;">ROE Guardrails</h2>
+                <ul style="margin:0;padding-left:18px;font-size:13px;" id="roe-list"></ul>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SEPARATE BELOW-THE-FOLD WINDOW: ELECTIVES -->
+    <section class="win" id="electives-section" aria-label="Optional side branches">
+      <div class="win-bar">
+        <span class="close-box" aria-hidden="true"></span>
+        <span class="title-stripes" aria-hidden="true"></span>
+        <span class="win-bar-title">Optional Side Branches<span class="hide-sm"> // Unlock &amp; Cost Gated</span></span>
+        <span class="title-stripes" aria-hidden="true"></span>
+      </div>
+      <div class="win-body" style="padding:14px 20px 20px;">
+        <div class="ledger electives-ledger" id="electives-ledger" style="margin-top:0;"></div>
+      </div>
+    </section>
+
+    <footer class="win win-footer-bar">
+      <span>Built from <code>_tools/build_site.py</code> &middot; zero backend &middot; CC BY 4.0 / MIT</span>
+      <span>Source: <a href="https://github.com/poferraz/cybersecurity-guided-learning" target="_blank" rel="noopener noreferrer">poferraz/cybersecurity-guided-learning</a> &middot; authorized labs only</span>
+    </footer>
   </div>
-</section>
-
-<main class="wrap">
-  <!-- PANEL 1: CURRICULUM -->
-  <div role="tabpanel" id="panel-curriculum" aria-labelledby="tab-curriculum" tabindex="0">
-    <div class="panel-inner">
-      <div class="controls" aria-label="Filter curriculum">
-        <div class="field">
-          <label for="filter-track">Track</label>
-          <select id="filter-track">
-            <option value="fast-14w">fast-14w (140h · Devs)</option>
-            <option value="standard-24w" selected>standard-24w (192h)</option>
-            <option value="slow-34w">slow-34w (220h · Zero-code)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filter-hw">Hardware Tier</label>
-          <select id="filter-hw">
-            <option value="all">All hardware tiers</option>
-            <option value="browser-only">Browser-only ($0 / Chromebook)</option>
-            <option value="laptop-8gb">Laptop 8 GB (Python / light Docker)</option>
-            <option value="homelab-16gb">Homelab 16–32 GB (VMs / SIEM)</option>
-            <option value="paid-optional">Paid optional (explicit billing)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filter-lane">Role Lane</label>
-          <select id="filter-lane">
-            <option value="all">All lanes</option>
-            <option value="appsec">AppSec / AI Product Sec</option>
-            <option value="red-team">AI Red Team / Offensive</option>
-            <option value="soc">Defensive / SOC / DFIR</option>
-            <option value="grc">GRC / AI Governance</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="filter-search">Search stages &amp; labs</label>
-          <input type="search" id="filter-search" placeholder="e.g. MCP, Promptfoo, Wazuh, CVE-2026...">
-        </div>
-      </div>
-
-      <div class="progress-row">
-        <span id="progress-label">Core progress: 0 / 8 stages passed</span>
-        <div class="progress-bar-wrap" aria-hidden="true">
-          <div class="progress-bar-fill" id="progress-fill"></div>
-        </div>
-      </div>
-
-      <div class="section-head">
-        <h2>Core Pipeline ($0)</h2>
-        <span class="meta" id="core-hours-meta">192h total</span>
-      </div>
-      <div class="ledger" id="core-ledger"></div>
-
-      <div class="section-head">
-        <h2>Optional Side Branches</h2>
-        <span class="meta">Unlock &amp; cost gated</span>
-      </div>
-      <div class="ledger" id="electives-ledger"></div>
-    </div>
-  </div>
-
-  <!-- PANEL 2: TOOL CROSSWALK -->
-  <div role="tabpanel" id="panel-crosswalk" aria-labelledby="tab-crosswalk" hidden="until-found">
-    <div class="panel-inner">
-      <div class="table-toolbar">
-        <div class="chip-group" role="group" aria-label="Tool categories">
-          <button type="button" class="chip" data-tool-filter="all" aria-pressed="true">All 20</button>
-          <button type="button" class="chip" data-tool-filter="classic" aria-pressed="false">12 Classic Evaluated</button>
-          <button type="button" class="chip" data-tool-filter="missing-2027" aria-pressed="false">8 Missing 2027</button>
-          <button type="button" class="chip" data-tool-filter="mismatch" aria-pressed="false">Layer Mismatches</button>
-        </div>
-        <div class="field" style="min-width: 240px;">
-          <label for="tool-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);">Search tools</label>
-          <input type="search" id="tool-search" placeholder="Filter tool, license, CVE...">
-        </div>
-      </div>
-
-      <div class="table-scroll">
-        <table>
-          <colgroup>
-            <col style="width: 4%;">
-            <col style="width: 12%;">
-            <col style="width: 20%;">
-            <col style="width: 21%;">
-            <col style="width: 11%;">
-            <col style="width: 13%;">
-            <col style="width: 19%;">
-          </colgroup>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Category</th>
-              <th>Paid Enterprise</th>
-              <th>Free / OSS Reality</th>
-              <th>Pair Check</th>
-              <th>RAM / Layer</th>
-              <th>$0 Learning Substitute</th>
-            </tr>
-          </thead>
-          <tbody id="tool-tbody"></tbody>
-        </table>
-      </div>
-
-      <div class="watchlist" id="watchlist-box">
-        <h3>Deprecation &amp; Paywall Watchlist (Verified Jan 2027)</h3>
-        <ul id="watchlist-list"></ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- PANEL 3: AI-OFF GATE WORKBENCH -->
-  <div role="tabpanel" id="panel-gate" aria-labelledby="tab-gate" hidden="until-found">
-    <div class="panel-inner">
-      <div class="gate-grid">
-        <section class="surface-box" aria-labelledby="gate-heading">
-          <h2 id="gate-heading">Closed-Book AI-Off Check Timer</h2>
-          <p class="hint-text">
-            Independent studies show AI-assisted worksheets boost practice scores while hurting unaided transfer unless support fades first (<code>arXiv:2612.22620v1</code>). Close AI chat tabs before starting the timer.
-          </p>
-
-          <div class="field" style="margin-top: 16px;">
-            <label for="gate-module">Target Stage / Elective</label>
-            <select id="gate-module"></select>
-          </div>
-
-          <div class="timer-display" id="timer-display" aria-live="off">20:00</div>
-          <div class="timer-controls">
-            <button type="button" class="btn btn-primary" id="timer-start">Start 20m</button>
-            <button type="button" class="btn" id="timer-3m">3m Cold Pitch</button>
-            <button type="button" class="btn" id="timer-pause">Pause</button>
-            <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
-          </div>
-
-          <div class="check-prompt" id="gate-prompt"></div>
-
-          <div class="field">
-            <label for="gate-notes">Closed-book recall / verdict notes (localStorage only)</label>
-            <textarea id="gate-notes" class="note-area" placeholder="Write what you explained cold without notes, or fail: <what was still fuzzy>..."></textarea>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-            <button type="button" class="btn btn-primary" id="gate-mark-pass">Mark pass</button>
-            <button type="button" class="btn" id="gate-mark-fail">Mark incomplete</button>
-          </div>
-        </section>
-
-        <aside class="surface-box" aria-labelledby="export-heading">
-          <h3 id="export-heading">Local Progress &rarr; STATUS.md</h3>
-          <p class="hint-text">Everything stays inside your browser's <code>localStorage</code>. Copy this YAML snippet straight into your personal branch's <code>STATUS.md</code>.</p>
-          <pre class="status-preview" id="status-preview"></pre>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="btn btn-primary" id="copy-status">Copy STATUS.md</button>
-            <button type="button" class="btn" id="reset-progress">Reset local progress</button>
-          </div>
-          <h3 style="margin-top:24px;">ROE Guardrails</h3>
-          <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--ink-muted);" id="roe-list"></ul>
-        </aside>
-      </div>
-    </div>
-  </div>
-</main>
+</div>
 
 <dialog id="detail-dialog" aria-labelledby="dlg-title">
   <div class="dlg-head">
@@ -1221,14 +1520,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </dialog>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<footer>
-  <div class="wrap footer-inner">
-    <span>Built from <code>_tools/build_site.py</code> &middot; zero backend &middot; CC BY 4.0 prose / MIT starter code</span>
-    <span>Source: <a href="https://github.com/poferraz/guided-learning" target="_blank" rel="noopener noreferrer">poferraz/guided-learning</a> &middot; authorized labs only</span>
+<dialog id="roe-dialog" aria-labelledby="roe-dlg-title">
+  <div class="dlg-head">
+    <div>
+      <h1 id="roe-dlg-title">ROE.md // Rules of Engagement</h1>
+      <div class="dlg-badges"><span class="badge">Authorized labs only</span></div>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="btn" aria-label="Close ROE dialog">Close</button>
+    </form>
   </div>
-</footer>
+  <div class="dlg-body">
+    <ul id="roe-dialog-list"></ul>
+    <p><a href="https://github.com/poferraz/cybersecurity-guided-learning/blob/main/_shared/ROE.md" target="_blank" rel="noopener noreferrer">Read full _shared/ROE.md on GitHub</a></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="site-data" type="application/json">__SITE_DATA__</script>
 <script>
@@ -1236,7 +1544,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   "use strict";
 
   const DATA = JSON.parse(document.getElementById("site-data").textContent);
-  const STORAGE_KEY = "guided_learning_state_v1";
+  const STORAGE_KEY = "cyber_guided_learning_state_v1";
 
   const defaultState = {
     track: "standard-24w",
@@ -1277,7 +1585,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     showToast._t = setTimeout(() => el.classList.remove("is-visible"), 2200);
   }
 
-  /* Strict HTML escaping before formatting safe inline markdown */
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -1298,34 +1605,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   function formatInlineMd(raw, basePath = "README.md") {
     let s = esc(String(raw ?? "").replace(/\\\$/g, "$"));
-    // Code spans first (stash placeholders)
     const codes = [];
     s = s.replace(/`([^`]+)`/g, (_, c) => {
       codes.push(`<code>${c}</code>`);
       return `\u0000C${codes.length - 1}\u0000`;
     });
-    // External Markdown links [label](https://...)
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) =>
       `<a href="${safeUrl(url.replace(/&amp;/g, "&"))}" target="_blank" rel="noopener noreferrer">${label}</a>`
     );
-    // Relative repo Markdown links [label](../path/file.md) resolved against current file path
-    const baseUrl = `https://github.com/poferraz/guided-learning/blob/main/${basePath}`;
+    const baseUrl = `https://github.com/poferraz/cybersecurity-guided-learning/blob/main/${basePath}`;
     s = s.replace(/\[([^\]]+)\]\(((?:\.\.?\/|stages\/|electives\/|_shared\/)[^)\s]+)\)/g, (_, label, rel) => {
       let resolved = baseUrl;
       try { resolved = new URL(rel.replace(/&amp;/g, "&"), baseUrl).href; } catch {}
       return `<a href="${safeUrl(resolved)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
     });
-    // Bare https:// URLs not already inside quotes
     s = s.replace(/(^|[\s(>])(https?:\/\/[^\s)<,;]+)/g, (m, pre, url) => {
       const clean = url.replace(/[.)]+$/, "");
       const trail = url.slice(clean.length);
       return `${pre}<a href="${safeUrl(clean.replace(/&amp;/g, "&"))}" target="_blank" rel="noopener noreferrer">${clean}</a>${trail}`;
     });
-    // Bold + italic (handle ***x***, **x**, and *x* cleanly)
     s = s.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-    // Restore code spans
     s = s.replace(/\u0000C(\d+)\u0000/g, (_, i) => codes[Number(i)]);
     return s;
   }
@@ -1335,11 +1636,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const lines = raw.split(/\r?\n/);
     const out = [];
     let listType = null;
-
-    const closeList = () => {
-      if (listType) { out.push(`</${listType}>`); listType = null; }
-    };
-
+    const closeList = () => { if (listType) { out.push(`</${listType}>`); listType = null; } };
     for (const line of lines) {
       const t = line.trim();
       if (!t) { closeList(); continue; }
@@ -1366,20 +1663,42 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   function hwBadge(tier) {
     const map = {
-      "browser-only": ["badge-browser", "Browser-only"],
-      "laptop-8gb": ["badge-laptop", "Laptop 8 GB"],
-      "homelab-16gb": ["badge-homelab", "Homelab 16 GB+"],
+      "browser-only": ["badge-browser", "$0"],
+      "laptop-8gb": ["badge-laptop", "$0"],
+      "homelab-16gb": ["badge-homelab", "16G+"],
+      "paid-optional": ["badge-paid", "PAID"]
+    };
+    const [cls, label] = map[tier] || ["badge-neutral", tier];
+    return `<span class="badge ${cls}">${esc(label)}</span>`;
+  }
+
+  function hwFullLabel(tier) {
+    const map = {
+      "browser-only": ["badge-browser", "Browser-only · $0"],
+      "laptop-8gb": ["badge-laptop", "Laptop 8 GB · $0"],
+      "homelab-16gb": ["badge-homelab", "Homelab 16 GB+ · $0 OSS"],
       "paid-optional": ["badge-paid", "Paid optional"]
     };
     const [cls, label] = map[tier] || ["badge-neutral", tier];
     return `<span class="badge ${cls}">${esc(label)}</span>`;
   }
 
-  /* Tab switching with find-in-page sync */
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const indexBtns = Array.from(document.querySelectorAll("[data-nav]"));
+  const mainBarTitle = document.getElementById("main-bar-title");
 
-  function selectTab(tab, focusIt = false) {
+  const barTitles = {
+    "panel-curriculum": "Curriculum // $0 CORE",
+    "panel-crosswalk": `Tool Crosswalk // ${DATA.crosswalk.tools.length} Categories`,
+    "panel-gate": "AI-Off Gate // Closed-Book Check"
+  };
+
+  function setIndexActive(navKey) {
+    indexBtns.forEach((b) => b.setAttribute("aria-current", String(b.dataset.nav === navKey)));
+  }
+
+  function selectTab(tab, focusIt = false, navOverride = null) {
     for (const t of tabs) {
       const active = t === tab;
       t.setAttribute("aria-selected", String(active));
@@ -1388,11 +1707,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       if (active) {
         p.removeAttribute("hidden");
         p.setAttribute("tabindex", "0");
+        mainBarTitle.textContent = barTitles[p.id] || "Curriculum // $0 CORE";
       } else {
         p.setAttribute("hidden", "until-found");
         p.removeAttribute("tabindex");
       }
     }
+    const navMap = { "tab-curriculum": "core", "tab-crosswalk": "crosswalk", "tab-gate": "gate" };
+    setIndexActive(navOverride || navMap[tab.id] || "core");
     if (focusIt) tab.focus();
   }
 
@@ -1416,7 +1738,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
   });
 
-  /* Filters */
+  const roeDlg = document.getElementById("roe-dialog");
+  indexBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.nav;
+      if (k === "core") {
+        selectTab(document.getElementById("tab-curriculum"), false, "core");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (k === "electives") {
+        selectTab(document.getElementById("tab-curriculum"), false, "electives");
+        document.getElementById("electives-section").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (k === "crosswalk") {
+        selectTab(document.getElementById("tab-crosswalk"), false, "crosswalk");
+      } else if (k === "gate") {
+        selectTab(document.getElementById("tab-gate"), false, "gate");
+      } else if (k === "roe") {
+        roeDlg.showModal();
+      } else if (k === "status") {
+        selectTab(document.getElementById("tab-gate"), false, "status");
+        document.getElementById("status-box").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
+  document.getElementById("brand-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    selectTab(document.getElementById("tab-curriculum"), false, "core");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   const fTrack = document.getElementById("filter-track");
   const fHw = document.getElementById("filter-hw");
   const fLane = document.getElementById("filter-lane");
@@ -1437,7 +1787,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     return true;
   }
 
-  function renderLedger(containerId, items, showHours) {
+  function focusStageId() {
+    if (!Object.keys(state.passed).length && DATA.stages.some((s) => s.id === "01_fit-gate")) {
+      return "01_fit-gate";
+    }
+    return DATA.stages.find((s) => !state.passed[s.id])?.id || "";
+  }
+
+  function renderLedger(containerId, items, isCore) {
     const el = document.getElementById(containerId);
     const filtered = items.filter(matchesModule);
     if (!filtered.length) {
@@ -1448,30 +1805,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       });
       return;
     }
+    const focusId = isCore ? focusStageId() : "";
     el.innerHTML = filtered.map((m) => {
       const isDone = Boolean(state.passed[m.id]);
-      const hrs = showHours && m.hours[state.track] ? `${m.hours[state.track]}h` : m.cost.split("(")[0].trim();
+      const isFocus = isCore && m.id === focusId;
+      const hrs = isCore && m.hours[state.track] ? `${m.hours[state.track]}h` : m.cost.split("(")[0].trim();
+      const summary = m.oneJob || m.description;
+      const badgeHtml = isCore ? `<span class="badge badge-browser">$0</span>` : hwBadge(m.hardwareTier);
+      const hrsText = (!isCore && hrs === "$0") ? "Free" : hrs;
       return `
-        <article class="ledger-row ${isDone ? "is-done" : ""}" data-id="${esc(m.id)}">
-          <input type="checkbox" class="ledger-check" data-check="${esc(m.id)}" aria-label="Mark ${esc(m.id)} passed" ${isDone ? "checked" : ""}>
+        <button type="button" class="ledger-row ${isDone ? "is-done" : ""} ${isFocus ? "is-focus" : ""}" data-open="${esc(m.id)}">
           <span class="ledger-id">${esc(m.id)}</span>
-          <div class="ledger-main">
-            <span class="ledger-title">${esc(m.title)}</span>
-            <p class="ledger-desc">${esc(m.oneJob || m.description)}</p>
-          </div>
-          <span class="ledger-tier">${hwBadge(m.hardwareTier)}</span>
-          <span class="ledger-hours">${esc(hrs)}</span>
-          <button type="button" class="btn ledger-open" data-open="${esc(m.id)}">Open</button>
-        </article>`;
+          <span class="ledger-main">${isCore ? esc(summary) : `<strong>${esc(m.title)}</strong><span class="elective-desc">${esc(summary)}</span>`}</span>
+          <span class="ledger-hours">${esc(hrsText)}</span>
+          <span class="ledger-tier">${badgeHtml}</span>
+        </button>`;
     }).join("");
 
-    el.querySelectorAll("[data-check]").forEach((cb) => {
-      cb.addEventListener("change", () => {
-        const id = cb.dataset.check;
-        if (cb.checked) state.passed[id] = true; else delete state.passed[id];
-        saveState(); renderCurriculum();
-      });
-    });
     el.querySelectorAll("[data-open]").forEach((btn) => {
       btn.addEventListener("click", () => openDetail(btn.dataset.open));
     });
@@ -1480,8 +1830,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   function renderCurriculum() {
     renderLedger("core-ledger", DATA.stages, true);
     renderLedger("electives-ledger", DATA.electives, false);
-    const total = DATA.stages.reduce((acc, s) => acc + (s.hours[state.track] || 0), 0);
-    document.getElementById("core-hours-meta").textContent = `${state.track} · ${total}h total`;
     renderProgress();
   }
 
@@ -1489,7 +1837,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const done = DATA.stages.filter((s) => state.passed[s.id]).length;
     const total = DATA.stages.length;
     const pct = total ? Math.round((done / total) * 100) : 0;
-    document.getElementById("progress-label").textContent = `Core progress: ${done} / ${total} stages passed (${pct}%)`;
+    document.getElementById("progress-label").textContent = `Core progress: ${done} / ${total} stages passed`;
     document.getElementById("progress-fill").style.width = `${pct}%`;
   }
 
@@ -1504,7 +1852,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   });
   fSearch.addEventListener("input", renderCurriculum);
 
-  /* Native Modal Dialog Reader */
   const dlg = document.getElementById("detail-dialog");
   const allModules = [...DATA.stages, ...DATA.electives];
 
@@ -1518,10 +1865,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     activeModuleId = m.id;
     document.getElementById("dlg-title").textContent = m.fullTitle;
     document.getElementById("dlg-badges").innerHTML = [
-      hwBadge(m.hardwareTier),
-      `<span class="badge badge-neutral">${esc(m.cost)}</span>`,
-      m.hoursRaw ? `<span class="badge badge-neutral">${esc(m.hoursRaw)}</span>` : "",
-      m.unlock ? `<span class="badge badge-neutral">Unlock: ${esc(m.unlock)}</span>` : ""
+      hwFullLabel(m.hardwareTier),
+      `<span class="badge">${esc(m.cost)}</span>`,
+      m.hoursRaw ? `<span class="badge">${esc(m.hoursRaw)}</span>` : "",
+      m.unlock ? `<span class="badge">Unlock: ${esc(m.unlock)}</span>` : ""
     ].join("");
     document.getElementById("dlg-body").innerHTML = [
       m.oneJob ? `<p><strong>Goal:</strong> ${esc(m.oneJob)}</p>` : "",
@@ -1534,18 +1881,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     dlg.showModal();
   }
 
-  /* Light-dismiss fallback where closedby is absent */
-  if (!("closedBy" in HTMLDialogElement.prototype)) {
-    let pressedOut = false;
-    const isOut = (e) => {
-      const r = dlg.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    dlg.addEventListener("pointerdown", (e) => { pressedOut = isOut(e); });
-    dlg.addEventListener("pointerup", (e) => { if (pressedOut && isOut(e)) dlg.close(); });
-  } else {
-    dlg.setAttribute("closedby", "any");
-  }
+  [dlg, roeDlg].forEach((d) => {
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOut = false;
+      const isOut = (e) => {
+        const r = d.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      d.addEventListener("pointerdown", (e) => { pressedOut = isOut(e); });
+      d.addEventListener("pointerup", (e) => { if (pressedOut && isOut(e)) d.close(); });
+    } else {
+      d.setAttribute("closedby", "any");
+    }
+  });
 
   document.getElementById("dlg-toggle-done").addEventListener("click", () => {
     if (state.passed[activeModuleId]) delete state.passed[activeModuleId];
@@ -1563,7 +1911,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     selectTab(document.getElementById("tab-gate"));
   });
 
-  /* Tool Crosswalk */
   function renderTools() {
     const q = document.getElementById("tool-search").value.trim().toLowerCase();
     const rows = DATA.crosswalk.tools.filter((t) => {
@@ -1578,13 +1925,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
     const tbody = document.getElementById("tool-tbody");
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--ink-muted);padding:24px;">No tools match that filter.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;">No tools match that filter.</td></tr>`;
       return;
     }
     tbody.innerHTML = rows.map((t) => {
       const pairCls = t.isMismatch ? "badge-paid" : (t.group === "missing-2027" ? "badge-homelab" : "badge-browser");
       return `<tr>
-        <td style="font-family:var(--font-mono);color:var(--ink-muted);">${esc(t.num)}</td>
+        <td style="font-family:var(--font-mono);">${esc(t.num)}</td>
         <td><strong>${esc(t.category)}</strong></td>
         <td>${formatInlineMd(t.paid)}</td>
         <td>${formatInlineMd(t.free)}</td>
@@ -1608,7 +1955,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   document.getElementById("watchlist-list").innerHTML =
     DATA.crosswalk.watchlist.map((item) => `<li>${formatInlineMd(item)}</li>`).join("");
 
-  /* AI-Off Gate & Timer */
   const gateSelect = document.getElementById("gate-module");
   const gateNotes = document.getElementById("gate-notes");
   const timerEl = document.getElementById("timer-display");
@@ -1712,14 +2058,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   });
 
   document.getElementById("jump-export").addEventListener("click", () => {
-    selectTab(document.getElementById("tab-gate"));
+    selectTab(document.getElementById("tab-gate"), false, "status");
     document.getElementById("export-heading").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  /* Hydrate static counts + ROE */
-  document.getElementById("meta-electives").textContent = `${DATA.electives.length} optional`;
-  document.getElementById("meta-tools").textContent = `${DATA.crosswalk.tools.length} categories`;
-  document.getElementById("roe-list").innerHTML = DATA.roe.map((r) => `<li>${esc(r)}</li>`).join("");
+  document.getElementById("idx-electives").textContent = `Electives (${DATA.electives.length})`;
+  document.getElementById("idx-crosswalk").textContent = `Crosswalk (${DATA.crosswalk.tools.length})`;
+  const roeHtml = DATA.roe.map((r) => `<li>${esc(r)}</li>`).join("");
+  document.getElementById("roe-list").innerHTML = roeHtml;
+  document.getElementById("roe-dialog-list").innerHTML = roeHtml;
 
   renderCurriculum();
   renderTools();
@@ -1746,6 +2093,11 @@ def main() -> None:
     }
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    plate_src = ROOT / "assets" / "plates" / "dither-bg.png"
+    if plate_src.is_file():
+        plate_dst = OUT_DIR / "plates"
+        plate_dst.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(plate_src, plate_dst / "dither-bg.png")
     rendered = HTML_TEMPLATE.replace("__SITE_DATA__", safe_json_for_script(payload))
     (OUT_DIR / "index.html").write_text(rendered, encoding="utf-8", newline="\n")
     (OUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
