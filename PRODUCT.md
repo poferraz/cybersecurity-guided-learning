@@ -35,7 +35,7 @@ Unlike paywalled "free" cybersecurity roadmaps, 200-link dumps, or answer-spitti
 - Authorized practice targets only (`_shared/ROE.md`); synthetic data only on free AI API tiers; every exploit write-up paired with its deterministic defense control.
 - Zero-backend static output for `docs/index.html` (Python 3 stdlib builder, `.nojekyll`, no required runtime build step for learners).
 - Repo assets must remain lightweight, self-contained, and readable in both GitHub light and dark themes (`README.md` `<picture>` switcher).
-- Repo name/slug updated to `poferraz/cybersecurity-guided-learning` (user-confirmed to remain **`private`**; Dependabot alerts/updates on, 6 open PRs `#1`–`#6` green & mergeable; Pages and Code Scanning remain off while private).
+- Repo name/slug updated to `poferraz/cybersecurity-guided-learning` (`public`; Dependabot alerts + security updates, CodeQL default setup, secret scanning + push protection, private vulnerability reporting, and GitHub Pages enabled at `https://poferraz.github.io/cybersecurity-guided-learning/`).
 - **Open/undecided product facts:** exact public launch timing (if/when switching from `private` to `public`).
 
 ## Brand Commitments
