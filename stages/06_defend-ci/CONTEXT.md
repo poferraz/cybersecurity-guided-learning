@@ -5,6 +5,8 @@ type: stage
 stage: 06_defend-ci
 cost: "$0"
 hours: "Fast 26h | Std 32h | Slow 34h"
+hardware_tier: "laptop-8gb"
+lanes: "all"
 ---
 
 # 06_defend-ci — Hardened `v2.0`, CI Red-Team & KQL (**Core Artefact `#3`**)

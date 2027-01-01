@@ -2,5 +2,6 @@
 # Electives
 
 - [ai-hacking — Offensive AI Security Delta Sprint ($0)](ai-hacking/CONTEXT.md) - Karpathy LLM intro, garak/Promptfoo/PyRIT comparison, and reusable red-team harness ($0).
+- [blue-team-homelab — Self-Hosted SOC, DFIR & RE Lab ($0 OSS, 16GB+)](blue-team-homelab/CONTEXT.md) - Optional homelab stack: Wazuh 5.0, Velociraptor, Zeek 9.0, Prowler 5, Shuffle, OpenCTI/MISP, and Ghidra/OST2.
 - [clouds-against-humanity — Zero-Trust DevSecOps Lab ($0 / ~$12/mo)](clouds-against-humanity/CONTEXT.md) - OpenTofu, Spacelift, Doppler, and Twingate Zero-Trust cloud lab ($0 Stage 0; ~$12/mo Stage 1 + teardown).
 - [free-cyber-foundations — Free Cybersecurity Foundations ($0)](free-cyber-foundations/CONTEXT.md) - CS50 Cyber, TCM SOC 101, and dual-chair incident lab ($0; VirtualBox needs desktop RAM).

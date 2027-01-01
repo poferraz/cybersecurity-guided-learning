@@ -18,12 +18,13 @@ Flow: **Pick track (`fast-14w` / `standard-24w` / `slow-34w`) → Run Stages `00
 ## Optional Side Branches (`electives/`)
 
 - [free-cyber-foundations](electives/free-cyber-foundations/CONTEXT.md) — CS50 Cyber, TCM `SOC 101`, dual-chair incident (`$0`; VirtualBox needs desktop RAM).
-- [ai-hacking](electives/ai-hacking/CONTEXT.md) — Karpathy LLM intro, `garak`/`Promptfoo`/`PyRIT`, red-team harness (`$0`).
+- [ai-hacking](electives/ai-hacking/CONTEXT.md) — Karpathy LLM intro, `garak`/`Promptfoo`/`Inspect AI`/`PyRIT` (`$0`).
+- [blue-team-homelab](electives/blue-team-homelab/CONTEXT.md) — Wazuh 5.0, Velociraptor, Zeek 9.0, Prowler 5, OpenCTI/MISP (`$0` OSS; `16–32 GB` RAM).
 - [clouds-against-humanity](electives/clouds-against-humanity/CONTEXT.md) — OpenTofu, Spacelift, Doppler, Twingate Zero-Trust (`$0` Stage 0; `~$12/mo` Stage 1 + teardown).
 
 ## Factory vs. Product
 
-- **Factory (stable):** `_shared/` ([ROE](_shared/ROE.md), [pacing matrix](_shared/pacing-matrix.md), blank templates) and `_tools/` (`links.py`, `index.py`).
+- **Factory (stable):** `_shared/` ([ROE](_shared/ROE.md), [pacing matrix](_shared/pacing-matrix.md), [tool crosswalk](_shared/tool-crosswalk.md), blank templates) and `_tools/` (`links.py`, `index.py`).
 - **Product (per learner):** `stages/*/output/`, `check.md`, and `study-logs/` records copied from template.
 - **Vaults (read-only provenance):** `_archive/` and `_handoff/` sit outside routine step loads.
 

@@ -5,6 +5,8 @@ type: stage
 stage: 01_fit-gate
 cost: "$0"
 hours: "Fast 16h | Std 24h | Slow 28h"
+hardware_tier: "browser-only"
+lanes: "all"
 ---
 
 # 01_fit-gate — 3-Week Cyber Fit Gate
@@ -20,7 +22,7 @@ Do NOT load: `_archive/`, `_handoff/`, Stages `02`–`07`, or `electives/` *(opt
 
 ## Process
 1. **Networking sample:** Complete *Cisco Networking Basics* Modules 1–8 (https://www.netacad.com/courses/networking-basics?courseLang=en-US); optional explainer fallback: *Practical Networking* Module 1 (https://www.practicalnetworking.net/index/networking-fundamentals-how-data-moves-through-the-internet/). Draw a **redacted** home LAN diagram (no real public IPs/MACs/SSIDs).
-2. **Linux CLI puzzles:** Pair *Linux Journey — Grasshopper* (https://labex.io/linuxjourney) with *OverTheWire Bandit* Levels 0–15 (https://overthewire.org/wargames/bandit/). Browser shell fallback for Chromebooks/locked-down machines: *picoCTF Webshell* (https://webshell.picoctf.org/). Log commands you learned (never commit Bandit passwords!).
+2. **Linux CLI puzzles:** Pair *Linux Journey — Grasshopper* (https://labex.io/linuxjourney) with *OverTheWire Bandit* Levels 0–15 (https://overthewire.org/wargames/bandit/). Browser shell fallbacks for Chromebooks/locked-down machines: *picoCTF Webshell* (https://webshell.picoctf.org/), *`pwn.college`* (https://pwn.college/), or *SadServers* (https://sadservers.com/) for live Linux debugging. Log commands you learned (never commit Bandit passwords!).
 3. **Security both sides (100% free swap for half-paywalled CS101):** Complete *TryHackMe Pre Security* Sections 1, 3, and 6 (https://tryhackme.com/path/outline/presecurity).
 4. Write `fit-gate-reflection.md`: what made you lose track of time, which lane feels natural, and whether to continue or stop cleanly at `$0`.
 

@@ -5,6 +5,8 @@ type: stage
 stage: 04_threat-model
 cost: "$0"
 hours: "Fast 12h | Std 16h | Slow 18h"
+hardware_tier: "browser-only"
+lanes: "all"
 ---
 
 # 04_threat-model — Threat Modeling (**Core Artefact `#1`**)

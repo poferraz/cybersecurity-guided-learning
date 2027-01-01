@@ -26,8 +26,8 @@ Full hours & staggered `Google Skills` 35-credit/month plan: [_shared/pacing-mat
 - **Active pointer (phone-friendly):** [STATUS.md](STATUS.md)
 - **Workspace map:** [CONTEXT.md](CONTEXT.md) · **Agent router:** [AGENTS.md](AGENTS.md)
 - **Core stages (`00`–`07`):** [stages/_index.md](stages/_index.md)
-- **Optional side branches:** [electives/_index.md](electives/_index.md) — `free-cyber-foundations` (`$0`), `ai-hacking` (`$0`), `clouds-against-humanity` (`$0` Stage 0 / `~$12/mo` Stage 1)
-- **Safety & Rules of Engagement:** [_shared/ROE.md](_shared/ROE.md) · **Secret hygiene:** [_shared/git-hygiene-checklist.md](_shared/git-hygiene-checklist.md)
+- **Optional side branches:** [electives/_index.md](electives/_index.md) — `free-cyber-foundations` (`$0`), `ai-hacking` (`$0`), `blue-team-homelab` (`$0` OSS, `16–32 GB` RAM), `clouds-against-humanity` (`$0` Stage 0 / `~$12/mo` Stage 1)
+- **Safety, tools & hygiene:** [_shared/ROE.md](_shared/ROE.md) · [_shared/tool-crosswalk.md](_shared/tool-crosswalk.md) · [_shared/git-hygiene-checklist.md](_shared/git-hygiene-checklist.md)
 
 ## Using a LearnLM-Style Guided Tutor in Antigravity
 

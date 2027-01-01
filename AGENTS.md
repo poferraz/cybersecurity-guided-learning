@@ -11,7 +11,7 @@ Self-paced, $0-core ICM curriculum (`RinDig/icm-architect` Hybrid Umbrella) taki
 | [stages/](stages/_index.md) | Sequence | Core stages `00`–`07` (`CONTEXT.md`, `output/`, `check.md`) |
 | `study-logs/` | Shelf | Weekly mobile/workstation `Learn → Break → Ship` logs |
 | [electives/](electives/_index.md) | Branches | Optional side tracks with unlock, skip, and cost gates |
-| `_shared/` | Factory | [ROE](_shared/ROE.md), [pacing matrix](_shared/pacing-matrix.md), [git hygiene](_shared/git-hygiene-checklist.md), blank templates |
+| `_shared/` | Factory | [ROE](_shared/ROE.md), [pacing matrix](_shared/pacing-matrix.md), [tool crosswalk](_shared/tool-crosswalk.md), [git hygiene](_shared/git-hygiene-checklist.md), blank templates |
 | `_tools/` | Factory | Standard-library Python checks (`links.py`, `index.py`) |
 | `_archive/`, `_handoff/` | Vaults | Read-only source & audit vaults — **do not load during study runs** |
 | `.agents/` | Build | Optional LearnLM tutor skill & build-time co-architect rule |

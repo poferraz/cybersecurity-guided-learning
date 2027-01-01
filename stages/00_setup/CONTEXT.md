@@ -5,6 +5,8 @@ type: stage
 stage: 00_setup
 cost: "$0"
 hours: "Fast 5h | Std 8h | Slow 10h"
+hardware_tier: "browser-only"
+lanes: "all"
 ---
 
 # 00_setup — Tooling, Hygiene & AI Fluency
@@ -35,4 +37,4 @@ Do NOT load: `_archive/`, `_handoff/`, other stages, or `electives/`.
 - `check.md` → `./check.md` (copied from `../../_shared/templates/check.md`)
 
 ## Check
-Human self-check (no notes): explain tokens, context, hallucination, and why an LLM is not a database — and verify GitHub Push Protection is enabled on your personal repo. Write `pass` (or `fail: <why>`) on line 1 of `check.md`, update `STATUS.md` to `01_fit-gate`, and open [01_fit-gate](../01_fit-gate/CONTEXT.md).
+**AI-off self-check:** Close your AI chat and explain tokens, context, hallucination, and why an LLM is not a database without notes — and verify GitHub Push Protection is enabled on your personal repo. Write `pass` (or `fail: <why>`) on line 1 of `check.md`, update `STATUS.md` to `01_fit-gate`, and open [01_fit-gate](../01_fit-gate/CONTEXT.md).

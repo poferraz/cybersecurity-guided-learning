@@ -4,6 +4,8 @@ description: "OpenTofu, Spacelift, Doppler, and Twingate Zero-Trust cloud lab ($
 type: elective
 elective: clouds-against-humanity
 cost: "$0 Stage 0 | ~$12/mo Stage 1 (DigitalOcean)"
+hardware_tier: "paid-optional"
+lanes: "appsec,soc"
 unlock: "After Core Stage 02_foundations (Cloud IAM) or 06_defend-ci"
 ---
 

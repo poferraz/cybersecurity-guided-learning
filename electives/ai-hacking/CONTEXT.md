@@ -4,6 +4,8 @@ description: "Karpathy LLM intro, garak/Promptfoo/PyRIT comparison, and reusable
 type: elective
 elective: ai-hacking
 cost: "$0 (free Gemini Flash / local Ollama quotas)"
+hardware_tier: "laptop-8gb"
+lanes: "red-team,appsec"
 unlock: "After Core Stage 04_threat-model or 06_defend-ci"
 ---
 

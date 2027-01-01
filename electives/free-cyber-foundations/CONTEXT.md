@@ -4,6 +4,8 @@ description: "CS50 Cyber, TCM SOC 101, and dual-chair incident lab ($0; VirtualB
 type: elective
 elective: free-cyber-foundations
 cost: "$0 (desktop RAM needed for local VirtualBox/AD)"
+hardware_tier: "homelab-16gb"
+lanes: "soc,red-team,grc"
 unlock: "Before or within Core Stage 01_fit-gate / 02_foundations"
 ---
 
