@@ -1,0 +1,39 @@
+# Secrets & API keys (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*service-account*.json
+*token*.json
+
+# Lab captures & sensitive evidence
+*.pcap
+*.pcapng
+*.cap
+*.har
+*.dmp
+*.raw
+*.mem
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / TypeScript
+node_modules/
+dist/
+.next/
+
+# Tooling / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/settings.json
